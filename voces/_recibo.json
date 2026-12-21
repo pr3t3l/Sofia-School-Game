@@ -1,0 +1,2818 @@
+{
+ "es/idioma": {
+  "huella": "d6ada3435bf0e63e",
+  "texto": "¡Hola! Ahora hablo en español.",
+  "voz": "Jessica",
+  "letras": 30,
+  "segundos": 1.98,
+  "semilla": null
+ },
+ "es/pr3": {
+  "huella": "c4f3504943eead85",
+  "texto": "¡Ji, ji, ji! ¡Qué estrellas tan bonitas!",
+  "voz": "Callum",
+  "letras": 40,
+  "segundos": 2.7,
+  "semilla": null
+ },
+ "en/idioma": {
+  "huella": "01ee245e6c523eae",
+  "texto": "Hi! Now I speak English.",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.98,
+  "semilla": null
+ },
+ "es/pr1": {
+  "huella": "726c16cc44862b66",
+  "texto": "Era de noche en el campamento. Wildstar dormía, y sus tres estrellas brillaban.",
+  "voz": "George",
+  "letras": 79,
+  "segundos": 5.32,
+  "semilla": null
+ },
+ "es/pr2": {
+  "huella": "8af1a97a6586bde0",
+  "texto": "De pronto llegaron los Borrones, unas manchitas muy traviesas.",
+  "voz": "George",
+  "letras": 62,
+  "segundos": 3.79,
+  "semilla": null
+ },
+ "es/pr4": {
+  "huella": "abdff21a0ee59f6e",
+  "texto": "Los Borrones se llevaron las tres estrellas, cada uno por un camino distinto.",
+  "voz": "George",
+  "letras": 77,
+  "segundos": 5.0,
+  "semilla": null
+ },
+ "es/pr5": {
+  "huella": "0e479694e168d04c",
+  "texto": "Wildstar despertó. ¡Sus estrellas ya no estaban!",
+  "voz": "George",
+  "letras": 48,
+  "segundos": 3.46,
+  "semilla": null
+ },
+ "es/pr6": {
+  "huella": "e0101a9b0e1f110d",
+  "texto": "¡Hola! Soy Lupa, la detective. Vi a un Borrón correr hacia la Ciudad de las Pistas.",
+  "voz": "Jessica",
+  "letras": 83,
+  "segundos": 5.46,
+  "semilla": null
+ },
+ "es/pr7": {
+  "huella": "6f216848e3b0bb91",
+  "texto": "Si resolvemos los casos de la ciudad, lo vamos a encontrar. ¿Vienes conmigo?",
+  "voz": "Jessica",
+  "letras": 76,
+  "segundos": 4.35,
+  "semilla": null
+ },
+ "es/m_hola": {
+  "huella": "de44e36c14a071d3",
+  "texto": "Esta es la Ciudad de las Pistas. Toca el caso que brilla.",
+  "voz": "Jessica",
+  "letras": 57,
+  "segundos": 3.74,
+  "semilla": null
+ },
+ "es/m_bloq": {
+  "huella": "bd52d37b0e7cd7c2",
+  "texto": "Ese caso todavía está cerrado. Primero el que brilla.",
+  "voz": "Jessica",
+  "letras": 53,
+  "segundos": 3.32,
+  "semilla": null
+ },
+ "es/m_sig": {
+  "huella": "6485bf23fe888a7d",
+  "texto": "¡Un caso menos! Vamos al siguiente.",
+  "voz": "Jessica",
+  "letras": 35,
+  "segundos": 2.44,
+  "semilla": null
+ },
+ "es/m_volver": {
+  "huella": "755f4f35c2e29e9d",
+  "texto": "¡Qué bueno verte otra vez! Sigamos con el caso que brilla.",
+  "voz": "Jessica",
+  "letras": 58,
+  "segundos": 3.93,
+  "semilla": null
+ },
+ "es/m_descanso": {
+  "huella": "e282c316c8236e17",
+  "texto": "Hoy resolviste dos casos. Las detectives también descansan. Tú decides si seguimos.",
+  "voz": "Jessica",
+  "letras": 83,
+  "segundos": 5.51,
+  "semilla": null
+ },
+ "es/m_pronto": {
+  "huella": "7cff1da4dd1d49f0",
+  "texto": "Ese camino todavía está cubierto de nubes. Pronto vamos a ir.",
+  "voz": "Jessica",
+  "letras": 61,
+  "segundos": 3.97,
+  "semilla": null
+ },
+ "es/m_adios": {
+  "huella": "6a86b256dfd1b3f1",
+  "texto": "¡Buen trabajo, detective! Nos vemos pronto.",
+  "voz": "Jessica",
+  "letras": 43,
+  "segundos": 2.81,
+  "semilla": null
+ },
+ "es/el1": {
+  "huella": "8e77129bc9eb6a2f",
+  "texto": "¡Eso es! Contaste con cuidado.",
+  "voz": "Jessica",
+  "letras": 30,
+  "segundos": 2.35,
+  "semilla": null
+ },
+ "es/el2": {
+  "huella": "094a644af12f6263",
+  "texto": "¡Muy bien! Miraste con atención.",
+  "voz": "Jessica",
+  "letras": 32,
+  "segundos": 2.12,
+  "semilla": null
+ },
+ "es/el3": {
+  "huella": "a3ba5b5cb3701b93",
+  "texto": "¡Lo lograste! Pensaste antes de tocar.",
+  "voz": "Jessica",
+  "letras": 38,
+  "segundos": 2.53,
+  "semilla": null
+ },
+ "es/el4": {
+  "huella": "ef12cc7d9d91ef17",
+  "texto": "¡Pista encontrada!",
+  "voz": "Jessica",
+  "letras": 18,
+  "segundos": 1.37,
+  "semilla": null
+ },
+ "es/casi1": {
+  "huella": "deac471193ba0caa",
+  "texto": "Casi. Vamos a mirar otra vez.",
+  "voz": "Jessica",
+  "letras": 29,
+  "segundos": 2.58,
+  "semilla": null
+ },
+ "es/casi2": {
+  "huella": "c9055ac03d6e3bb2",
+  "texto": "Todavía no. Probemos juntas.",
+  "voz": "Jessica",
+  "letras": 28,
+  "segundos": 2.35,
+  "semilla": null
+ },
+ "es/cuantas": {
+  "huella": "a37048c75524fea9",
+  "texto": "¿Cuántas hay?",
+  "voz": "Jessica",
+  "letras": 13,
+  "segundos": 1.1,
+  "semilla": null
+ },
+ "es/recuento": {
+  "huella": "5a0b351a312b7938",
+  "texto": "Contemos juntas.",
+  "voz": "Jessica",
+  "letras": 16,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "es/c1_i1": {
+  "huella": "5c712a9e772ff36a",
+  "texto": "El panadero no sabe cuántas galletas le quedan. Un Borrón las desordenó.",
+  "voz": "Jessica",
+  "letras": 72,
+  "segundos": 4.35,
+  "semilla": null
+ },
+ "es/c1_i2": {
+  "huella": "697dfea354ea325a",
+  "texto": "Toca cada galleta para contarla. Después toca el número.",
+  "voz": "Jessica",
+  "letras": 56,
+  "segundos": 3.7,
+  "semilla": null
+ },
+ "es/c1_f": {
+  "huella": "a99948a39818c0a4",
+  "texto": "¡Caso resuelto! El panadero ya sabe cuántas galletas tiene.",
+  "voz": "Jessica",
+  "letras": 59,
+  "segundos": 3.84,
+  "semilla": null
+ },
+ "es/c2_i1": {
+  "huella": "95cad735d8ea60fd",
+  "texto": "El Borrón volteó los números de las casas. Ahora nadie encuentra su puerta.",
+  "voz": "Jessica",
+  "letras": 75,
+  "segundos": 4.53,
+  "semilla": null
+ },
+ "es/c2_i2": {
+  "huella": "705208d3535e0daa",
+  "texto": "Mira bien los dos números y toca el que mira para el lado correcto.",
+  "voz": "Jessica",
+  "letras": 67,
+  "segundos": 3.56,
+  "semilla": null
+ },
+ "es/cualbien": {
+  "huella": "2f34e87f0f0e0010",
+  "texto": "¿Cuál mira bien?",
+  "voz": "Jessica",
+  "letras": 16,
+  "segundos": 1.14,
+  "semilla": null
+ },
+ "es/cualvolt": {
+  "huella": "3968d69a1b46757b",
+  "texto": "¿Cuál número está volteado?",
+  "voz": "Jessica",
+  "letras": 27,
+  "segundos": 1.61,
+  "semilla": null
+ },
+ "es/c2_pista": {
+  "huella": "b605ecd0be795a4a",
+  "texto": "Este mira bien. Fíjate cómo se escribe.",
+  "voz": "Jessica",
+  "letras": 39,
+  "segundos": 2.44,
+  "semilla": null
+ },
+ "es/c2_ese": {
+  "huella": "1e750b95f149e522",
+  "texto": "Ese sí mira bien. Busca el que está volteado.",
+  "voz": "Jessica",
+  "letras": 45,
+  "segundos": 3.0,
+  "semilla": null
+ },
+ "es/c2_f": {
+  "huella": "e709ebd921171e88",
+  "texto": "¡Caso resuelto! Todas las puertas tienen su número derecho.",
+  "voz": "Jessica",
+  "letras": 59,
+  "segundos": 3.74,
+  "semilla": null
+ },
+ "es/c3_i1": {
+  "huella": "656425e35c37d32f",
+  "texto": "Los perritos del parque dicen que el Borrón les cambió los huesos.",
+  "voz": "Jessica",
+  "letras": 66,
+  "segundos": 3.37,
+  "semilla": null
+ },
+ "es/c3_i2": {
+  "huella": "a7af575058f64915",
+  "texto": "Mira los dos platos y toca el que te pido.",
+  "voz": "Jessica",
+  "letras": 42,
+  "segundos": 2.35,
+  "semilla": null
+ },
+ "es/donde_mas": {
+  "huella": "0641db449a9c0627",
+  "texto": "¿Dónde hay más?",
+  "voz": "Jessica",
+  "letras": 15,
+  "segundos": 1.28,
+  "semilla": null
+ },
+ "es/donde_menos": {
+  "huella": "4595bb2fb485b4d1",
+  "texto": "¿Dónde hay menos?",
+  "voz": "Jessica",
+  "letras": 17,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/es_mas": {
+  "huella": "8487ab54d0b36cda",
+  "texto": "es más que",
+  "voz": "Jessica",
+  "letras": 10,
+  "segundos": 1.19,
+  "semilla": null
+ },
+ "es/es_menos": {
+  "huella": "b75a4d241cfd7863",
+  "texto": "es menos que",
+  "voz": "Jessica",
+  "letras": 12,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "es/c3_f": {
+  "huella": "904f3c9ad27aa337",
+  "texto": "¡Caso resuelto! Cada perrito tiene su plato.",
+  "voz": "Jessica",
+  "letras": 44,
+  "segundos": 3.42,
+  "semilla": null
+ },
+ "es/c4_i1": {
+  "huella": "8c16c8f3a206d4c6",
+  "texto": "¡Mira! El Borrón dejó huellas por todo el jardín.",
+  "voz": "Jessica",
+  "letras": 49,
+  "segundos": 3.28,
+  "semilla": null
+ },
+ "es/c4_i2": {
+  "huella": "72b1eab7804e4aae",
+  "texto": "En el cuadro de la izquierda caben diez. Cuenta todas las huellas y toca el número.",
+  "voz": "Jessica",
+  "letras": 83,
+  "segundos": 5.0,
+  "semilla": null
+ },
+ "es/c4_f": {
+  "huella": "62753efc7eee38dd",
+  "texto": "¡Caso resuelto! Ya sabemos por dónde se fue.",
+  "voz": "Jessica",
+  "letras": 44,
+  "segundos": 2.86,
+  "semilla": null
+ },
+ "es/c5_i1": {
+  "huella": "0cca44a7a2458c35",
+  "texto": "Para cruzar el río hay que pisar las piedras en orden. El Borrón escondió un número.",
+  "voz": "Jessica",
+  "letras": 84,
+  "segundos": 5.27,
+  "semilla": null
+ },
+ "es/c5_i2": {
+  "huella": "d24c37d52120fb7d",
+  "texto": "Mira las piedras y toca el número que falta.",
+  "voz": "Jessica",
+  "letras": 44,
+  "segundos": 2.4,
+  "semilla": null
+ },
+ "es/cualfalta": {
+  "huella": "8b2c8b76697d5182",
+  "texto": "¿Qué número falta?",
+  "voz": "Jessica",
+  "letras": 18,
+  "segundos": 1.37,
+  "semilla": null
+ },
+ "es/c5_f": {
+  "huella": "016d723158f96dba",
+  "texto": "¡Caso resuelto! Ya podemos cruzar el río.",
+  "voz": "Jessica",
+  "letras": 41,
+  "segundos": 2.72,
+  "semilla": null
+ },
+ "es/c6_i1": {
+  "huella": "691808379382879e",
+  "texto": "En el mercado, el Borrón revolvió las monedas.",
+  "voz": "Jessica",
+  "letras": 46,
+  "segundos": 2.77,
+  "semilla": null
+ },
+ "es/c6_i2": {
+  "huella": "c8e15635e3499cef",
+  "texto": "Un penny vale uno. Un nickel vale cinco.",
+  "voz": "Jessica",
+  "letras": 40,
+  "segundos": 2.86,
+  "semilla": null
+ },
+ "es/c6_i3": {
+  "huella": "81b307d81fe6ebd4",
+  "texto": "Mira el precio y toca las monedas hasta pagar justo eso.",
+  "voz": "Jessica",
+  "letras": 56,
+  "segundos": 3.23,
+  "semilla": null
+ },
+ "es/c6_paga": {
+  "huella": "42ddb3149de3d8c3",
+  "texto": "Paga este precio.",
+  "voz": "Jessica",
+  "letras": 17,
+  "segundos": 1.33,
+  "semilla": null
+ },
+ "es/c6_pasaste": {
+  "huella": "48cf11c5840d53ec",
+  "texto": "Te pasaste un poquito. Quitemos una moneda.",
+  "voz": "Jessica",
+  "letras": 43,
+  "segundos": 2.67,
+  "semilla": null
+ },
+ "es/centavos": {
+  "huella": "178c4dd8ef9fba59",
+  "texto": "centavos.",
+  "voz": "Jessica",
+  "letras": 9,
+  "segundos": 1.33,
+  "semilla": null
+ },
+ "es/c6_f": {
+  "huella": "87681d610822daa4",
+  "texto": "¡Caso resuelto! En el mercado ya todos pueden pagar.",
+  "voz": "Jessica",
+  "letras": 52,
+  "segundos": 3.65,
+  "semilla": null
+ },
+ "es/c7_i1": {
+  "huella": "2dbff3d3530f5052",
+  "texto": "¡Ahí está el Borrón! Se escondió en la torre del reloj.",
+  "voz": "Jessica",
+  "letras": 55,
+  "segundos": 3.97,
+  "semilla": null
+ },
+ "es/c7_i2": {
+  "huella": "fa81729ba59add12",
+  "texto": "Para subir hay que resolver todas las pistas. ¡Tú puedes!",
+  "voz": "Jessica",
+  "letras": 57,
+  "segundos": 3.6,
+  "semilla": null
+ },
+ "es/c7_f": {
+  "huella": "839df8ab2abba495",
+  "texto": "¡Llegamos arriba! Mira quién está ahí.",
+  "voz": "Jessica",
+  "letras": 38,
+  "segundos": 2.4,
+  "semilla": null
+ },
+ "es/c7_b1": {
+  "huella": "4ce724077f43bd73",
+  "texto": "¡Ay! Me encontraron. Yo solo quería jugar con la estrella.",
+  "voz": "Callum",
+  "letras": 58,
+  "segundos": 3.64,
+  "semilla": null
+ },
+ "es/c7_b2": {
+  "huella": "894f7f4b4a6a41aa",
+  "texto": "Perdón, Wildstar. Aquí está tu estrella.",
+  "voz": "Callum",
+  "letras": 40,
+  "segundos": 2.89,
+  "semilla": null
+ },
+ "es/c7_n1": {
+  "huella": "1d757267b09a1151",
+  "texto": "La estrella voló de vuelta a Wildstar, y volvió a brillar.",
+  "voz": "George",
+  "letras": 58,
+  "segundos": 3.79,
+  "semilla": null
+ },
+ "es/c7_l1": {
+  "huella": "046c9c40091e9f54",
+  "texto": "¡Recuperamos la primera estrella! Faltan dos.",
+  "voz": "Jessica",
+  "letras": 45,
+  "segundos": 3.05,
+  "semilla": null
+ },
+ "es/c7_l2": {
+  "huella": "cdb96b748c15e1c3",
+  "texto": "Los otros Borrones huyeron al Valle de la Música y al Castillo de los Animales. Pronto vamos a ir.",
+  "voz": "Jessica",
+  "letras": 98,
+  "segundos": 5.83,
+  "semilla": null
+ },
+ "es/num0": {
+  "huella": "7c668f9a43d6a2c1",
+  "texto": "Cero.",
+  "voz": "Jessica",
+  "letras": 5,
+  "segundos": 0.86,
+  "semilla": null
+ },
+ "es/num1": {
+  "huella": "d3f98c4135001943",
+  "texto": "Uno.",
+  "voz": "Jessica",
+  "letras": 4,
+  "segundos": 0.82,
+  "semilla": null
+ },
+ "es/num2": {
+  "huella": "ebd97fb902fac8f7",
+  "texto": "Dos.",
+  "voz": "Jessica",
+  "letras": 4,
+  "segundos": 0.91,
+  "semilla": null
+ },
+ "es/num3": {
+  "huella": "39ee643a275c9f2a",
+  "texto": "Tres.",
+  "voz": "Jessica",
+  "letras": 5,
+  "segundos": 0.91,
+  "semilla": null
+ },
+ "es/num4": {
+  "huella": "a52a8aabe895953d",
+  "texto": "Cuatro.",
+  "voz": "Jessica",
+  "letras": 7,
+  "segundos": 0.91,
+  "semilla": null
+ },
+ "es/num5": {
+  "huella": "9db332a121d33761",
+  "texto": "Cinco.",
+  "voz": "Jessica",
+  "letras": 6,
+  "segundos": 1.0,
+  "semilla": null
+ },
+ "es/num6": {
+  "huella": "b28bcd534e900912",
+  "texto": "Seis.",
+  "voz": "Jessica",
+  "letras": 5,
+  "segundos": 0.91,
+  "semilla": 11
+ },
+ "es/num7": {
+  "huella": "c144c37fd3535acd",
+  "texto": "Siete.",
+  "voz": "Jessica",
+  "letras": 6,
+  "segundos": 1.0,
+  "semilla": null
+ },
+ "es/num8": {
+  "huella": "1d8f6beb3c3b6d53",
+  "texto": "Ocho.",
+  "voz": "Jessica",
+  "letras": 5,
+  "segundos": 0.91,
+  "semilla": null
+ },
+ "es/num9": {
+  "huella": "3778b0166e850773",
+  "texto": "Nueve.",
+  "voz": "Jessica",
+  "letras": 6,
+  "segundos": 0.91,
+  "semilla": null
+ },
+ "es/num10": {
+  "huella": "94f3b4ed6e2b1963",
+  "texto": "Diez.",
+  "voz": "Jessica",
+  "letras": 5,
+  "segundos": 0.86,
+  "semilla": null
+ },
+ "es/num11": {
+  "huella": "3acafd2f146964e9",
+  "texto": "Once.",
+  "voz": "Jessica",
+  "letras": 5,
+  "segundos": 0.96,
+  "semilla": null
+ },
+ "es/num12": {
+  "huella": "c8de6cee4c19abce",
+  "texto": "Doce.",
+  "voz": "Jessica",
+  "letras": 5,
+  "segundos": 0.96,
+  "semilla": null
+ },
+ "es/num13": {
+  "huella": "2b0fb94de2db2251",
+  "texto": "Trece.",
+  "voz": "Jessica",
+  "letras": 6,
+  "segundos": 1.0,
+  "semilla": null
+ },
+ "es/num14": {
+  "huella": "01e5f19eb7755c82",
+  "texto": "Catorce.",
+  "voz": "Jessica",
+  "letras": 8,
+  "segundos": 1.14,
+  "semilla": null
+ },
+ "es/num15": {
+  "huella": "c410639eafcd6992",
+  "texto": "Quince.",
+  "voz": "Jessica",
+  "letras": 7,
+  "segundos": 0.96,
+  "semilla": 11
+ },
+ "es/num16": {
+  "huella": "e673a9a4928d45fd",
+  "texto": "Dieciséis.",
+  "voz": "Jessica",
+  "letras": 10,
+  "segundos": 1.23,
+  "semilla": null
+ },
+ "es/num17": {
+  "huella": "21d8c068d051b02b",
+  "texto": "Diecisiete.",
+  "voz": "Jessica",
+  "letras": 11,
+  "segundos": 1.28,
+  "semilla": null
+ },
+ "es/num18": {
+  "huella": "cc0598f589d5e12f",
+  "texto": "Dieciocho.",
+  "voz": "Jessica",
+  "letras": 10,
+  "segundos": 1.14,
+  "semilla": null
+ },
+ "es/num19": {
+  "huella": "baf868dfca9ce719",
+  "texto": "Diecinueve.",
+  "voz": "Jessica",
+  "letras": 11,
+  "segundos": 1.19,
+  "semilla": null
+ },
+ "es/num20": {
+  "huella": "d76f4d47c6c1fb0d",
+  "texto": "Veinte.",
+  "voz": "Jessica",
+  "letras": 7,
+  "segundos": 0.91,
+  "semilla": null
+ },
+ "en/pr1": {
+  "huella": "e33eef05508ab104",
+  "texto": "It was nighttime at camp. Wildstar was sleeping, and her three stars were shining.",
+  "voz": "George",
+  "letras": 82,
+  "segundos": 4.86,
+  "semilla": null
+ },
+ "en/pr2": {
+  "huella": "5643347a3fde1efa",
+  "texto": "Suddenly, the Smudges showed up. They are very naughty little blots.",
+  "voz": "George",
+  "letras": 68,
+  "segundos": 4.11,
+  "semilla": null
+ },
+ "en/pr3": {
+  "huella": "97ce7275c6b6efc9",
+  "texto": "Hee, hee, hee! What pretty stars!",
+  "voz": "Callum",
+  "letras": 33,
+  "segundos": 3.08,
+  "semilla": null
+ },
+ "en/pr4": {
+  "huella": "f284875a10f226d2",
+  "texto": "The Smudges took the three stars, and each one ran a different way.",
+  "voz": "George",
+  "letras": 67,
+  "segundos": 3.88,
+  "semilla": null
+ },
+ "en/pr5": {
+  "huella": "7c6ca6fd4b630424",
+  "texto": "Wildstar woke up. Her stars were gone!",
+  "voz": "George",
+  "letras": 38,
+  "segundos": 2.67,
+  "semilla": null
+ },
+ "en/pr6": {
+  "huella": "cc3b618b9fec39bb",
+  "texto": "Hi! I'm Lupa, the detective. I saw a Smudge running to Clue City.",
+  "voz": "Jessica",
+  "letras": 65,
+  "segundos": 4.11,
+  "semilla": null
+ },
+ "en/pr7": {
+  "huella": "f995d4ec73f21035",
+  "texto": "If we solve the cases in the city, we will find it. Will you come with me?",
+  "voz": "Jessica",
+  "letras": 74,
+  "segundos": 4.07,
+  "semilla": null
+ },
+ "en/m_hola": {
+  "huella": "cb02e4acd9a0db58",
+  "texto": "This is Clue City. Tap the case that is glowing.",
+  "voz": "Jessica",
+  "letras": 48,
+  "segundos": 3.23,
+  "semilla": null
+ },
+ "en/m_bloq": {
+  "huella": "38fdbd2f69ff1303",
+  "texto": "That case is still locked. First, the one that is glowing.",
+  "voz": "Jessica",
+  "letras": 58,
+  "segundos": 3.97,
+  "semilla": null
+ },
+ "en/m_sig": {
+  "huella": "823bf0f0745d0e0f",
+  "texto": "One more case solved! Let's go to the next one.",
+  "voz": "Jessica",
+  "letras": 47,
+  "segundos": 2.67,
+  "semilla": null
+ },
+ "en/m_volver": {
+  "huella": "d8ab9a9e6cbdc68f",
+  "texto": "So good to see you again! Let's keep going with the glowing case.",
+  "voz": "Jessica",
+  "letras": 65,
+  "segundos": 3.93,
+  "semilla": null
+ },
+ "en/m_descanso": {
+  "huella": "125945d98ecb1ec0",
+  "texto": "You solved two cases today. Detectives need rest too. You decide if we keep going.",
+  "voz": "Jessica",
+  "letras": 82,
+  "segundos": 6.25,
+  "semilla": null
+ },
+ "en/m_pronto": {
+  "huella": "491bc5c6f0c7cc1a",
+  "texto": "That road is still covered by clouds. We will go there soon.",
+  "voz": "Jessica",
+  "letras": 60,
+  "segundos": 3.32,
+  "semilla": null
+ },
+ "en/m_adios": {
+  "huella": "c85c9a7c9188858d",
+  "texto": "Great work, detective! See you soon.",
+  "voz": "Jessica",
+  "letras": 36,
+  "segundos": 2.53,
+  "semilla": null
+ },
+ "en/el1": {
+  "huella": "da2a9c72e63306a3",
+  "texto": "That's it! You counted carefully.",
+  "voz": "Jessica",
+  "letras": 33,
+  "segundos": 1.98,
+  "semilla": null
+ },
+ "en/el2": {
+  "huella": "c4eefdb841b1ee7d",
+  "texto": "Very good! You looked closely.",
+  "voz": "Jessica",
+  "letras": 30,
+  "segundos": 1.84,
+  "semilla": null
+ },
+ "en/el3": {
+  "huella": "6b99692170308287",
+  "texto": "You did it! You thought before you tapped.",
+  "voz": "Jessica",
+  "letras": 42,
+  "segundos": 2.4,
+  "semilla": null
+ },
+ "en/el4": {
+  "huella": "7507c5cfce24bfa0",
+  "texto": "Clue found!",
+  "voz": "Jessica",
+  "letras": 11,
+  "segundos": 1.1,
+  "semilla": null
+ },
+ "en/casi1": {
+  "huella": "63dffcc946ee39a9",
+  "texto": "Almost. Let's look again.",
+  "voz": "Jessica",
+  "letras": 25,
+  "segundos": 2.07,
+  "semilla": null
+ },
+ "en/casi2": {
+  "huella": "90c4989083f0a809",
+  "texto": "Not yet. Let's try together.",
+  "voz": "Jessica",
+  "letras": 28,
+  "segundos": 2.07,
+  "semilla": null
+ },
+ "en/cuantas": {
+  "huella": "9b6e1f48ea6f8a1a",
+  "texto": "How many are there?",
+  "voz": "Jessica",
+  "letras": 19,
+  "segundos": 1.23,
+  "semilla": null
+ },
+ "en/recuento": {
+  "huella": "d0c351785361c9a9",
+  "texto": "Let's count together.",
+  "voz": "Jessica",
+  "letras": 21,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "en/c1_i1": {
+  "huella": "33fb548b43607240",
+  "texto": "The baker doesn't know how many cookies are left. A Smudge mixed them up.",
+  "voz": "Jessica",
+  "letras": 73,
+  "segundos": 4.11,
+  "semilla": null
+ },
+ "en/c1_i2": {
+  "huella": "f3dde61422d6b127",
+  "texto": "Tap each cookie to count it. Then tap the number.",
+  "voz": "Jessica",
+  "letras": 49,
+  "segundos": 3.28,
+  "semilla": null
+ },
+ "en/c1_f": {
+  "huella": "f303db63d8190878",
+  "texto": "Case solved! Now the baker knows how many cookies there are.",
+  "voz": "Jessica",
+  "letras": 60,
+  "segundos": 4.07,
+  "semilla": null
+ },
+ "en/c2_i1": {
+  "huella": "f59fb65fcc91071a",
+  "texto": "The Smudge flipped the numbers on the houses. Now nobody can find their door.",
+  "voz": "Jessica",
+  "letras": 77,
+  "segundos": 4.39,
+  "semilla": null
+ },
+ "en/c2_i2": {
+  "huella": "0b17eafa5c53217d",
+  "texto": "Look at the two numbers and tap the one that faces the right way.",
+  "voz": "Jessica",
+  "letras": 65,
+  "segundos": 3.19,
+  "semilla": null
+ },
+ "en/cualbien": {
+  "huella": "14bd028ff9711d31",
+  "texto": "Which one faces the right way?",
+  "voz": "Jessica",
+  "letras": 30,
+  "segundos": 1.75,
+  "semilla": null
+ },
+ "en/cualvolt": {
+  "huella": "7b554be0e9d981d4",
+  "texto": "Which number is backwards?",
+  "voz": "Jessica",
+  "letras": 26,
+  "segundos": 1.56,
+  "semilla": null
+ },
+ "en/c2_pista": {
+  "huella": "0755bbf034693b9e",
+  "texto": "This one faces the right way. Watch how to write it.",
+  "voz": "Jessica",
+  "letras": 52,
+  "segundos": 3.37,
+  "semilla": null
+ },
+ "en/c2_ese": {
+  "huella": "95f16acf50c331ec",
+  "texto": "That one is fine. Find the one that is backwards.",
+  "voz": "Jessica",
+  "letras": 49,
+  "segundos": 3.14,
+  "semilla": null
+ },
+ "en/c2_f": {
+  "huella": "939f65dadd9309de",
+  "texto": "Case solved! Every door has its number the right way.",
+  "voz": "Jessica",
+  "letras": 53,
+  "segundos": 3.09,
+  "semilla": null
+ },
+ "en/c3_i1": {
+  "huella": "c543b83e5da77a7c",
+  "texto": "The puppies in the park say the Smudge switched their bones.",
+  "voz": "Jessica",
+  "letras": 60,
+  "segundos": 3.05,
+  "semilla": null
+ },
+ "en/c3_i2": {
+  "huella": "df0fc82306f94d98",
+  "texto": "Look at the two plates and tap the one I ask for.",
+  "voz": "Jessica",
+  "letras": 49,
+  "segundos": 2.81,
+  "semilla": null
+ },
+ "en/donde_mas": {
+  "huella": "8e739777f65f90cf",
+  "texto": "Which one has more?",
+  "voz": "Jessica",
+  "letras": 19,
+  "segundos": 1.23,
+  "semilla": null
+ },
+ "en/donde_menos": {
+  "huella": "c5abbc565ea61a72",
+  "texto": "Which one has less?",
+  "voz": "Jessica",
+  "letras": 19,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "en/es_mas": {
+  "huella": "670534eedd23e7b1",
+  "texto": "is more than",
+  "voz": "Jessica",
+  "letras": 12,
+  "segundos": 1.28,
+  "semilla": null
+ },
+ "en/es_menos": {
+  "huella": "f3b1551ab720833e",
+  "texto": "is less than",
+  "voz": "Jessica",
+  "letras": 12,
+  "segundos": 1.47,
+  "semilla": null
+ },
+ "en/c3_f": {
+  "huella": "842dc24d530d30aa",
+  "texto": "Case solved! Every puppy has its plate.",
+  "voz": "Jessica",
+  "letras": 39,
+  "segundos": 2.44,
+  "semilla": null
+ },
+ "en/c4_i1": {
+  "huella": "71bd0fe782998fa9",
+  "texto": "Look! The Smudge left paw prints all over the garden.",
+  "voz": "Jessica",
+  "letras": 53,
+  "segundos": 3.37,
+  "semilla": null
+ },
+ "en/c4_i2": {
+  "huella": "78efb8386ad59626",
+  "texto": "The box on the left holds ten. Count all the paw prints and tap the number.",
+  "voz": "Jessica",
+  "letras": 75,
+  "segundos": 4.44,
+  "semilla": null
+ },
+ "en/c4_f": {
+  "huella": "14cedeab273366f2",
+  "texto": "Case solved! Now we know which way it went.",
+  "voz": "Jessica",
+  "letras": 43,
+  "segundos": 2.63,
+  "semilla": null
+ },
+ "en/c5_i1": {
+  "huella": "596638d332762376",
+  "texto": "To cross the river, we step on the stones in order. The Smudge hid a number.",
+  "voz": "Jessica",
+  "letras": 76,
+  "segundos": 4.72,
+  "semilla": null
+ },
+ "en/c5_i2": {
+  "huella": "696827247b071465",
+  "texto": "Look at the stones and tap the missing number.",
+  "voz": "Jessica",
+  "letras": 46,
+  "segundos": 2.4,
+  "semilla": null
+ },
+ "en/cualfalta": {
+  "huella": "6d246514b40c3062",
+  "texto": "Which number is missing?",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "en/c5_f": {
+  "huella": "3bb21397abcfbc33",
+  "texto": "Case solved! Now we can cross the river.",
+  "voz": "Jessica",
+  "letras": 40,
+  "segundos": 2.49,
+  "semilla": null
+ },
+ "en/c6_i1": {
+  "huella": "7d359c1edca9a9f9",
+  "texto": "At the market, the Smudge mixed up the coins.",
+  "voz": "Jessica",
+  "letras": 45,
+  "segundos": 2.72,
+  "semilla": null
+ },
+ "en/c6_i2": {
+  "huella": "9042d6869873ac7c",
+  "texto": "A penny is one cent. A nickel is five cents.",
+  "voz": "Jessica",
+  "letras": 44,
+  "segundos": 3.32,
+  "semilla": null
+ },
+ "en/c6_i3": {
+  "huella": "7e23d5fa6fb0568e",
+  "texto": "Look at the price and tap the coins until you pay exactly that.",
+  "voz": "Jessica",
+  "letras": 63,
+  "segundos": 3.51,
+  "semilla": null
+ },
+ "en/c6_paga": {
+  "huella": "84016fe8d2ef9d05",
+  "texto": "Pay this price.",
+  "voz": "Jessica",
+  "letras": 15,
+  "segundos": 1.33,
+  "semilla": null
+ },
+ "en/c6_pasaste": {
+  "huella": "e28f74d7de6668ce",
+  "texto": "That is a little too much. Let's take one coin away.",
+  "voz": "Jessica",
+  "letras": 52,
+  "segundos": 3.19,
+  "semilla": null
+ },
+ "en/centavos": {
+  "huella": "3aa07001d5de7dd3",
+  "texto": "cents.",
+  "voz": "Jessica",
+  "letras": 6,
+  "segundos": 0.96,
+  "semilla": null
+ },
+ "en/c6_f": {
+  "huella": "a620f8d871ef3aa5",
+  "texto": "Case solved! Now everyone at the market can pay.",
+  "voz": "Jessica",
+  "letras": 48,
+  "segundos": 3.0,
+  "semilla": null
+ },
+ "en/c7_i1": {
+  "huella": "e32651e5b00b7f36",
+  "texto": "There is the Smudge! It is hiding in the clock tower.",
+  "voz": "Jessica",
+  "letras": 53,
+  "segundos": 3.32,
+  "semilla": null
+ },
+ "en/c7_i2": {
+  "huella": "456d50b49893200d",
+  "texto": "To climb up, we must solve all the clues. You can do it!",
+  "voz": "Jessica",
+  "letras": 56,
+  "segundos": 3.14,
+  "semilla": null
+ },
+ "en/c7_f": {
+  "huella": "27536cf290ae7ec2",
+  "texto": "We made it to the top! Look who is here.",
+  "voz": "Jessica",
+  "letras": 40,
+  "segundos": 2.67,
+  "semilla": null
+ },
+ "en/c7_b1": {
+  "huella": "57aacfa470956311",
+  "texto": "Oh no! You found me. I only wanted to play with the star.",
+  "voz": "Callum",
+  "letras": 57,
+  "segundos": 4.06,
+  "semilla": null
+ },
+ "en/c7_b2": {
+  "huella": "b4ecb3d49f94fe89",
+  "texto": "I'm sorry, Wildstar. Here is your star.",
+  "voz": "Callum",
+  "letras": 39,
+  "segundos": 2.85,
+  "semilla": null
+ },
+ "en/c7_n1": {
+  "huella": "dbbaa8b2b52d3986",
+  "texto": "The star flew back to Wildstar, and it began to shine again.",
+  "voz": "George",
+  "letras": 60,
+  "segundos": 3.65,
+  "semilla": null
+ },
+ "en/c7_l1": {
+  "huella": "150d5078a710470d",
+  "texto": "We got the first star back! Two more to go.",
+  "voz": "Jessica",
+  "letras": 43,
+  "segundos": 2.53,
+  "semilla": null
+ },
+ "en/c7_l2": {
+  "huella": "91f48795de4ce881",
+  "texto": "The other Smudges ran away to Music Valley and Animal Castle. We will go there soon.",
+  "voz": "Jessica",
+  "letras": 84,
+  "segundos": 4.9,
+  "semilla": null
+ },
+ "en/num0": {
+  "huella": "5e8a317e47017cdf",
+  "texto": "Zero.",
+  "voz": "Jessica",
+  "letras": 5,
+  "segundos": 1.0,
+  "semilla": null
+ },
+ "en/num1": {
+  "huella": "952aa39a28cd7cbf",
+  "texto": "One.",
+  "voz": "Jessica",
+  "letras": 4,
+  "segundos": 0.77,
+  "semilla": null
+ },
+ "en/num2": {
+  "huella": "00e1ea4b61ae89b6",
+  "texto": "Two.",
+  "voz": "Jessica",
+  "letras": 4,
+  "segundos": 0.82,
+  "semilla": null
+ },
+ "en/num3": {
+  "huella": "73f246c796d2fbe0",
+  "texto": "Three.",
+  "voz": "Jessica",
+  "letras": 6,
+  "segundos": 0.82,
+  "semilla": null
+ },
+ "en/num4": {
+  "huella": "b9154d4848ccea30",
+  "texto": "Four.",
+  "voz": "Jessica",
+  "letras": 5,
+  "segundos": 0.82,
+  "semilla": null
+ },
+ "en/num5": {
+  "huella": "810ef6ffc23c3600",
+  "texto": "Five.",
+  "voz": "Jessica",
+  "letras": 5,
+  "segundos": 0.91,
+  "semilla": null
+ },
+ "en/num6": {
+  "huella": "e650ed168772b9ab",
+  "texto": "Six.",
+  "voz": "Jessica",
+  "letras": 4,
+  "segundos": 0.96,
+  "semilla": null
+ },
+ "en/num7": {
+  "huella": "36962960584246e2",
+  "texto": "Seven.",
+  "voz": "Jessica",
+  "letras": 6,
+  "segundos": 0.96,
+  "semilla": null
+ },
+ "en/num8": {
+  "huella": "7b1192fa87ded35a",
+  "texto": "Eight.",
+  "voz": "Jessica",
+  "letras": 6,
+  "segundos": 0.86,
+  "semilla": null
+ },
+ "en/num9": {
+  "huella": "1b92ed17c6766bf9",
+  "texto": "Nine.",
+  "voz": "Jessica",
+  "letras": 5,
+  "segundos": 0.86,
+  "semilla": null
+ },
+ "en/num10": {
+  "huella": "c9709aec60a87729",
+  "texto": "Ten.",
+  "voz": "Jessica",
+  "letras": 4,
+  "segundos": 0.91,
+  "semilla": null
+ },
+ "en/num11": {
+  "huella": "7356e5ef2a148ee4",
+  "texto": "Eleven.",
+  "voz": "Jessica",
+  "letras": 7,
+  "segundos": 0.96,
+  "semilla": null
+ },
+ "en/num12": {
+  "huella": "3817365d0068d57f",
+  "texto": "Twelve.",
+  "voz": "Jessica",
+  "letras": 7,
+  "segundos": 0.91,
+  "semilla": null
+ },
+ "en/num13": {
+  "huella": "78ce45e34dd33fea",
+  "texto": "Thirteen.",
+  "voz": "Jessica",
+  "letras": 9,
+  "segundos": 1.1,
+  "semilla": null
+ },
+ "en/num14": {
+  "huella": "1f8f09d14f1c1990",
+  "texto": "Fourteen.",
+  "voz": "Jessica",
+  "letras": 9,
+  "segundos": 1.05,
+  "semilla": null
+ },
+ "en/num15": {
+  "huella": "b69fd644c1e53653",
+  "texto": "Fifteen.",
+  "voz": "Jessica",
+  "letras": 8,
+  "segundos": 1.1,
+  "semilla": null
+ },
+ "en/num16": {
+  "huella": "11d304fa4eb502b2",
+  "texto": "Sixteen.",
+  "voz": "Jessica",
+  "letras": 8,
+  "segundos": 1.1,
+  "semilla": null
+ },
+ "en/num17": {
+  "huella": "51d6f40b35d39168",
+  "texto": "Seventeen.",
+  "voz": "Jessica",
+  "letras": 10,
+  "segundos": 1.1,
+  "semilla": null
+ },
+ "en/num18": {
+  "huella": "c18a18cd7ccbefe5",
+  "texto": "Eighteen.",
+  "voz": "Jessica",
+  "letras": 9,
+  "segundos": 1.1,
+  "semilla": null
+ },
+ "en/num19": {
+  "huella": "4314cf364772d2db",
+  "texto": "Nineteen.",
+  "voz": "Jessica",
+  "letras": 9,
+  "segundos": 1.1,
+  "semilla": null
+ },
+ "en/num20": {
+  "huella": "9ecc1900b8b96073",
+  "texto": "Twenty.",
+  "voz": "Jessica",
+  "letras": 7,
+  "segundos": 0.86,
+  "semilla": null
+ },
+ "es/f_mira": {
+  "huella": "ebef7370ab95f80b",
+  "texto": "Primero mira cómo lo hago yo.",
+  "voz": "Jessica",
+  "letras": 29,
+  "segundos": 1.79,
+  "semilla": null
+ },
+ "es/f_otra": {
+  "huella": "4cf58feb4b22e3db",
+  "texto": "Hoy te lo muestro de otra manera.",
+  "voz": "Jessica",
+  "letras": 33,
+  "segundos": 1.75,
+  "semilla": null
+ },
+ "es/f_juntas": {
+  "huella": "86f166bb381b062b",
+  "texto": "Ahora lo hacemos juntas. Toca lo que brilla.",
+  "voz": "Jessica",
+  "letras": 44,
+  "segundos": 2.63,
+  "semilla": null
+ },
+ "es/f_sola": {
+  "huella": "1cbdf93e052c8e31",
+  "texto": "Ahora tú sola. Yo estoy aquí si me necesitas.",
+  "voz": "Jessica",
+  "letras": 45,
+  "segundos": 3.14,
+  "semilla": null
+ },
+ "es/f_bombilla": {
+  "huella": "217a700d057c2a6f",
+  "texto": "Si quieres verlo otra vez, toca la bombilla.",
+  "voz": "Jessica",
+  "letras": 44,
+  "segundos": 2.44,
+  "semilla": null
+ },
+ "es/l_con1": {
+  "huella": "651d43748b916459",
+  "texto": "Toco cada una, una sola vez, y digo un número.",
+  "voz": "Jessica",
+  "letras": 46,
+  "segundos": 3.97,
+  "semilla": null
+ },
+ "es/l_con2": {
+  "huella": "11777cda025b5d14",
+  "texto": "El último número que dije es cuántas hay.",
+  "voz": "Jessica",
+  "letras": 41,
+  "segundos": 2.4,
+  "semilla": null
+ },
+ "es/l_con_f": {
+  "huella": "773189d7a2945b29",
+  "texto": "Primero las pongo en fila, para no saltarme ninguna.",
+  "voz": "Jessica",
+  "letras": 52,
+  "segundos": 3.14,
+  "semilla": null
+ },
+ "es/l_vei1": {
+  "huella": "57554aed40d4a63a",
+  "texto": "Este cuadro está lleno: son diez. No los cuento uno por uno.",
+  "voz": "Jessica",
+  "letras": 60,
+  "segundos": 3.88,
+  "semilla": null
+ },
+ "es/l_vei2": {
+  "huella": "34cfc4707552768f",
+  "texto": "Sigo contando desde el diez.",
+  "voz": "Jessica",
+  "letras": 28,
+  "segundos": 1.88,
+  "semilla": null
+ },
+ "es/l_vol1": {
+  "huella": "813d96c7da93930a",
+  "texto": "Cada número mira para un solo lado. Mira cómo se escribe.",
+  "voz": "Jessica",
+  "letras": 57,
+  "segundos": 3.84,
+  "semilla": null
+ },
+ "es/l_com1": {
+  "huella": "7827b2205ecb3cce",
+  "texto": "Cuento cada plato. El número más grande es donde hay más.",
+  "voz": "Jessica",
+  "letras": 57,
+  "segundos": 3.51,
+  "semilla": null
+ },
+ "es/l_com2": {
+  "huella": "400f2ea8ba388a4c",
+  "texto": "Los pongo en parejas. El plato al que le sobran tiene más.",
+  "voz": "Jessica",
+  "letras": 58,
+  "segundos": 3.65,
+  "semilla": null
+ },
+ "es/l_fal1": {
+  "huella": "2c07d4d6887371e0",
+  "texto": "Los números van en orden. Los digo uno por uno y oigo cuál falta.",
+  "voz": "Jessica",
+  "letras": 65,
+  "segundos": 4.3,
+  "semilla": null
+ },
+ "es/c8_i1": {
+  "huella": "10499eb116ea7bcb",
+  "texto": "El panadero quiere poner juntas las galletas de dos bandejas.",
+  "voz": "Jessica",
+  "letras": 61,
+  "segundos": 3.28,
+  "semilla": null
+ },
+ "es/c8_f": {
+  "huella": "ef5eede631e8411b",
+  "texto": "¡Caso resuelto! Ya sabes juntar dos grupos.",
+  "voz": "Jessica",
+  "letras": 43,
+  "segundos": 3.05,
+  "semilla": null
+ },
+ "es/l_jun1": {
+  "huella": "6a04416fc1d32e84",
+  "texto": "Junto las dos bandejas en el plato y las cuento todas.",
+  "voz": "Jessica",
+  "letras": 54,
+  "segundos": 3.32,
+  "semilla": null
+ },
+ "es/l_jun_d": {
+  "huella": "07723109971d07eb",
+  "texto": "Levanto dedos en las dos manos y los cuento todos.",
+  "voz": "Jessica",
+  "letras": 50,
+  "segundos": 2.95,
+  "semilla": null
+ },
+ "es/total": {
+  "huella": "ff87298248638d12",
+  "texto": "¿Cuántas hay en total?",
+  "voz": "Jessica",
+  "letras": 22,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "es/c9_i1": {
+  "huella": "546a72b0c98e9449",
+  "texto": "Vamos a escribir las cuentas con dos signos nuevos.",
+  "voz": "Jessica",
+  "letras": 51,
+  "segundos": 2.81,
+  "semilla": null
+ },
+ "es/c9_f": {
+  "huella": "a48c731c7070e859",
+  "texto": "¡Caso resuelto! Ya conoces el más y el igual.",
+  "voz": "Jessica",
+  "letras": 45,
+  "segundos": 3.19,
+  "semilla": null
+ },
+ "es/l_sig1": {
+  "huella": "11381c0c3f185693",
+  "texto": "Este signo se llama más. Quiere decir juntar.",
+  "voz": "Jessica",
+  "letras": 45,
+  "segundos": 3.42,
+  "semilla": null
+ },
+ "es/l_sig2": {
+  "huella": "831b170b1b46145f",
+  "texto": "Este signo se llama igual. Después va cuántas hay en total.",
+  "voz": "Jessica",
+  "letras": 59,
+  "segundos": 3.74,
+  "semilla": null
+ },
+ "es/toca_mas": {
+  "huella": "f157ac78caab57a0",
+  "texto": "Toca el signo más.",
+  "voz": "Jessica",
+  "letras": 18,
+  "segundos": 1.37,
+  "semilla": null
+ },
+ "es/toca_igual": {
+  "huella": "8c299a444ae9540e",
+  "texto": "Toca el signo igual.",
+  "voz": "Jessica",
+  "letras": 20,
+  "segundos": 1.47,
+  "semilla": null
+ },
+ "es/c10_i1": {
+  "huella": "c63c5f3b8cd13b5d",
+  "texto": "En el jardín vamos a contar más rápido, sin empezar desde el uno.",
+  "voz": "Jessica",
+  "letras": 65,
+  "segundos": 3.7,
+  "semilla": null
+ },
+ "es/c10_f": {
+  "huella": "c8be325f0bcca901",
+  "texto": "¡Caso resuelto! Ya sabes seguir contando desde el cinco.",
+  "voz": "Jessica",
+  "letras": 56,
+  "segundos": 3.88,
+  "semilla": null
+ },
+ "es/l_cin1": {
+  "huella": "005d34677ca521f8",
+  "texto": "Una mano llena son cinco. No tengo que contarla.",
+  "voz": "Jessica",
+  "letras": 48,
+  "segundos": 3.28,
+  "semilla": null
+ },
+ "es/l_cin_c": {
+  "huella": "9e072588e027479d",
+  "texto": "Una fila llena son cinco. No tengo que contarla.",
+  "voz": "Jessica",
+  "letras": 48,
+  "segundos": 3.23,
+  "semilla": null
+ },
+ "es/l_cin2": {
+  "huella": "3121ea3fe0bfd2e4",
+  "texto": "Digo cinco, y sigo contando.",
+  "voz": "Jessica",
+  "letras": 28,
+  "segundos": 1.88,
+  "semilla": null
+ },
+ "es/cuantos": {
+  "huella": "364913a98d912c9e",
+  "texto": "¿Cuántos hay?",
+  "voz": "Jessica",
+  "letras": 13,
+  "segundos": 1.33,
+  "semilla": null
+ },
+ "es/c11_i1": {
+  "huella": "6039338ac4a4a5b0",
+  "texto": "Antes de comprar, vamos a conocer bien las monedas.",
+  "voz": "Jessica",
+  "letras": 51,
+  "segundos": 3.19,
+  "semilla": null
+ },
+ "es/c11_f": {
+  "huella": "dd4ed501c856ea93",
+  "texto": "¡Caso resuelto! Ya sabes que un nickel vale cinco.",
+  "voz": "Jessica",
+  "letras": 50,
+  "segundos": 3.42,
+  "semilla": null
+ },
+ "es/l_cam1": {
+  "huella": "5416df4c41fac0e9",
+  "texto": "Cinco pennies se cambian por un nickel. Vale lo mismo.",
+  "voz": "Jessica",
+  "letras": 54,
+  "segundos": 3.42,
+  "semilla": null
+ },
+ "es/l_cam_p": {
+  "huella": "a002d3444296112d",
+  "texto": "Dentro del nickel hay cinco centavos, aunque sea una sola moneda.",
+  "voz": "Jessica",
+  "letras": 65,
+  "segundos": 3.97,
+  "semilla": null
+ },
+ "es/cam_cual5": {
+  "huella": "33532f6510848fc2",
+  "texto": "Toca la moneda que vale cinco.",
+  "voz": "Jessica",
+  "letras": 30,
+  "segundos": 1.93,
+  "semilla": null
+ },
+ "es/cam_vale": {
+  "huella": "54bc75a3b09f4486",
+  "texto": "¿Cuánto vale esta moneda?",
+  "voz": "Jessica",
+  "letras": 25,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "es/cam_igual": {
+  "huella": "5bc79124573ab543",
+  "texto": "¿Cuál grupo vale lo mismo que el nickel?",
+  "voz": "Jessica",
+  "letras": 40,
+  "segundos": 2.16,
+  "semilla": null
+ },
+ "es/cam_mas": {
+  "huella": "fe69797b6fa509d0",
+  "texto": "¿Qué vale más?",
+  "voz": "Jessica",
+  "letras": 14,
+  "segundos": 1.19,
+  "semilla": null
+ },
+ "es/cam_inv": {
+  "huella": "0e858906d26192b7",
+  "texto": "¿Qué moneda vale lo mismo que todos estos pennies?",
+  "voz": "Jessica",
+  "letras": 50,
+  "segundos": 3.05,
+  "semilla": null
+ },
+ "es/c6_ya5": {
+  "huella": "bc4f9cfb94c7c95e",
+  "texto": "Ya puse el nickel. Sigue tú con los pennies hasta llegar al precio.",
+  "voz": "Jessica",
+  "letras": 67,
+  "segundos": 4.16,
+  "semilla": null
+ },
+ "es/l_mon1": {
+  "huella": "cafab04e319a3b80",
+  "texto": "El nickel me lleva de un salto hasta el cinco.",
+  "voz": "Jessica",
+  "letras": 46,
+  "segundos": 2.49,
+  "semilla": null
+ },
+ "es/l_mon2": {
+  "huella": "3ba3f724fcfb6ea7",
+  "texto": "Sigo con los pennies, de uno en uno.",
+  "voz": "Jessica",
+  "letras": 36,
+  "segundos": 2.49,
+  "semilla": null
+ },
+ "es/l_mon_c": {
+  "huella": "46c4b7eab33c890d",
+  "texto": "El nickel guarda cinco. Los cuento todos.",
+  "voz": "Jessica",
+  "letras": 41,
+  "segundos": 2.63,
+  "semilla": null
+ },
+ "es/l_mon3": {
+  "huella": "646baac4a26900c7",
+  "texto": "¡Justo el precio!",
+  "voz": "Jessica",
+  "letras": 17,
+  "segundos": 1.33,
+  "semilla": null
+ },
+ "es/m_dia": {
+  "huella": "b9858210a91c26ec",
+  "texto": "Esta estrella es tu práctica de hoy.",
+  "voz": "Jessica",
+  "letras": 36,
+  "segundos": 2.21,
+  "semilla": null
+ },
+ "es/dia_i": {
+  "huella": "8dcb1f38b8fd512b",
+  "texto": "Esta es la práctica de hoy: un poquito de lo que ya sabes y un poquito de lo nuevo.",
+  "voz": "Jessica",
+  "letras": 83,
+  "segundos": 5.46,
+  "semilla": null
+ },
+ "es/dia_f": {
+  "huella": "41515f0655c8b944",
+  "texto": "¡Práctica terminada! Cada día sabes un poquito más.",
+  "voz": "Jessica",
+  "letras": 51,
+  "segundos": 3.32,
+  "semilla": null
+ },
+ "es/ys_1_1": {
+  "huella": "a7f6e56e28dffd70",
+  "texto": "Uno y uno son dos.",
+  "voz": "Jessica",
+  "letras": 18,
+  "segundos": 1.47,
+  "semilla": 21
+ },
+ "es/q_1_1": {
+  "huella": "b0158b125ee9c7d3",
+  "texto": "¿Cuánto es uno más uno?",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/mi_1_1": {
+  "huella": "31508948adbee835",
+  "texto": "Uno más uno es igual a dos.",
+  "voz": "Jessica",
+  "letras": 27,
+  "segundos": 1.7,
+  "semilla": null
+ },
+ "es/ys_1_2": {
+  "huella": "a5910764549b8d0e",
+  "texto": "Uno y dos son tres.",
+  "voz": "Jessica",
+  "letras": 19,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "es/q_1_2": {
+  "huella": "ba84866eb3bda0e2",
+  "texto": "¿Cuánto es uno más dos?",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.56,
+  "semilla": null
+ },
+ "es/mi_1_2": {
+  "huella": "87bd0b807cec0869",
+  "texto": "Uno más dos es igual a tres.",
+  "voz": "Jessica",
+  "letras": 28,
+  "segundos": 1.75,
+  "semilla": null
+ },
+ "es/ys_1_3": {
+  "huella": "d2abdcaaa060bc06",
+  "texto": "Uno y tres son cuatro.",
+  "voz": "Jessica",
+  "letras": 22,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/q_1_3": {
+  "huella": "66c56ec7e929affb",
+  "texto": "¿Cuánto es uno más tres?",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.56,
+  "semilla": null
+ },
+ "es/mi_1_3": {
+  "huella": "d2e4ba577a767cdc",
+  "texto": "Uno más tres es igual a cuatro.",
+  "voz": "Jessica",
+  "letras": 31,
+  "segundos": 1.88,
+  "semilla": null
+ },
+ "es/ys_1_4": {
+  "huella": "3ece4ec00a3aac82",
+  "texto": "Uno y cuatro son cinco.",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.56,
+  "semilla": null
+ },
+ "es/q_1_4": {
+  "huella": "c42b7b4acb6296b6",
+  "texto": "¿Cuánto es uno más cuatro?",
+  "voz": "Jessica",
+  "letras": 26,
+  "segundos": 1.47,
+  "semilla": null
+ },
+ "es/mi_1_4": {
+  "huella": "fb947355bf33cee9",
+  "texto": "Uno más cuatro es igual a cinco.",
+  "voz": "Jessica",
+  "letras": 32,
+  "segundos": 2.02,
+  "semilla": null
+ },
+ "es/ys_2_1": {
+  "huella": "f6fed3f9a226e7a6",
+  "texto": "Dos y uno son tres.",
+  "voz": "Jessica",
+  "letras": 19,
+  "segundos": 1.47,
+  "semilla": null
+ },
+ "es/q_2_1": {
+  "huella": "d9452ecf49209a60",
+  "texto": "¿Cuánto es dos más uno?",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/mi_2_1": {
+  "huella": "f6524a26202fac40",
+  "texto": "Dos más uno es igual a tres.",
+  "voz": "Jessica",
+  "letras": 28,
+  "segundos": 1.84,
+  "semilla": null
+ },
+ "es/ys_2_2": {
+  "huella": "8a403332a64d6d00",
+  "texto": "Dos y dos son cuatro.",
+  "voz": "Jessica",
+  "letras": 21,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "es/q_2_2": {
+  "huella": "20ab1f0711723415",
+  "texto": "¿Cuánto es dos más dos?",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/mi_2_2": {
+  "huella": "f437ba7efa8aadbf",
+  "texto": "Dos más dos es igual a cuatro.",
+  "voz": "Jessica",
+  "letras": 30,
+  "segundos": 1.7,
+  "semilla": null
+ },
+ "es/ys_2_3": {
+  "huella": "1300a4c47390b7eb",
+  "texto": "Dos y tres son cinco.",
+  "voz": "Jessica",
+  "letras": 21,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/q_2_3": {
+  "huella": "fca3acc828d86500",
+  "texto": "¿Cuánto es dos más tres?",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/mi_2_3": {
+  "huella": "deac3f2d1d78a595",
+  "texto": "Dos más tres es igual a cinco.",
+  "voz": "Jessica",
+  "letras": 30,
+  "segundos": 1.84,
+  "semilla": null
+ },
+ "es/ys_3_1": {
+  "huella": "3f79c9def233adf1",
+  "texto": "Tres y uno son cuatro.",
+  "voz": "Jessica",
+  "letras": 22,
+  "segundos": 1.56,
+  "semilla": null
+ },
+ "es/q_3_1": {
+  "huella": "40f5b08568912eed",
+  "texto": "¿Cuánto es tres más uno?",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.61,
+  "semilla": null
+ },
+ "es/mi_3_1": {
+  "huella": "8ca5668f26f031ab",
+  "texto": "Tres más uno es igual a cuatro.",
+  "voz": "Jessica",
+  "letras": 31,
+  "segundos": 1.93,
+  "semilla": null
+ },
+ "es/ys_3_2": {
+  "huella": "cef5a3788941fc7e",
+  "texto": "Tres y dos son cinco.",
+  "voz": "Jessica",
+  "letras": 21,
+  "segundos": 1.65,
+  "semilla": null
+ },
+ "es/q_3_2": {
+  "huella": "a78959199f03dab9",
+  "texto": "¿Cuánto es tres más dos?",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.56,
+  "semilla": null
+ },
+ "es/mi_3_2": {
+  "huella": "381ee12bb957063f",
+  "texto": "Tres más dos es igual a cinco.",
+  "voz": "Jessica",
+  "letras": 30,
+  "segundos": 1.84,
+  "semilla": null
+ },
+ "es/ys_4_1": {
+  "huella": "3de85c9d0268006a",
+  "texto": "Cuatro y uno son cinco.",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/q_4_1": {
+  "huella": "395ce1c93baa7e2c",
+  "texto": "¿Cuánto es cuatro más uno?",
+  "voz": "Jessica",
+  "letras": 26,
+  "segundos": 1.61,
+  "semilla": 5
+ },
+ "es/mi_4_1": {
+  "huella": "327a855f01a07cff",
+  "texto": "Cuatro más uno es igual a cinco.",
+  "voz": "Jessica",
+  "letras": 32,
+  "segundos": 1.98,
+  "semilla": null
+ },
+ "es/ys_5_1": {
+  "huella": "fcecf0af149f0a0e",
+  "texto": "Cinco y uno son seis.",
+  "voz": "Jessica",
+  "letras": 21,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/q_5_1": {
+  "huella": "1c3089bb503d8955",
+  "texto": "¿Cuánto es cinco más uno?",
+  "voz": "Jessica",
+  "letras": 25,
+  "segundos": 1.65,
+  "semilla": null
+ },
+ "es/mi_5_1": {
+  "huella": "f3fd80b0276c2631",
+  "texto": "Cinco más uno es igual a seis.",
+  "voz": "Jessica",
+  "letras": 30,
+  "segundos": 1.88,
+  "semilla": null
+ },
+ "es/ys_5_2": {
+  "huella": "96a371eb14e98ea8",
+  "texto": "Cinco y dos son siete.",
+  "voz": "Jessica",
+  "letras": 22,
+  "segundos": 1.56,
+  "semilla": null
+ },
+ "es/q_5_2": {
+  "huella": "c76047ba9f60b232",
+  "texto": "¿Cuánto es cinco más dos?",
+  "voz": "Jessica",
+  "letras": 25,
+  "segundos": 1.56,
+  "semilla": 21
+ },
+ "es/mi_5_2": {
+  "huella": "94892a1e26c048ea",
+  "texto": "Cinco más dos es igual a siete.",
+  "voz": "Jessica",
+  "letras": 31,
+  "segundos": 1.98,
+  "semilla": null
+ },
+ "es/ys_5_3": {
+  "huella": "59f82ced887457d6",
+  "texto": "Cinco y tres son ocho.",
+  "voz": "Jessica",
+  "letras": 22,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/q_5_3": {
+  "huella": "91ada2f640145d83",
+  "texto": "¿Cuánto es cinco más tres?",
+  "voz": "Jessica",
+  "letras": 26,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/mi_5_3": {
+  "huella": "ff7c727d1ff401ae",
+  "texto": "Cinco más tres es igual a ocho.",
+  "voz": "Jessica",
+  "letras": 31,
+  "segundos": 2.21,
+  "semilla": null
+ },
+ "es/ys_5_4": {
+  "huella": "abcbc4d6d8cc5e79",
+  "texto": "Cinco y cuatro son nueve.",
+  "voz": "Jessica",
+  "letras": 25,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/q_5_4": {
+  "huella": "7244d0405855f69b",
+  "texto": "¿Cuánto es cinco más cuatro?",
+  "voz": "Jessica",
+  "letras": 28,
+  "segundos": 1.65,
+  "semilla": null
+ },
+ "es/mi_5_4": {
+  "huella": "7f07ea93885394fe",
+  "texto": "Cinco más cuatro es igual a nueve.",
+  "voz": "Jessica",
+  "letras": 34,
+  "segundos": 1.98,
+  "semilla": null
+ },
+ "es/ys_5_5": {
+  "huella": "a9ed3215dd867e2f",
+  "texto": "Cinco y cinco son diez.",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "es/q_5_5": {
+  "huella": "216f97f9bdcbbaf8",
+  "texto": "¿Cuánto es cinco más cinco?",
+  "voz": "Jessica",
+  "letras": 27,
+  "segundos": 1.65,
+  "semilla": null
+ },
+ "es/mi_5_5": {
+  "huella": "88996574442c1bc0",
+  "texto": "Cinco más cinco es igual a diez.",
+  "voz": "Jessica",
+  "letras": 32,
+  "segundos": 1.93,
+  "semilla": null
+ },
+ "en/f_mira": {
+  "huella": "115c9e172d6b0655",
+  "texto": "First, watch how I do it.",
+  "voz": "Jessica",
+  "letras": 25,
+  "segundos": 1.61,
+  "semilla": null
+ },
+ "en/f_otra": {
+  "huella": "f6348d8bebf82b56",
+  "texto": "Today I will show you another way.",
+  "voz": "Jessica",
+  "letras": 34,
+  "segundos": 1.88,
+  "semilla": null
+ },
+ "en/f_juntas": {
+  "huella": "45e6209e3bf06495",
+  "texto": "Now let's do it together. Tap what glows.",
+  "voz": "Jessica",
+  "letras": 41,
+  "segundos": 2.44,
+  "semilla": null
+ },
+ "en/f_sola": {
+  "huella": "e6b28d4587efe478",
+  "texto": "Now you try. I am right here if you need me.",
+  "voz": "Jessica",
+  "letras": 44,
+  "segundos": 2.53,
+  "semilla": null
+ },
+ "en/f_bombilla": {
+  "huella": "845a7498db2a4395",
+  "texto": "If you want to see it again, tap the light bulb.",
+  "voz": "Jessica",
+  "letras": 48,
+  "segundos": 2.63,
+  "semilla": null
+ },
+ "en/l_con1": {
+  "huella": "7b04c20347dd5521",
+  "texto": "I touch each one, just once, and I say a number.",
+  "voz": "Jessica",
+  "letras": 48,
+  "segundos": 3.0,
+  "semilla": null
+ },
+ "en/l_con2": {
+  "huella": "ac0b29502dd1beb9",
+  "texto": "The last number I said tells how many there are.",
+  "voz": "Jessica",
+  "letras": 48,
+  "segundos": 2.53,
+  "semilla": null
+ },
+ "en/l_con_f": {
+  "huella": "2dd43cefbb430d09",
+  "texto": "First I line them up, so I don't skip any.",
+  "voz": "Jessica",
+  "letras": 42,
+  "segundos": 2.44,
+  "semilla": null
+ },
+ "en/l_vei1": {
+  "huella": "b2f244fbca4366c7",
+  "texto": "This box is full: that is ten. I don't count them one by one.",
+  "voz": "Jessica",
+  "letras": 61,
+  "segundos": 4.58,
+  "semilla": null
+ },
+ "en/l_vei2": {
+  "huella": "cad5f7e942a5697c",
+  "texto": "I keep counting from ten.",
+  "voz": "Jessica",
+  "letras": 25,
+  "segundos": 1.61,
+  "semilla": null
+ },
+ "en/l_vol1": {
+  "huella": "d8587e1ebc24a406",
+  "texto": "Each number faces only one way. Watch how to write it.",
+  "voz": "Jessica",
+  "letras": 54,
+  "segundos": 3.6,
+  "semilla": null
+ },
+ "en/l_com1": {
+  "huella": "c56a447fc3b9459b",
+  "texto": "I count each plate. The bigger number has more.",
+  "voz": "Jessica",
+  "letras": 47,
+  "segundos": 3.09,
+  "semilla": null
+ },
+ "en/l_com2": {
+  "huella": "9208bf559021c8d4",
+  "texto": "I match them in pairs. The plate with extras has more.",
+  "voz": "Jessica",
+  "letras": 54,
+  "segundos": 3.23,
+  "semilla": null
+ },
+ "en/l_fal1": {
+  "huella": "30359eb72d26d04c",
+  "texto": "Numbers go in order. I say them one by one and hear which one is missing.",
+  "voz": "Jessica",
+  "letras": 73,
+  "segundos": 4.49,
+  "semilla": null
+ },
+ "en/c8_i1": {
+  "huella": "a5b09cd522e650bf",
+  "texto": "The baker wants to put the cookies from two trays together.",
+  "voz": "Jessica",
+  "letras": 59,
+  "segundos": 2.91,
+  "semilla": null
+ },
+ "en/c8_f": {
+  "huella": "91761cd4aef61409",
+  "texto": "Case solved! Now you can put two groups together.",
+  "voz": "Jessica",
+  "letras": 49,
+  "segundos": 2.95,
+  "semilla": null
+ },
+ "en/l_jun1": {
+  "huella": "5f56b6e3233c0f38",
+  "texto": "I put both trays on the plate and count them all.",
+  "voz": "Jessica",
+  "letras": 49,
+  "segundos": 2.58,
+  "semilla": null
+ },
+ "en/l_jun_d": {
+  "huella": "6ac5776d5ea27953",
+  "texto": "I hold up fingers on both hands and count them all.",
+  "voz": "Jessica",
+  "letras": 51,
+  "segundos": 2.81,
+  "semilla": null
+ },
+ "en/total": {
+  "huella": "cd39968f9e127a6d",
+  "texto": "How many are there in all?",
+  "voz": "Jessica",
+  "letras": 26,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "en/c9_i1": {
+  "huella": "6bd4486b68af978c",
+  "texto": "Let's write our sums with two new signs.",
+  "voz": "Jessica",
+  "letras": 40,
+  "segundos": 2.4,
+  "semilla": null
+ },
+ "en/c9_f": {
+  "huella": "655d27bcf06ab357",
+  "texto": "Case solved! Now you know plus and equals.",
+  "voz": "Jessica",
+  "letras": 42,
+  "segundos": 2.63,
+  "semilla": null
+ },
+ "en/l_sig1": {
+  "huella": "9eee6506452dd953",
+  "texto": "This sign is called plus. It means put together.",
+  "voz": "Jessica",
+  "letras": 48,
+  "segundos": 3.56,
+  "semilla": null
+ },
+ "en/l_sig2": {
+  "huella": "fc05686a5ab0031b",
+  "texto": "This sign is called equals. After it comes how many in all.",
+  "voz": "Jessica",
+  "letras": 59,
+  "segundos": 3.51,
+  "semilla": null
+ },
+ "en/toca_mas": {
+  "huella": "572f4716eeb0263c",
+  "texto": "Tap the plus sign.",
+  "voz": "Jessica",
+  "letras": 18,
+  "segundos": 1.37,
+  "semilla": null
+ },
+ "en/toca_igual": {
+  "huella": "6bbd3b46d561e7c8",
+  "texto": "Tap the equals sign.",
+  "voz": "Jessica",
+  "letras": 20,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/c10_i1": {
+  "huella": "26a674e77fe62234",
+  "texto": "In the garden we will count faster, without starting from one.",
+  "voz": "Jessica",
+  "letras": 62,
+  "segundos": 3.09,
+  "semilla": null
+ },
+ "en/c10_f": {
+  "huella": "58313437a0c06f0d",
+  "texto": "Case solved! Now you can count on from five.",
+  "voz": "Jessica",
+  "letras": 44,
+  "segundos": 2.81,
+  "semilla": null
+ },
+ "en/l_cin1": {
+  "huella": "6b17a0d20e5a822a",
+  "texto": "A full hand is five. I don't have to count it.",
+  "voz": "Jessica",
+  "letras": 46,
+  "segundos": 2.81,
+  "semilla": null
+ },
+ "en/l_cin_c": {
+  "huella": "06cd04855d9c7d0f",
+  "texto": "A full row is five. I don't have to count it.",
+  "voz": "Jessica",
+  "letras": 45,
+  "segundos": 2.95,
+  "semilla": null
+ },
+ "en/l_cin2": {
+  "huella": "a91ccae3a3358e58",
+  "texto": "I say five, and I keep counting.",
+  "voz": "Jessica",
+  "letras": 32,
+  "segundos": 2.07,
+  "semilla": null
+ },
+ "en/cuantos": {
+  "huella": "9b6e1f48ea6f8a1a",
+  "texto": "How many are there?",
+  "voz": "Jessica",
+  "letras": 19,
+  "segundos": 1.28,
+  "semilla": null
+ },
+ "en/c11_i1": {
+  "huella": "77c3e0bb6d6c9146",
+  "texto": "Before we shop, let's get to know the coins.",
+  "voz": "Jessica",
+  "letras": 44,
+  "segundos": 2.44,
+  "semilla": null
+ },
+ "en/c11_f": {
+  "huella": "400af0130f96508d",
+  "texto": "Case solved! Now you know a nickel is worth five.",
+  "voz": "Jessica",
+  "letras": 49,
+  "segundos": 3.32,
+  "semilla": null
+ },
+ "en/l_cam1": {
+  "huella": "c5d074fb6e7a9afd",
+  "texto": "Five pennies trade for one nickel. It is worth the same.",
+  "voz": "Jessica",
+  "letras": 56,
+  "segundos": 3.65,
+  "semilla": null
+ },
+ "en/l_cam_p": {
+  "huella": "1a5264f4276ba450",
+  "texto": "Inside the nickel there are five cents, even though it is just one coin.",
+  "voz": "Jessica",
+  "letras": 72,
+  "segundos": 4.11,
+  "semilla": null
+ },
+ "en/cam_cual5": {
+  "huella": "c187d85357b2eabc",
+  "texto": "Tap the coin that is worth five.",
+  "voz": "Jessica",
+  "letras": 32,
+  "segundos": 2.07,
+  "semilla": null
+ },
+ "en/cam_vale": {
+  "huella": "ec0510b0e0fe0672",
+  "texto": "How much is this coin worth?",
+  "voz": "Jessica",
+  "letras": 28,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/cam_igual": {
+  "huella": "aeb668e76856b80c",
+  "texto": "Which group is worth the same as the nickel?",
+  "voz": "Jessica",
+  "letras": 44,
+  "segundos": 2.26,
+  "semilla": null
+ },
+ "en/cam_mas": {
+  "huella": "df6ac9f7c93d248b",
+  "texto": "Which is worth more?",
+  "voz": "Jessica",
+  "letras": 20,
+  "segundos": 1.33,
+  "semilla": null
+ },
+ "en/cam_inv": {
+  "huella": "5d6052dbcb7462df",
+  "texto": "Which coin is worth the same as all these pennies?",
+  "voz": "Jessica",
+  "letras": 50,
+  "segundos": 2.63,
+  "semilla": null
+ },
+ "en/c6_ya5": {
+  "huella": "6d35684e1436bac6",
+  "texto": "I put the nickel down. You add pennies until you reach the price.",
+  "voz": "Jessica",
+  "letras": 65,
+  "segundos": 4.35,
+  "semilla": null
+ },
+ "en/l_mon1": {
+  "huella": "84fc3926cc64a498",
+  "texto": "The nickel takes me to five in one jump.",
+  "voz": "Jessica",
+  "letras": 40,
+  "segundos": 2.07,
+  "semilla": null
+ },
+ "en/l_mon2": {
+  "huella": "f8e41deeac99bb6d",
+  "texto": "I keep going with pennies, one at a time.",
+  "voz": "Jessica",
+  "letras": 41,
+  "segundos": 2.3,
+  "semilla": null
+ },
+ "en/l_mon_c": {
+  "huella": "280bf400a39a4a2f",
+  "texto": "The nickel holds five. I count them all.",
+  "voz": "Jessica",
+  "letras": 40,
+  "segundos": 2.4,
+  "semilla": null
+ },
+ "en/l_mon3": {
+  "huella": "ec01b4f98d610acd",
+  "texto": "Exactly the price!",
+  "voz": "Jessica",
+  "letras": 18,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/m_dia": {
+  "huella": "8286517b430bc1da",
+  "texto": "This star is your practice for today.",
+  "voz": "Jessica",
+  "letras": 37,
+  "segundos": 2.12,
+  "semilla": null
+ },
+ "en/dia_i": {
+  "huella": "422700602dd60c67",
+  "texto": "This is today's practice: a little of what you know and a little of what is new.",
+  "voz": "Jessica",
+  "letras": 80,
+  "segundos": 4.35,
+  "semilla": null
+ },
+ "en/dia_f": {
+  "huella": "ddb767156f0b1c73",
+  "texto": "Practice done! Every day you know a little more.",
+  "voz": "Jessica",
+  "letras": 48,
+  "segundos": 3.7,
+  "semilla": null
+ },
+ "en/ys_1_1": {
+  "huella": "e508b0e29efc62a3",
+  "texto": "One and one make two.",
+  "voz": "Jessica",
+  "letras": 21,
+  "segundos": 1.33,
+  "semilla": null
+ },
+ "en/q_1_1": {
+  "huella": "065c64d18fd075f6",
+  "texto": "What is one plus one?",
+  "voz": "Jessica",
+  "letras": 21,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "en/mi_1_1": {
+  "huella": "0700cfc0b4048eaf",
+  "texto": "One plus one equals two.",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.75,
+  "semilla": null
+ },
+ "en/ys_1_2": {
+  "huella": "21b6000f5a2b52e1",
+  "texto": "One and two make three.",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "en/q_1_2": {
+  "huella": "f25d9f10d97b2e25",
+  "texto": "What is one plus two?",
+  "voz": "Jessica",
+  "letras": 21,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/mi_1_2": {
+  "huella": "d4bed224873eb4cd",
+  "texto": "One plus two equals three.",
+  "voz": "Jessica",
+  "letras": 26,
+  "segundos": 1.75,
+  "semilla": null
+ },
+ "en/ys_1_3": {
+  "huella": "c10d713c93fa4b03",
+  "texto": "One and three make four.",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/q_1_3": {
+  "huella": "0e95ef991c741300",
+  "texto": "What is one plus three?",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.47,
+  "semilla": null
+ },
+ "en/mi_1_3": {
+  "huella": "1d36b1a13211aedb",
+  "texto": "One plus three equals four.",
+  "voz": "Jessica",
+  "letras": 27,
+  "segundos": 1.79,
+  "semilla": null
+ },
+ "en/ys_1_4": {
+  "huella": "8f3f65115a2ae69a",
+  "texto": "One and four make five.",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.33,
+  "semilla": null
+ },
+ "en/q_1_4": {
+  "huella": "8dc12107b3a5c2c7",
+  "texto": "What is one plus four?",
+  "voz": "Jessica",
+  "letras": 22,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/mi_1_4": {
+  "huella": "15d2d3abdc6acdbe",
+  "texto": "One plus four equals five.",
+  "voz": "Jessica",
+  "letras": 26,
+  "segundos": 1.88,
+  "semilla": null
+ },
+ "en/ys_2_1": {
+  "huella": "435b3bdb99902a19",
+  "texto": "Two and one make three.",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.47,
+  "semilla": null
+ },
+ "en/q_2_1": {
+  "huella": "b4e6270b472192ea",
+  "texto": "What is two plus one?",
+  "voz": "Jessica",
+  "letras": 21,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/mi_2_1": {
+  "huella": "6b2ee60c24b3f8c7",
+  "texto": "Two plus one equals three.",
+  "voz": "Jessica",
+  "letras": 26,
+  "segundos": 1.75,
+  "semilla": null
+ },
+ "en/ys_2_2": {
+  "huella": "30d62ac2b33e5d94",
+  "texto": "Two and two make four.",
+  "voz": "Jessica",
+  "letras": 22,
+  "segundos": 1.33,
+  "semilla": null
+ },
+ "en/q_2_2": {
+  "huella": "fdd4aea65648e10e",
+  "texto": "What is two plus two?",
+  "voz": "Jessica",
+  "letras": 21,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/mi_2_2": {
+  "huella": "b2f55627ab3ac526",
+  "texto": "Two plus two equals four.",
+  "voz": "Jessica",
+  "letras": 25,
+  "segundos": 1.7,
+  "semilla": null
+ },
+ "en/ys_2_3": {
+  "huella": "78e3e82debc1e3a4",
+  "texto": "Two and three make five.",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.56,
+  "semilla": null
+ },
+ "en/q_2_3": {
+  "huella": "3ad7e434a460faa3",
+  "texto": "What is two plus three?",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/mi_2_3": {
+  "huella": "7119c8ab26e7d8f0",
+  "texto": "Two plus three equals five.",
+  "voz": "Jessica",
+  "letras": 27,
+  "segundos": 1.84,
+  "semilla": null
+ },
+ "en/ys_3_1": {
+  "huella": "eede33cb11798a3e",
+  "texto": "Three and one make four.",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/q_3_1": {
+  "huella": "58da17e33131ec52",
+  "texto": "What is three plus one?",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.47,
+  "semilla": null
+ },
+ "en/mi_3_1": {
+  "huella": "e941482fcb22d6c2",
+  "texto": "Three plus one equals four.",
+  "voz": "Jessica",
+  "letras": 27,
+  "segundos": 1.79,
+  "semilla": null
+ },
+ "en/ys_3_2": {
+  "huella": "173be0552c3f2464",
+  "texto": "Three and two make five.",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "en/q_3_2": {
+  "huella": "53572634e1c06d05",
+  "texto": "What is three plus two?",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.47,
+  "semilla": null
+ },
+ "en/mi_3_2": {
+  "huella": "40a86e1c11b32d4e",
+  "texto": "Three plus two equals five.",
+  "voz": "Jessica",
+  "letras": 27,
+  "segundos": 1.75,
+  "semilla": null
+ },
+ "en/ys_4_1": {
+  "huella": "b12a3a9f72f1b29d",
+  "texto": "Four and one make five.",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "en/q_4_1": {
+  "huella": "b119621f991bc604",
+  "texto": "What is four plus one?",
+  "voz": "Jessica",
+  "letras": 22,
+  "segundos": 1.56,
+  "semilla": null
+ },
+ "en/mi_4_1": {
+  "huella": "e2af2a6173de8120",
+  "texto": "Four plus one equals five.",
+  "voz": "Jessica",
+  "letras": 26,
+  "segundos": 2.02,
+  "semilla": null
+ },
+ "en/ys_5_1": {
+  "huella": "7636c54bc8f68145",
+  "texto": "Five and one make six.",
+  "voz": "Jessica",
+  "letras": 22,
+  "segundos": 1.37,
+  "semilla": null
+ },
+ "en/q_5_1": {
+  "huella": "de89075a59ebe76d",
+  "texto": "What is five plus one?",
+  "voz": "Jessica",
+  "letras": 22,
+  "segundos": 1.56,
+  "semilla": null
+ },
+ "en/mi_5_1": {
+  "huella": "0d21735ae06081e8",
+  "texto": "Five plus one equals six.",
+  "voz": "Jessica",
+  "letras": 25,
+  "segundos": 1.7,
+  "semilla": null
+ },
+ "en/ys_5_2": {
+  "huella": "e8b640794a77dd54",
+  "texto": "Five and two make seven.",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.42,
+  "semilla": null
+ },
+ "en/q_5_2": {
+  "huella": "d25d885b0dba5840",
+  "texto": "What is five plus two?",
+  "voz": "Jessica",
+  "letras": 22,
+  "segundos": 1.61,
+  "semilla": null
+ },
+ "en/mi_5_2": {
+  "huella": "375b54f1b9fcb293",
+  "texto": "Five plus two equals seven.",
+  "voz": "Jessica",
+  "letras": 27,
+  "segundos": 1.98,
+  "semilla": null
+ },
+ "en/ys_5_3": {
+  "huella": "07406c2662baf59e",
+  "texto": "Five and three make eight.",
+  "voz": "Jessica",
+  "letras": 26,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/q_5_3": {
+  "huella": "a706ee9148353046",
+  "texto": "What is five plus three?",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.51,
+  "semilla": null
+ },
+ "en/mi_5_3": {
+  "huella": "595d172af0d6711f",
+  "texto": "Five plus three equals eight.",
+  "voz": "Jessica",
+  "letras": 29,
+  "segundos": 1.84,
+  "semilla": null
+ },
+ "en/ys_5_4": {
+  "huella": "eabf07fe86a87238",
+  "texto": "Five and four make nine.",
+  "voz": "Jessica",
+  "letras": 24,
+  "segundos": 1.65,
+  "semilla": null
+ },
+ "en/q_5_4": {
+  "huella": "f9b4ff803818d487",
+  "texto": "What is five plus four?",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.47,
+  "semilla": null
+ },
+ "en/mi_5_4": {
+  "huella": "1980a00561e611c1",
+  "texto": "Five plus four equals nine.",
+  "voz": "Jessica",
+  "letras": 27,
+  "segundos": 1.79,
+  "semilla": null
+ },
+ "en/ys_5_5": {
+  "huella": "b4e7f32e2cf88d4c",
+  "texto": "Five and five make ten.",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.65,
+  "semilla": null
+ },
+ "en/q_5_5": {
+  "huella": "2e94bdaf1fa4e5ad",
+  "texto": "What is five plus five?",
+  "voz": "Jessica",
+  "letras": 23,
+  "segundos": 1.56,
+  "semilla": null
+ },
+ "en/mi_5_5": {
+  "huella": "22c233246834cf6a",
+  "texto": "Five plus five equals ten.",
+  "voz": "Jessica",
+  "letras": 26,
+  "segundos": 1.88,
+  "semilla": null
+ }
+}

@@ -1,0 +1,129 @@
+// Prueba de punta a punta: juega todos los casos como lo haría una niña, con sus lecciones y con tropiezos a propósito.
+// Se carga en la página con el juego abierto y se corre __prueba('es') o __prueba('en'). Devuelve un informe.
+// No toca el servidor ni internet: solo hace clic en los botones del juego, en modo rápido (sin esperar las voces).
+window.__prueba = async function (idioma = 'es') {
+  const G = __juego, J = G.J, log = [], sleep = ms => new Promise(r => setTimeout(r, ms));
+  const q = s => document.querySelector(s), qq = s => [...document.querySelectorAll(s)];
+  const clic = e => e.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  const ok = (que, bien, extra) => log.push(que + ': ' + (bien ? 'ok' : 'FALLA') + (extra ? ' (' + extra + ')' : ''));
+  async function hasta(cond, ms, que) { const t0 = Date.now(); while (Date.now() - t0 < ms) { const v = cond(); if (v) return v; await sleep(10); } throw Error('no pasó: ' + que + ' (escena ' + J.escena + ')'); }
+  const E = () => G.estado();
+  J.rapido = true; J.hoy = '2030-01-01';
+  G.ir('titulo'); await sleep(50);
+  if (E().idioma !== idioma) { clic(q('.idioma')); await sleep(40); }
+  const sub = q('.titulo-logo small').textContent;
+  ok(`idioma ${idioma}`, E().idioma === idioma && sub === (idioma === 'en' ? 'and the lost stars' : 'y las estrellas perdidas'), sub);
+  const voces = await Promise.all(['num7', 'pr1', 'c6_paga', 'f_mira', 'ys_2_1', 'mi_5_3', 'l_cin1', 'dia_i'].map(v => fetch(`voces/${idioma}/${v}.mp3`, { method: 'HEAD' }).then(r => r.ok)));
+  ok('voces de ese idioma en su carpeta', voces.every(Boolean));
+  clic(q('.jugar'));
+  clic(await hasta(() => J.escena === 'prologo' && q('.jugar.peq'), 5000, 'fin del prólogo'));
+  await hasta(() => J.escena === 'mapa', 2000, 'llegar al mapa');
+  ok('el mapa tiene un botón por caso', qq('.nodo').length === G.CASOS.length, qq('.nodo').length + ' botones');
+  clic(q(`.nodo[data-caso="${G.CASOS[2].id}"]`)); await sleep(60);
+  ok('un caso cerrado no se abre', J.escena === 'mapa');
+
+  let tropiezos = 0, descansoVisto = false, bombillaOk = null;
+  const pagar = () => { const p = +q('.precio[data-precio]').dataset.precio, tot = +q('.tapete').dataset.total, f5 = q('.fuente[data-v="5"]'); clic(p - tot >= 5 && f5 ? f5 : q('.fuente[data-v="1"]')); };
+  // Juega el caso que esté abierto. limpio: sin tropiezos. Devuelve cuánto vio de cada momento.
+  async function jugar(id, limpio) {
+    await hasta(() => J.escena === 'caso' && J.c && J.c.caso.id === id, 3000, 'entrar al caso ' + id);
+    const c = J.c, hechos = new Set(), vio = { mira: 0, juntas: 0, luces: 0 }, t0 = Date.now(); let anterior = '';
+    while (J.escena === 'caso' && J.c === c && !q('.cierre')) {
+      if (Date.now() - t0 > 60000) throw Error(`el caso ${id} no termina (momento ${c.modo}, pista ${c.r})`);
+      const firma = c.modo + '|' + (c.fijo ? JSON.stringify(c.fijo) : '');
+      if (firma !== anterior) { anterior = firma; if (c.modo === 'mira') vio.mira++; if (c.modo === 'juntas') vio.juntas++; }
+      if (c.modo === 'mira' || q('.pizarra')) { await sleep(8); continue; }           // Lupa lo hace: solo se mira
+      const luz = q('#escena .luz');
+      if (luz) { vio.luces++; clic(luz); await sleep(10); continue; }                  // lo que brilla es lo que toca
+      if (!(c.libre && c.libre())) { await sleep(8); continue; }
+      if (c.modo === 'juntas') { if (q('.fuente')) pagar(); else { const b = q('.opciones .op[data-ok="1"]:not(.bien)'); if (b) clic(b); } await sleep(10); continue; }
+      const pip = qq('.pips i').findIndex(p => p.classList.contains('ahora')); if (pip < 0) { await sleep(8); continue; }
+      if (id === 8 && pip === 1 && !limpio && !hechos.has('bombilla')) {              // la bombilla repite la explicación sin perder la pista
+        hechos.add('bombilla'); clic(q('#capa .ico.esq-id')); await sleep(40); const abrio = !!q('.pizarra');
+        await hasta(() => !q('.pizarra'), 8000, 'la pizarra de la bombilla se cierra'); bombillaOk = abrio && qq('.pips i')[1].classList.contains('ahora'); continue;
+      }
+      if (q('.fuente')) {
+        const f5 = q('.fuente[data-v="5"]'), p = +q('.precio[data-precio]').dataset.precio;
+        if (!limpio && f5 && p < 5 && !hechos.has('pasa' + pip)) { hechos.add('pasa' + pip); clic(f5); tropiezos++; await sleep(30); continue; }   // se pasa a propósito
+        pagar();
+      } else {
+        const malas = qq('.opciones .op[data-ok="0"]:not(.fuera)'), veces = [...hechos].filter(x => x.startsWith(pip + 'm')).length;
+        // en la segunda pista, un tropiezo; en la tercera, dos seguidos (para que lo hagan juntas)
+        if (!limpio && malas.length && ((pip === 1 && veces < 1) || (pip === 2 && veces < 2))) { hechos.add(pip + 'm' + veces); clic(malas[0]); tropiezos++; }
+        else { const b = q('.opciones .op[data-ok="1"]:not(.bien)'); if (b) clic(b); }
+      }
+      await sleep(10);
+    }
+    await hasta(() => J.escena !== 'caso', 6000, 'salir del caso ' + id);
+    if (J.escena === 'final') { clic(await hasta(() => q('.jugar.peq'), 5000, 'botón del final')); await hasta(() => J.escena === 'mapa', 2000, 'volver al mapa'); log.push('final del mundo 1: ok'); }
+    await sleep(140);
+    if (q('.descanso')) { descansoVisto = true; clic(q('.descanso .ico.oro')); await sleep(30); }
+    return vio;
+  }
+  // 1. todos los casos, en el orden del camino, con su lección
+  for (const caso of G.CASOS) {
+    clic(await hasta(() => q(`.nodo[data-caso="${caso.id}"].actual`), 5000, 'botón del caso ' + caso.id));
+    const vio = await jugar(caso.id);
+    const tema = G.TEMAS[caso.tipo === 'contar' && caso.conf.max > 10 ? 'veinte' : caso.tipo];
+    log.push(`caso ${caso.id} (${caso.tipo}): resuelto` + (tema ? `; mira ${vio.mira}, juntas ${vio.juntas} de ${tema.juntas.length}` + (vio.mira >= 1 && vio.juntas === tema.juntas.length ? '' : ' FALLA') : '; sin lección'));
+  }
+  const e1 = E();
+  ok('todos los casos resueltos', Object.values(e1.casos).filter(c => c.hecho).length === G.CASOS.length, Object.values(e1.casos).filter(c => c.hecho).length + ' de ' + G.CASOS.length);
+  ok('primera estrella recuperada', e1.estrellas === 1 && qq('.marcador .estrella.viva').length === 1);
+  ok('aviso de descanso tras dos casos', descansoVisto);
+  ok('la bombilla abre la pizarra y la pista sigue', bombillaOk === true);
+  log.push('tropiezos provocados: ' + tropiezos);
+  // 2. lo que quedó anotado
+  const R = e1.registro;
+  ok('cada respuesta quedó anotada con su destreza y su día', R.length > 40 && R.every(r => r.d && r.f && G.DESTREZAS[r.d]), R.length + ' respuestas');
+  ok('se anota la ayuda: Lupa mostró cómo (2) y lo hicieron juntas (3)', R.some(r => r.ay === 2) && R.some(r => r.ay === 3), 'ayuda 2: ' + R.filter(r => r.ay === 2).length + ', ayuda 3: ' + R.filter(r => r.ay === 3).length);
+  ok('se anota con qué manera se le explicó', R.filter(r => r.m).length > 30, [...new Set(R.map(r => r.m).filter(Boolean))].join(', '));
+  ok('se anota el peldaño (cosas, dibujos, signos)', ['A', 'B', 'C'].every(p => R.some(r => r.p === p)));
+  ok('la lección no cuenta como práctica', R.filter(r => r.d === 'Juntar hasta 5').length === 5, R.filter(r => r.d === 'Juntar hasta 5').length + ' respuestas de juntar');
+  log.push('cómo va cada destreza: ' + Object.keys(G.DESTREZAS).map(n => { const s = G.estadoDe(n); return `${n}: ${s.est} ${s.ok}/${s.n}`; }).join(' | '));
+  // 3. volver a jugar un caso: toca la otra manera de explicar, solo con "mira"
+  clic(q('.nodo[data-caso="8"]')); const v2 = await jugar(8, true);
+  const Lj = E().lecciones.juntar;
+  ok('al repetir el caso se explica de la otra manera, sin "juntas"', v2.mira === 1 && v2.juntas === 0 && Lj.vistas.cosas >= 1 && Lj.vistas.dedos >= 1, JSON.stringify(Lj.vistas));
+  const cm = G.compararMetodos('juntar');
+  ok('hay respuestas anotadas con cada manera', cm.filas.every(f => f.n >= 5), cm.filas.map(f => `${f.m} ${f.ok}/${f.n}`).join(', ') + (cm.mejor ? '; mejor: ' + cm.mejor : '; parecidas'));
+  // 4. la práctica del día
+  await hasta(() => J.escena === 'mapa' && q('.dia'), 3000, 'la estrella de la práctica del día');
+  const plan = G.casoDelDia();
+  log.push('práctica del día: ' + plan.planes.map(p => p.destreza + (p.mira ? ' (con explicación)' : '')).join(' → ') + ' | lo que le cuesta: ' + (plan.flojas.join(', ') || 'nada'));
+  let seguidas = 0, maxSeg = 0, ant = ''; plan.planes.forEach(p => { seguidas = p.destreza === ant ? seguidas + 1 : 1; ant = p.destreza; if (plan.flojas.includes(p.destreza)) maxSeg = Math.max(maxSeg, seguidas); });
+  ok('nunca más de dos pistas seguidas de lo que le cuesta', maxSeg <= 2);
+  clic(q('.dia')); await jugar('dia', true);
+  ok('práctica del día hecha y anotada', E().dia.fecha === '2030-01-01' && J.escena === 'mapa' && !!q('.dia.hecha'));
+  // 5. dos días limpios más: la destreza pasa a "ya la domina"
+  for (const d of ['2030-01-02', '2030-01-03']) { J.hoy = d; G.ir('mapa'); await sleep(60); clic(q('.nodo[data-caso="1"]')); await jugar(1, true); }
+  const s10 = G.estadoDe('Contar hasta 10');
+  ok('con 4 de 5 a la primera en dos días distintos pasa a "ya la domina"', s10.est === 'dominada' && E().dominadas['Contar hasta 10'] === '2030-01-03', s10.est);
+  // 6. el informe y el panel de papás, en los dos idiomas
+  for (const id of ['es', 'en']) {
+    const txt = G.informeTexto(id);
+    ok(`informe en ${id}`, txt.length > 400 && !/undefined|NaN|\[object/.test(txt), txt.length + ' letras');
+    G.panelPapas(id); const p = q('.papas'); ok(`panel de papás con informe en ${id}`, !!p && q('.papas .inf').textContent.length > 300 && qq('.papas table tr').length > 5); p.remove();
+  }
+  log.push('--- informe ---\n' + G.informeTexto(idioma));
+  ok('guardado en el aparato', JSON.parse(localStorage.getItem('aventura-estado-v1')).registro.length === E().registro.length);
+  J.rapido = false; J.hoy = null;
+  return log;
+};
+
+// Lo que ya jugó con la versión anterior se conserva: los casos nuevos aparecen sin hacer, en su lugar del camino.
+window.__pruebaViejo = async function () {
+  const G = __juego, J = G.J, sleep = ms => new Promise(r => setTimeout(r, ms)), q = s => document.querySelector(s), qq = s => [...document.querySelectorAll(s)], log = [];
+  const viejo = { v: 1, idioma: 'es', casos: {}, estrellas: 0, visto: { prologo: true, mapa: true }, destrezas: { 'Pagar con monedas': { intentos: 9, aciertos: 3, errores: { 'se pasa del precio': 6 }, ultimo: '2026-12-20' }, 'Contar hasta 10': { intentos: 5, aciertos: 5, errores: {}, ultimo: '2026-12-20' } }, digitos: {}, sesiones: [{ fecha: '2026-12-20', casos: 6, minutos: 25 }], musica: true, todoAbierto: false };
+  [1, 2, 3, 4, 5, 6].forEach(i => { viejo.casos[i] = { hecho: true, veces: 1 }; });
+  localStorage.setItem('aventura-estado-v1', JSON.stringify(viejo)); G.cargar(); J.rapido = true; G.ir('mapa'); await sleep(120);
+  const E = G.estado(), actual = q('.nodo.actual');
+  log.push('el estado viejo se abre y se completa con lo nuevo: ' + (Array.isArray(E.registro) && E.lecciones && E.dominadas && E.dia ? 'ok' : 'FALLA'));
+  log.push('los seis casos que ya hizo siguen hechos: ' + (qq('.nodo.hecho').length === 6 ? 'ok' : 'FALLA ' + qq('.nodo.hecho').length));
+  log.push('el caso que brilla es el primero nuevo (juntar, id 8): ' + (actual && actual.dataset.caso === '8' ? 'ok' : 'FALLA ' + (actual && actual.dataset.caso)));
+  const s = G.estadoDe('Pagar con monedas');
+  log.push('con los datos de antes, pagar con monedas sale como: ' + s.est + (s.viejo ? ' (datos de antes)' : '') + '; la raíz que se informa: ' + G.raizDe('Pagar con monedas'));
+  log.push('--- informe con esos datos ---\n' + G.informeTexto('es'));
+  J.rapido = false; localStorage.removeItem('aventura-estado-v1'); G.cargar();
+  return log;
+};

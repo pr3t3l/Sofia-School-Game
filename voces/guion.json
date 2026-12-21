@@ -1,0 +1,855 @@
+{
+ "voces": {
+  "narrador": {
+   "id": "JBFqnCBsd6RMkjVDRZzb",
+   "nombre": "George"
+  },
+  "lupa": {
+   "id": "cgSgspJ2msm6clMCkdW9",
+   "nombre": "Jessica"
+  },
+  "borron": {
+   "id": "N2lVS1w4EtoT3dr4eOWO",
+   "nombre": "Callum",
+   "tono": 1.25
+  }
+ },
+ "contexto": {
+  "numero": {
+   "es": "Contemos juntas, despacio: ",
+   "en": "Let's count together, slowly: "
+  },
+  "corta": {
+   "es": "Lupa, la detective, dice en español: ",
+   "en": "Lupa, the detective, says: "
+  }
+ },
+ "frases": {
+  "idioma": {
+   "q": "lupa",
+   "es": "¡Hola! Ahora hablo en español.",
+   "en": "Hi! Now I speak English."
+  },
+  "pr1": {
+   "q": "narrador",
+   "es": "Era de noche en el campamento. Wildstar dormía, y sus tres estrellas brillaban.",
+   "en": "It was nighttime at camp. Wildstar was sleeping, and her three stars were shining."
+  },
+  "pr2": {
+   "q": "narrador",
+   "es": "De pronto llegaron los Borrones, unas manchitas muy traviesas.",
+   "en": "Suddenly, the Smudges showed up. They are very naughty little blots."
+  },
+  "pr3": {
+   "q": "borron",
+   "es": "¡Ji, ji, ji! ¡Qué estrellas tan bonitas!",
+   "en": "Hee, hee, hee! What pretty stars!"
+  },
+  "pr4": {
+   "q": "narrador",
+   "es": "Los Borrones se llevaron las tres estrellas, cada uno por un camino distinto.",
+   "en": "The Smudges took the three stars, and each one ran a different way."
+  },
+  "pr5": {
+   "q": "narrador",
+   "es": "Wildstar despertó. ¡Sus estrellas ya no estaban!",
+   "en": "Wildstar woke up. Her stars were gone!"
+  },
+  "pr6": {
+   "q": "lupa",
+   "es": "¡Hola! Soy Lupa, la detective. Vi a un Borrón correr hacia la Ciudad de las Pistas.",
+   "en": "Hi! I'm Lupa, the detective. I saw a Smudge running to Clue City."
+  },
+  "pr7": {
+   "q": "lupa",
+   "es": "Si resolvemos los casos de la ciudad, lo vamos a encontrar. ¿Vienes conmigo?",
+   "en": "If we solve the cases in the city, we will find it. Will you come with me?"
+  },
+  "m_hola": {
+   "q": "lupa",
+   "es": "Esta es la Ciudad de las Pistas. Toca el caso que brilla.",
+   "en": "This is Clue City. Tap the case that is glowing."
+  },
+  "m_bloq": {
+   "q": "lupa",
+   "es": "Ese caso todavía está cerrado. Primero el que brilla.",
+   "en": "That case is still locked. First, the one that is glowing."
+  },
+  "m_sig": {
+   "q": "lupa",
+   "es": "¡Un caso menos! Vamos al siguiente.",
+   "en": "One more case solved! Let's go to the next one."
+  },
+  "m_volver": {
+   "q": "lupa",
+   "es": "¡Qué bueno verte otra vez! Sigamos con el caso que brilla.",
+   "en": "So good to see you again! Let's keep going with the glowing case."
+  },
+  "m_descanso": {
+   "q": "lupa",
+   "es": "Hoy resolviste dos casos. Las detectives también descansan. Tú decides si seguimos.",
+   "en": "You solved two cases today. Detectives need rest too. You decide if we keep going."
+  },
+  "m_pronto": {
+   "q": "lupa",
+   "es": "Ese camino todavía está cubierto de nubes. Pronto vamos a ir.",
+   "en": "That road is still covered by clouds. We will go there soon."
+  },
+  "m_adios": {
+   "q": "lupa",
+   "es": "¡Buen trabajo, detective! Nos vemos pronto.",
+   "en": "Great work, detective! See you soon."
+  },
+  "el1": {
+   "q": "lupa",
+   "es": "¡Eso es! Contaste con cuidado.",
+   "en": "That's it! You counted carefully."
+  },
+  "el2": {
+   "q": "lupa",
+   "es": "¡Muy bien! Miraste con atención.",
+   "en": "Very good! You looked closely."
+  },
+  "el3": {
+   "q": "lupa",
+   "es": "¡Lo lograste! Pensaste antes de tocar.",
+   "en": "You did it! You thought before you tapped."
+  },
+  "el4": {
+   "q": "lupa",
+   "es": "¡Pista encontrada!",
+   "en": "Clue found!"
+  },
+  "casi1": {
+   "q": "lupa",
+   "es": "Casi. Vamos a mirar otra vez.",
+   "en": "Almost. Let's look again."
+  },
+  "casi2": {
+   "q": "lupa",
+   "es": "Todavía no. Probemos juntas.",
+   "en": "Not yet. Let's try together."
+  },
+  "cuantas": {
+   "q": "lupa",
+   "es": "¿Cuántas hay?",
+   "en": "How many are there?"
+  },
+  "recuento": {
+   "q": "lupa",
+   "es": "Contemos juntas.",
+   "en": "Let's count together."
+  },
+  "c1_i1": {
+   "q": "lupa",
+   "es": "El panadero no sabe cuántas galletas le quedan. Un Borrón las desordenó.",
+   "en": "The baker doesn't know how many cookies are left. A Smudge mixed them up."
+  },
+  "c1_i2": {
+   "q": "lupa",
+   "es": "Toca cada galleta para contarla. Después toca el número.",
+   "en": "Tap each cookie to count it. Then tap the number."
+  },
+  "c1_f": {
+   "q": "lupa",
+   "es": "¡Caso resuelto! El panadero ya sabe cuántas galletas tiene.",
+   "en": "Case solved! Now the baker knows how many cookies there are."
+  },
+  "c2_i1": {
+   "q": "lupa",
+   "es": "El Borrón volteó los números de las casas. Ahora nadie encuentra su puerta.",
+   "en": "The Smudge flipped the numbers on the houses. Now nobody can find their door."
+  },
+  "c2_i2": {
+   "q": "lupa",
+   "es": "Mira bien los dos números y toca el que mira para el lado correcto.",
+   "en": "Look at the two numbers and tap the one that faces the right way."
+  },
+  "cualbien": {
+   "q": "lupa",
+   "es": "¿Cuál mira bien?",
+   "en": "Which one faces the right way?"
+  },
+  "cualvolt": {
+   "q": "lupa",
+   "es": "¿Cuál número está volteado?",
+   "en": "Which number is backwards?"
+  },
+  "c2_pista": {
+   "q": "lupa",
+   "es": "Este mira bien. Fíjate cómo se escribe.",
+   "en": "This one faces the right way. Watch how to write it."
+  },
+  "c2_ese": {
+   "q": "lupa",
+   "es": "Ese sí mira bien. Busca el que está volteado.",
+   "en": "That one is fine. Find the one that is backwards."
+  },
+  "c2_f": {
+   "q": "lupa",
+   "es": "¡Caso resuelto! Todas las puertas tienen su número derecho.",
+   "en": "Case solved! Every door has its number the right way."
+  },
+  "c3_i1": {
+   "q": "lupa",
+   "es": "Los perritos del parque dicen que el Borrón les cambió los huesos.",
+   "en": "The puppies in the park say the Smudge switched their bones."
+  },
+  "c3_i2": {
+   "q": "lupa",
+   "es": "Mira los dos platos y toca el que te pido.",
+   "en": "Look at the two plates and tap the one I ask for."
+  },
+  "donde_mas": {
+   "q": "lupa",
+   "es": "¿Dónde hay más?",
+   "en": "Which one has more?"
+  },
+  "donde_menos": {
+   "q": "lupa",
+   "es": "¿Dónde hay menos?",
+   "en": "Which one has less?"
+  },
+  "es_mas": {
+   "q": "lupa",
+   "es": "es más que",
+   "en": "is more than",
+   "ctx": "corta"
+  },
+  "es_menos": {
+   "q": "lupa",
+   "es": "es menos que",
+   "en": "is less than",
+   "ctx": "corta"
+  },
+  "c3_f": {
+   "q": "lupa",
+   "es": "¡Caso resuelto! Cada perrito tiene su plato.",
+   "en": "Case solved! Every puppy has its plate."
+  },
+  "c4_i1": {
+   "q": "lupa",
+   "es": "¡Mira! El Borrón dejó huellas por todo el jardín.",
+   "en": "Look! The Smudge left paw prints all over the garden."
+  },
+  "c4_i2": {
+   "q": "lupa",
+   "es": "En el cuadro de la izquierda caben diez. Cuenta todas las huellas y toca el número.",
+   "en": "The box on the left holds ten. Count all the paw prints and tap the number."
+  },
+  "c4_f": {
+   "q": "lupa",
+   "es": "¡Caso resuelto! Ya sabemos por dónde se fue.",
+   "en": "Case solved! Now we know which way it went."
+  },
+  "c5_i1": {
+   "q": "lupa",
+   "es": "Para cruzar el río hay que pisar las piedras en orden. El Borrón escondió un número.",
+   "en": "To cross the river, we step on the stones in order. The Smudge hid a number."
+  },
+  "c5_i2": {
+   "q": "lupa",
+   "es": "Mira las piedras y toca el número que falta.",
+   "en": "Look at the stones and tap the missing number."
+  },
+  "cualfalta": {
+   "q": "lupa",
+   "es": "¿Qué número falta?",
+   "en": "Which number is missing?"
+  },
+  "c5_f": {
+   "q": "lupa",
+   "es": "¡Caso resuelto! Ya podemos cruzar el río.",
+   "en": "Case solved! Now we can cross the river."
+  },
+  "c6_i1": {
+   "q": "lupa",
+   "es": "En el mercado, el Borrón revolvió las monedas.",
+   "en": "At the market, the Smudge mixed up the coins."
+  },
+  "c6_i2": {
+   "q": "lupa",
+   "es": "Un penny vale uno. Un nickel vale cinco.",
+   "en": "A penny is one cent. A nickel is five cents."
+  },
+  "c6_i3": {
+   "q": "lupa",
+   "es": "Mira el precio y toca las monedas hasta pagar justo eso.",
+   "en": "Look at the price and tap the coins until you pay exactly that."
+  },
+  "c6_paga": {
+   "q": "lupa",
+   "es": "Paga este precio.",
+   "en": "Pay this price."
+  },
+  "c6_pasaste": {
+   "q": "lupa",
+   "es": "Te pasaste un poquito. Quitemos una moneda.",
+   "en": "That is a little too much. Let's take one coin away."
+  },
+  "centavos": {
+   "q": "lupa",
+   "es": "centavos.",
+   "en": "cents.",
+   "ctx": "corta"
+  },
+  "c6_f": {
+   "q": "lupa",
+   "es": "¡Caso resuelto! En el mercado ya todos pueden pagar.",
+   "en": "Case solved! Now everyone at the market can pay."
+  },
+  "c7_i1": {
+   "q": "lupa",
+   "es": "¡Ahí está el Borrón! Se escondió en la torre del reloj.",
+   "en": "There is the Smudge! It is hiding in the clock tower."
+  },
+  "c7_i2": {
+   "q": "lupa",
+   "es": "Para subir hay que resolver todas las pistas. ¡Tú puedes!",
+   "en": "To climb up, we must solve all the clues. You can do it!"
+  },
+  "c7_f": {
+   "q": "lupa",
+   "es": "¡Llegamos arriba! Mira quién está ahí.",
+   "en": "We made it to the top! Look who is here."
+  },
+  "c7_b1": {
+   "q": "borron",
+   "es": "¡Ay! Me encontraron. Yo solo quería jugar con la estrella.",
+   "en": "Oh no! You found me. I only wanted to play with the star."
+  },
+  "c7_b2": {
+   "q": "borron",
+   "es": "Perdón, Wildstar. Aquí está tu estrella.",
+   "en": "I'm sorry, Wildstar. Here is your star."
+  },
+  "c7_n1": {
+   "q": "narrador",
+   "es": "La estrella voló de vuelta a Wildstar, y volvió a brillar.",
+   "en": "The star flew back to Wildstar, and it began to shine again."
+  },
+  "c7_l1": {
+   "q": "lupa",
+   "es": "¡Recuperamos la primera estrella! Faltan dos.",
+   "en": "We got the first star back! Two more to go."
+  },
+  "c7_l2": {
+   "q": "lupa",
+   "es": "Los otros Borrones huyeron al Valle de la Música y al Castillo de los Animales. Pronto vamos a ir.",
+   "en": "The other Smudges ran away to Music Valley and Animal Castle. We will go there soon."
+  },
+  "f_mira": {
+   "q": "lupa",
+   "es": "Primero mira cómo lo hago yo.",
+   "en": "First, watch how I do it."
+  },
+  "f_otra": {
+   "q": "lupa",
+   "es": "Hoy te lo muestro de otra manera.",
+   "en": "Today I will show you another way."
+  },
+  "f_juntas": {
+   "q": "lupa",
+   "es": "Ahora lo hacemos juntas. Toca lo que brilla.",
+   "en": "Now let's do it together. Tap what glows."
+  },
+  "f_sola": {
+   "q": "lupa",
+   "es": "Ahora tú sola. Yo estoy aquí si me necesitas.",
+   "en": "Now you try. I am right here if you need me."
+  },
+  "f_bombilla": {
+   "q": "lupa",
+   "es": "Si quieres verlo otra vez, toca la bombilla.",
+   "en": "If you want to see it again, tap the light bulb."
+  },
+  "l_con1": {
+   "q": "lupa",
+   "es": "Toco cada una, una sola vez, y digo un número.",
+   "en": "I touch each one, just once, and I say a number."
+  },
+  "l_con2": {
+   "q": "lupa",
+   "es": "El último número que dije es cuántas hay.",
+   "en": "The last number I said tells how many there are."
+  },
+  "l_con_f": {
+   "q": "lupa",
+   "es": "Primero las pongo en fila, para no saltarme ninguna.",
+   "en": "First I line them up, so I don't skip any."
+  },
+  "l_vei1": {
+   "q": "lupa",
+   "es": "Este cuadro está lleno: son diez. No los cuento uno por uno.",
+   "en": "This box is full: that is ten. I don't count them one by one."
+  },
+  "l_vei2": {
+   "q": "lupa",
+   "es": "Sigo contando desde el diez.",
+   "en": "I keep counting from ten."
+  },
+  "l_vol1": {
+   "q": "lupa",
+   "es": "Cada número mira para un solo lado. Mira cómo se escribe.",
+   "en": "Each number faces only one way. Watch how to write it."
+  },
+  "l_com1": {
+   "q": "lupa",
+   "es": "Cuento cada plato. El número más grande es donde hay más.",
+   "en": "I count each plate. The bigger number has more."
+  },
+  "l_com2": {
+   "q": "lupa",
+   "es": "Los pongo en parejas. El plato al que le sobran tiene más.",
+   "en": "I match them in pairs. The plate with extras has more."
+  },
+  "l_fal1": {
+   "q": "lupa",
+   "es": "Los números van en orden. Los digo uno por uno y oigo cuál falta.",
+   "en": "Numbers go in order. I say them one by one and hear which one is missing."
+  },
+  "c8_i1": {
+   "q": "lupa",
+   "es": "El panadero quiere poner juntas las galletas de dos bandejas.",
+   "en": "The baker wants to put the cookies from two trays together."
+  },
+  "c8_f": {
+   "q": "lupa",
+   "es": "¡Caso resuelto! Ya sabes juntar dos grupos.",
+   "en": "Case solved! Now you can put two groups together."
+  },
+  "l_jun1": {
+   "q": "lupa",
+   "es": "Junto las dos bandejas en el plato y las cuento todas.",
+   "en": "I put both trays on the plate and count them all."
+  },
+  "l_jun_d": {
+   "q": "lupa",
+   "es": "Levanto dedos en las dos manos y los cuento todos.",
+   "en": "I hold up fingers on both hands and count them all."
+  },
+  "total": {
+   "q": "lupa",
+   "es": "¿Cuántas hay en total?",
+   "en": "How many are there in all?"
+  },
+  "c9_i1": {
+   "q": "lupa",
+   "es": "Vamos a escribir las cuentas con dos signos nuevos.",
+   "en": "Let's write our sums with two new signs."
+  },
+  "c9_f": {
+   "q": "lupa",
+   "es": "¡Caso resuelto! Ya conoces el más y el igual.",
+   "en": "Case solved! Now you know plus and equals."
+  },
+  "l_sig1": {
+   "q": "lupa",
+   "es": "Este signo se llama más. Quiere decir juntar.",
+   "en": "This sign is called plus. It means put together."
+  },
+  "l_sig2": {
+   "q": "lupa",
+   "es": "Este signo se llama igual. Después va cuántas hay en total.",
+   "en": "This sign is called equals. After it comes how many in all."
+  },
+  "toca_mas": {
+   "q": "lupa",
+   "es": "Toca el signo más.",
+   "en": "Tap the plus sign."
+  },
+  "toca_igual": {
+   "q": "lupa",
+   "es": "Toca el signo igual.",
+   "en": "Tap the equals sign."
+  },
+  "c10_i1": {
+   "q": "lupa",
+   "es": "En el jardín vamos a contar más rápido, sin empezar desde el uno.",
+   "en": "In the garden we will count faster, without starting from one."
+  },
+  "c10_f": {
+   "q": "lupa",
+   "es": "¡Caso resuelto! Ya sabes seguir contando desde el cinco.",
+   "en": "Case solved! Now you can count on from five."
+  },
+  "l_cin1": {
+   "q": "lupa",
+   "es": "Una mano llena son cinco. No tengo que contarla.",
+   "en": "A full hand is five. I don't have to count it."
+  },
+  "l_cin_c": {
+   "q": "lupa",
+   "es": "Una fila llena son cinco. No tengo que contarla.",
+   "en": "A full row is five. I don't have to count it."
+  },
+  "l_cin2": {
+   "q": "lupa",
+   "es": "Digo cinco, y sigo contando.",
+   "en": "I say five, and I keep counting."
+  },
+  "cuantos": {
+   "q": "lupa",
+   "es": "¿Cuántos hay?",
+   "en": "How many are there?"
+  },
+  "c11_i1": {
+   "q": "lupa",
+   "es": "Antes de comprar, vamos a conocer bien las monedas.",
+   "en": "Before we shop, let's get to know the coins."
+  },
+  "c11_f": {
+   "q": "lupa",
+   "es": "¡Caso resuelto! Ya sabes que un nickel vale cinco.",
+   "en": "Case solved! Now you know a nickel is worth five."
+  },
+  "l_cam1": {
+   "q": "lupa",
+   "es": "Cinco pennies se cambian por un nickel. Vale lo mismo.",
+   "en": "Five pennies trade for one nickel. It is worth the same."
+  },
+  "l_cam_p": {
+   "q": "lupa",
+   "es": "Dentro del nickel hay cinco centavos, aunque sea una sola moneda.",
+   "en": "Inside the nickel there are five cents, even though it is just one coin."
+  },
+  "cam_cual5": {
+   "q": "lupa",
+   "es": "Toca la moneda que vale cinco.",
+   "en": "Tap the coin that is worth five."
+  },
+  "cam_vale": {
+   "q": "lupa",
+   "es": "¿Cuánto vale esta moneda?",
+   "en": "How much is this coin worth?"
+  },
+  "cam_igual": {
+   "q": "lupa",
+   "es": "¿Cuál grupo vale lo mismo que el nickel?",
+   "en": "Which group is worth the same as the nickel?"
+  },
+  "cam_mas": {
+   "q": "lupa",
+   "es": "¿Qué vale más?",
+   "en": "Which is worth more?"
+  },
+  "cam_inv": {
+   "q": "lupa",
+   "es": "¿Qué moneda vale lo mismo que todos estos pennies?",
+   "en": "Which coin is worth the same as all these pennies?"
+  },
+  "c6_ya5": {
+   "q": "lupa",
+   "es": "Ya puse el nickel. Sigue tú con los pennies hasta llegar al precio.",
+   "en": "I put the nickel down. You add pennies until you reach the price."
+  },
+  "l_mon1": {
+   "q": "lupa",
+   "es": "El nickel me lleva de un salto hasta el cinco.",
+   "en": "The nickel takes me to five in one jump."
+  },
+  "l_mon2": {
+   "q": "lupa",
+   "es": "Sigo con los pennies, de uno en uno.",
+   "en": "I keep going with pennies, one at a time."
+  },
+  "l_mon_c": {
+   "q": "lupa",
+   "es": "El nickel guarda cinco. Los cuento todos.",
+   "en": "The nickel holds five. I count them all."
+  },
+  "l_mon3": {
+   "q": "lupa",
+   "es": "¡Justo el precio!",
+   "en": "Exactly the price!"
+  },
+  "m_dia": {
+   "q": "lupa",
+   "es": "Esta estrella es tu práctica de hoy.",
+   "en": "This star is your practice for today."
+  },
+  "dia_i": {
+   "q": "lupa",
+   "es": "Esta es la práctica de hoy: un poquito de lo que ya sabes y un poquito de lo nuevo.",
+   "en": "This is today's practice: a little of what you know and a little of what is new."
+  },
+  "dia_f": {
+   "q": "lupa",
+   "es": "¡Práctica terminada! Cada día sabes un poquito más.",
+   "en": "Practice done! Every day you know a little more."
+  },
+  "ys_1_1": {
+   "q": "lupa",
+   "es": "Uno y uno son dos.",
+   "en": "One and one make two."
+  },
+  "q_1_1": {
+   "q": "lupa",
+   "es": "¿Cuánto es uno más uno?",
+   "en": "What is one plus one?"
+  },
+  "mi_1_1": {
+   "q": "lupa",
+   "es": "Uno más uno es igual a dos.",
+   "en": "One plus one equals two."
+  },
+  "ys_1_2": {
+   "q": "lupa",
+   "es": "Uno y dos son tres.",
+   "en": "One and two make three."
+  },
+  "q_1_2": {
+   "q": "lupa",
+   "es": "¿Cuánto es uno más dos?",
+   "en": "What is one plus two?"
+  },
+  "mi_1_2": {
+   "q": "lupa",
+   "es": "Uno más dos es igual a tres.",
+   "en": "One plus two equals three."
+  },
+  "ys_1_3": {
+   "q": "lupa",
+   "es": "Uno y tres son cuatro.",
+   "en": "One and three make four."
+  },
+  "q_1_3": {
+   "q": "lupa",
+   "es": "¿Cuánto es uno más tres?",
+   "en": "What is one plus three?"
+  },
+  "mi_1_3": {
+   "q": "lupa",
+   "es": "Uno más tres es igual a cuatro.",
+   "en": "One plus three equals four."
+  },
+  "ys_1_4": {
+   "q": "lupa",
+   "es": "Uno y cuatro son cinco.",
+   "en": "One and four make five."
+  },
+  "q_1_4": {
+   "q": "lupa",
+   "es": "¿Cuánto es uno más cuatro?",
+   "en": "What is one plus four?"
+  },
+  "mi_1_4": {
+   "q": "lupa",
+   "es": "Uno más cuatro es igual a cinco.",
+   "en": "One plus four equals five."
+  },
+  "ys_2_1": {
+   "q": "lupa",
+   "es": "Dos y uno son tres.",
+   "en": "Two and one make three."
+  },
+  "q_2_1": {
+   "q": "lupa",
+   "es": "¿Cuánto es dos más uno?",
+   "en": "What is two plus one?"
+  },
+  "mi_2_1": {
+   "q": "lupa",
+   "es": "Dos más uno es igual a tres.",
+   "en": "Two plus one equals three."
+  },
+  "ys_2_2": {
+   "q": "lupa",
+   "es": "Dos y dos son cuatro.",
+   "en": "Two and two make four."
+  },
+  "q_2_2": {
+   "q": "lupa",
+   "es": "¿Cuánto es dos más dos?",
+   "en": "What is two plus two?"
+  },
+  "mi_2_2": {
+   "q": "lupa",
+   "es": "Dos más dos es igual a cuatro.",
+   "en": "Two plus two equals four."
+  },
+  "ys_2_3": {
+   "q": "lupa",
+   "es": "Dos y tres son cinco.",
+   "en": "Two and three make five."
+  },
+  "q_2_3": {
+   "q": "lupa",
+   "es": "¿Cuánto es dos más tres?",
+   "en": "What is two plus three?"
+  },
+  "mi_2_3": {
+   "q": "lupa",
+   "es": "Dos más tres es igual a cinco.",
+   "en": "Two plus three equals five."
+  },
+  "ys_3_1": {
+   "q": "lupa",
+   "es": "Tres y uno son cuatro.",
+   "en": "Three and one make four."
+  },
+  "q_3_1": {
+   "q": "lupa",
+   "es": "¿Cuánto es tres más uno?",
+   "en": "What is three plus one?"
+  },
+  "mi_3_1": {
+   "q": "lupa",
+   "es": "Tres más uno es igual a cuatro.",
+   "en": "Three plus one equals four."
+  },
+  "ys_3_2": {
+   "q": "lupa",
+   "es": "Tres y dos son cinco.",
+   "en": "Three and two make five."
+  },
+  "q_3_2": {
+   "q": "lupa",
+   "es": "¿Cuánto es tres más dos?",
+   "en": "What is three plus two?"
+  },
+  "mi_3_2": {
+   "q": "lupa",
+   "es": "Tres más dos es igual a cinco.",
+   "en": "Three plus two equals five."
+  },
+  "ys_4_1": {
+   "q": "lupa",
+   "es": "Cuatro y uno son cinco.",
+   "en": "Four and one make five."
+  },
+  "q_4_1": {
+   "q": "lupa",
+   "es": "¿Cuánto es cuatro más uno?",
+   "en": "What is four plus one?"
+  },
+  "mi_4_1": {
+   "q": "lupa",
+   "es": "Cuatro más uno es igual a cinco.",
+   "en": "Four plus one equals five."
+  },
+  "ys_5_1": {
+   "q": "lupa",
+   "es": "Cinco y uno son seis.",
+   "en": "Five and one make six."
+  },
+  "q_5_1": {
+   "q": "lupa",
+   "es": "¿Cuánto es cinco más uno?",
+   "en": "What is five plus one?"
+  },
+  "mi_5_1": {
+   "q": "lupa",
+   "es": "Cinco más uno es igual a seis.",
+   "en": "Five plus one equals six."
+  },
+  "ys_5_2": {
+   "q": "lupa",
+   "es": "Cinco y dos son siete.",
+   "en": "Five and two make seven."
+  },
+  "q_5_2": {
+   "q": "lupa",
+   "es": "¿Cuánto es cinco más dos?",
+   "en": "What is five plus two?"
+  },
+  "mi_5_2": {
+   "q": "lupa",
+   "es": "Cinco más dos es igual a siete.",
+   "en": "Five plus two equals seven."
+  },
+  "ys_5_3": {
+   "q": "lupa",
+   "es": "Cinco y tres son ocho.",
+   "en": "Five and three make eight."
+  },
+  "q_5_3": {
+   "q": "lupa",
+   "es": "¿Cuánto es cinco más tres?",
+   "en": "What is five plus three?"
+  },
+  "mi_5_3": {
+   "q": "lupa",
+   "es": "Cinco más tres es igual a ocho.",
+   "en": "Five plus three equals eight."
+  },
+  "ys_5_4": {
+   "q": "lupa",
+   "es": "Cinco y cuatro son nueve.",
+   "en": "Five and four make nine."
+  },
+  "q_5_4": {
+   "q": "lupa",
+   "es": "¿Cuánto es cinco más cuatro?",
+   "en": "What is five plus four?"
+  },
+  "mi_5_4": {
+   "q": "lupa",
+   "es": "Cinco más cuatro es igual a nueve.",
+   "en": "Five plus four equals nine."
+  },
+  "ys_5_5": {
+   "q": "lupa",
+   "es": "Cinco y cinco son diez.",
+   "en": "Five and five make ten."
+  },
+  "q_5_5": {
+   "q": "lupa",
+   "es": "¿Cuánto es cinco más cinco?",
+   "en": "What is five plus five?"
+  },
+  "mi_5_5": {
+   "q": "lupa",
+   "es": "Cinco más cinco es igual a diez.",
+   "en": "Five plus five equals ten."
+  }
+ },
+ "numeros": {
+  "es": [
+   "cero",
+   "uno",
+   "dos",
+   "tres",
+   "cuatro",
+   "cinco",
+   "seis",
+   "siete",
+   "ocho",
+   "nueve",
+   "diez",
+   "once",
+   "doce",
+   "trece",
+   "catorce",
+   "quince",
+   "dieciséis",
+   "diecisiete",
+   "dieciocho",
+   "diecinueve",
+   "veinte"
+  ],
+  "en": [
+   "zero",
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten",
+   "eleven",
+   "twelve",
+   "thirteen",
+   "fourteen",
+   "fifteen",
+   "sixteen",
+   "seventeen",
+   "eighteen",
+   "nineteen",
+   "twenty"
+  ]
+ }
+}
