@@ -184,7 +184,7 @@ ESCENAS.caso = async (esc, ctx) => {
     pips[r].classList.add('ahora');
     const primera = await pistaEn(c, plan, 'sola');
     if (!ctx.vivo()) return;
-    pips[r].classList.remove('ahora'); pips[r].classList.add(primera ? 'oro' : 'hecho');
+    pips[r].classList.remove('ahora'); pips[r].classList.add(primera ? 'bien' : 'ayuda');   // verde: a la primera; amarillo: con ayuda
     // dos tropiezos seguidos: la siguiente pista es más fácil y baja un peldaño
     if (primera) { c.fallosSeguidos = 0; c.facil = 0; } else if (++c.fallosSeguidos >= 2) c.facil = 1;
     await espera(400); if (!ctx.vivo()) return;

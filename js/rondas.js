@@ -87,13 +87,16 @@ const RONDAS = {
     const objs = (veinte ? posCuadros(n) : posRegadas(n, 1270, 470, 118)).map(([x, y]) => {
       const o = el(`<button class="obj" style="left:${x}px;top:${y}px">${Arte[c.conf.arte]()}<b></b></button>`); c.zona.appendChild(o); return o;
     });
-    let cuenta = 0;
+    let cuenta = 0, tocando = false;
+    // Sus toques cuentan solo cuando le toca a ella: sola y sin Lupa explicando, o en el conteo que hacen juntas.
+    // Si no, un toque en medio de la explicación le dañaba la cuenta a Lupa.
+    const puede = () => tocando || (c.modo !== 'mira' && !!c.libre && c.libre());
     const contarUno = (o, hablar, mudo) => {
       if (o.classList.contains('contado')) return; cuenta++; o.classList.add('contado');
       o.querySelector('b').innerHTML = numero(cuenta, { alto: 34, color: '#fff', grueso: 20 }); if (!mudo) sfx.pop();
       if (hablar) decir('num' + cuenta, c.lupa);
     };
-    objs.forEach(o => o.addEventListener('click', () => { audioListo(); contarUno(o, true); }));
+    objs.forEach(o => o.addEventListener('click', () => { audioListo(); if (puede()) contarUno(o, true); }));
     const limpiar = () => { cuenta = 0; objs.forEach(o => { o.classList.remove('contado'); o.querySelector('b').innerHTML = ''; }); if (marco) marco.classList.remove('lleno'); };
     const enOrden = () => veinte ? objs : objs.slice().sort((p, q) => parseInt(p.style.left) - parseInt(q.style.left));
     // método "poner en fila": se ordenan antes de contar, para no saltarse ninguna
@@ -114,7 +117,7 @@ const RONDAS = {
     const guiar = async () => {
       limpiar(); await decir('recuento', c.lupa);
       if (veinte && met === 'diez') await diez(); else if (!veinte && met === 'fila') await fila();
-      await tocarTodos(c, objs.filter(o => !o.classList.contains('contado')));
+      tocando = true; await tocarTodos(c, objs.filter(o => !o.classList.contains('contado'))); tocando = false;
     };
     const botones = opcionesNum(n, baraja(veinte ? [n - 1, n + 1, n - 10, n + 2] : [n - 1, n + 1, n + 2, n - 2]).filter(k => k >= 1 && k <= 20));
     let err = null, resp = '';
@@ -214,9 +217,12 @@ const RONDAS = {
     const uni = g => `<button class="uni">${c.peld === 'B' ? punto(g) : Arte.galleta()}<b></b></button>`;
     const manos = () => `<div class="manos">${Arte.mano(a)}${Arte.mano(b, true)}</div>`;
     c.zona.innerHTML = enManos ? manos() : `<div class="bandeja b1">${uni(1).repeat(a)}</div><div class="bandeja b2">${uni(2).repeat(b)}</div><div class="platon"></div>`;
-    const unis = $$('.uni', c.zona), platon = $('.platon', c.zona); let cuenta = 0;
+    const unis = $$('.uni', c.zona), platon = $('.platon', c.zona); let cuenta = 0, tocando = false;
+    // Sus toques cuentan solo cuando le toca a ella. Al tocar una galleta para pasar la bandeja, la galleta no se cuenta:
+    // antes quedaba marcada y después, en el conteo, se apagaba sin número ni voz.
+    const puede = () => tocando || (c.modo !== 'mira' && !!c.libre && c.libre());
     const contarUno = (u, hablar) => { if (u.classList.contains('contado')) return; cuenta++; u.classList.add('contado'); $('b', u).innerHTML = numero(cuenta, { alto: 34, color: '#fff', grueso: 20 }); sfx.pop(); if (hablar) decir('num' + cuenta, c.lupa); };
-    unis.forEach(u => u.addEventListener('click', () => { audioListo(); contarUno(u, true); }));
+    unis.forEach(u => u.addEventListener('click', () => { audioListo(); if (puede()) contarUno(u, true); }));
     const limpiar = () => { cuenta = 0; unis.forEach(u => { u.classList.remove('contado'); $('b', u).innerHTML = ''; }); };
     const vaciar = async bandeja => { for (const u of $$('.uni', bandeja)) { mover(u, platon); await espera(130); } await espera(480); };
     const contarTodo = async () => { limpiar(); for (const u of unis) { if (!c.ctx.vivo()) return; if (c.modo === 'mira') await senalar(c, u, false); contarUno(u, false); await decir('num' + cuenta, c.lupa); } };
@@ -233,7 +239,7 @@ const RONDAS = {
     const guiar = async () => {
       if (enManos) { await contarDedos(c, c.zona, 0, true); await espera(500); return; }
       limpiar(); for (const bd of $$('.bandeja', c.zona)) if ($('.uni', bd)) { await toque(c, bd); await vaciar(bd); }
-      await decir('recuento', c.lupa); await tocarTodos(c, unis);
+      await decir('recuento', c.lupa); limpiar(); tocando = true; await tocarTodos(c, unis); tocando = false;
     };
     const botones = opcionesNum(t, [Math.max(a, b), ...baraja([t + 1, t - 1]), Math.min(a, b)]);
     let err = null, resp = '';

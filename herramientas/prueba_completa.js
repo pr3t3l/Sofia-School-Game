@@ -164,3 +164,52 @@ window.__pruebaTorre = async function () {
   J.rapido = false; if (antes === null) { G.reiniciar(); localStorage.removeItem('aventura-estado-v1'); } else { localStorage.setItem('aventura-estado-v1', antes); G.cargar(); } G.ir('titulo');
   return log;
 };
+
+// Toques como los de una niña: toca las galletas (no la bandeja) y toca todo mientras Lupa explica.
+// La prueba grande toca solo lo que brilla, y por eso no vio que una galleta tocada "de más" dañaba la cuenta.
+window.__pruebaToques = async function () {
+  const G = __juego, J = G.J, log = [], sleep = ms => new Promise(r => setTimeout(r, ms));
+  const q = s => document.querySelector(s), qq = s => [...document.querySelectorAll(s)], clic = e => e.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  const ok = (que, bien, extra) => log.push(que + ': ' + (bien ? 'ok' : 'FALLA') + (extra ? ' (' + extra + ')' : ''));
+  const num = e => +[...e.querySelectorAll('b path')].map(p => Object.keys(DIGITOS).find(k => DIGITOS[k] === p.getAttribute('d'))).join('') || 0;
+  const seguidos = a => a.length > 0 && a.every((v, i) => v === i + 1);
+  const antes = localStorage.getItem('aventura-estado-v1');
+  // Juega un caso de contar cosas. sel: las cosas que se cuentan. orden: cómo las recorre Lupa.
+  async function caso(id, sel, orden) {
+    G.reiniciar(); const E0 = G.estado(); E0.visto.prologo = E0.visto.mapa = E0.visto.bombilla = true; E0.todoAbierto = true;
+    J.rapido = true; G.ir('caso', { id }); const t0 = Date.now(); while (!(J.escena === 'caso' && J.c && J.c.caso.id === id)) { if (Date.now() - t0 > 3000) throw Error('no entra al caso ' + id); await sleep(10); }
+    const c = J.c, r = { mira: [], bandeja: [], inicio: [], conteo: [], pips: null }; let enConteo = false;
+    while (J.escena === 'caso' && J.c === c && !q('.cierre')) {
+      if (Date.now() - t0 > 60000) throw Error('el caso ' + id + ' no termina');
+      const cosas = qq('#escena > .zona ' + sel), contadas = cosas.filter(u => u.classList.contains('contado'));
+      if (c.modo === 'mira') {                                   // la niña toca todo mientras Lupa explica
+        cosas.forEach(clic);
+        if (cosas.length && contadas.length === cosas.length) r.mira.push(seguidos(orden(cosas).map(num)));
+        enConteo = false; await sleep(6); continue;
+      }
+      const bd = q('#escena > .zona .bandeja.luz');
+      if (bd) { clic(bd.querySelector('.uni')); await sleep(25); r.bandeja.push(qq('#escena > .zona .uni.contado').length === 0); enConteo = false; continue; }   // toca la galleta, no la bandeja
+      const u = q('#escena > .zona ' + sel + '.luz');
+      if (u) {
+        if (!enConteo) { enConteo = true; r.inicio.push(qq('#escena > .zona ' + sel + '.luz').length === cosas.length - contadas.length && (sel === '.obj' || contadas.length === 0)); }
+        clic(u); await sleep(15); r.conteo.push(u.classList.contains('contado') && num(u) === qq('#escena > .zona ' + sel + '.contado').length); continue;
+      }
+      enConteo = false;
+      if (c.libre && c.libre()) { const b = q('.opciones .op[data-ok="1"]:not(.bien)'); if (b) clic(b); }
+      r.pips = qq('.pips i.bien').length; await sleep(10);
+    }
+    return r;
+  }
+  const todo = a => a.length > 0 && a.every(Boolean), cuenta = a => a.filter(Boolean).length + ' de ' + a.length;
+  const j = await caso(8, '.uni', x => x);
+  ok('juntar: si toca mientras Lupa explica, la cuenta de Lupa sale en orden', todo(j.mira), cuenta(j.mira));
+  ok('juntar: tocar una galleta para pasar la bandeja no la deja contada', todo(j.bandeja), cuenta(j.bandeja));
+  ok('juntar: el conteo juntas empieza con todas las galletas brillando y sin número', todo(j.inicio), cuenta(j.inicio));
+  ok('juntar: cada galleta que toca recibe el número que sigue', todo(j.conteo), cuenta(j.conteo));
+  ok('la línea de progreso marca en verde lo acertado a la primera', j.pips >= 4, j.pips + ' puntos verdes');
+  const k = await caso(1, '.obj', x => x.slice().sort((a, b) => parseInt(a.style.left) - parseInt(b.style.left)));
+  ok('contar: si toca mientras Lupa explica, la cuenta de Lupa sale en orden', todo(k.mira), cuenta(k.mira));
+  ok('contar: en el conteo juntas, cada galleta que toca recibe el número que sigue', todo(k.conteo), cuenta(k.conteo));
+  J.rapido = false; if (antes === null) { G.reiniciar(); localStorage.removeItem('aventura-estado-v1'); } else { localStorage.setItem('aventura-estado-v1', antes); G.cargar(); } G.ir('titulo');
+  return log;
+};
