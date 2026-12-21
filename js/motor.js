@@ -11,7 +11,9 @@ function ajustar() {
   $('#marco').style.transform = `translate(${(innerWidth - ANCHO * k) / 2}px, ${(innerHeight - ALTO * k) / 2}px) scale(${k})`;
   J.escala = k;
 }
-const espera = ms => new Promise(r => setTimeout(r, J.rapido ? Math.min(ms, 6) : ms));
+// Si mientras se espera se cambia de pantalla, la espera no vuelve nunca: lo que quedaba por hacer de la pantalla
+// anterior se detiene ahí. Antes seguía por debajo y Lupa hablaba de una lección de la que ya se había salido.
+const espera = ms => new Promise(r => { const turno = J.turno; setTimeout(() => { if (turno === J.turno) r(); }, J.rapido ? Math.min(ms, 6) : ms); });
 function el(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
 const azar = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const elige = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -41,7 +43,9 @@ function anotarSesion() {
 }
 
 // ---------- Voz: grabada antes con ElevenLabs, en español (voces/es) y en inglés (voces/en) ----------
-const Voz = { a: null, serie: 0, fin: null, abierta: false };
+const Voz = { a: null, serie: 0, fin: null, sigue: null, abierta: false };
+// Con la página escondida (salió de la app, cambió de pestaña o apagó la pantalla) nada suena: una frase nueva espera a que vuelva.
+const alVolver = () => new Promise(r => { if (!document.hidden) return r(); const f = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', f); r(); } }; document.addEventListener('visibilitychange', f); });
 function abrirVoz() { // el primer toque le da permiso al navegador para sonar
   if (Voz.abierta) return; Voz.abierta = true; Voz.a = new Audio();
   Voz.a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
@@ -50,7 +54,7 @@ function abrirVoz() { // el primer toque le da permiso al navegador para sonar
 function pararVoz() {
   Voz.serie++;
   if (Voz.a) { try { Voz.a.pause(); } catch (e) {} }
-  const f = Voz.fin; Voz.fin = null; if (f) f();
+  const f = Voz.fin; Voz.fin = null; Voz.sigue = null; if (f) f();
   $$('.habla').forEach(x => x.classList.remove('habla'));
   bajarMusica(false);
 }
@@ -58,13 +62,19 @@ function unaVoz(id) {
   return new Promise(res => {
     const dura = ((typeof DUR !== 'undefined' && DUR[E.idioma] && DUR[E.idioma][id]) || 1.5) * 1000;
     if (J.rapido) return setTimeout(res, 1);
-    if (!Voz.a) return setTimeout(res, dura);   // sin sonido: se espera lo que dura la frase
-    let listo = false; const a = Voz.a;
-    const fin = () => { if (listo) return; listo = true; clearTimeout(tope); a.onended = a.onerror = null; if (Voz.fin === fin) Voz.fin = null; res(); };
-    const tope = setTimeout(fin, dura + 4000); // nada deja al juego esperando sin límite
-    Voz.fin = fin; a.onended = fin; a.onerror = fin;
-    a.src = 'voces/' + E.idioma + '/' + id + '.mp3'; bajarMusica(true);
-    a.play().catch(() => setTimeout(fin, dura));
+    const serie = Voz.serie;
+    alVolver().then(() => {
+      if (serie !== Voz.serie) return res();       // la interrumpieron mientras la página estaba escondida
+      if (!Voz.a) return setTimeout(res, dura);    // sin sonido: se espera lo que dura la frase
+      let listo = false, tope = null; const a = Voz.a;
+      const fin = () => { if (listo) return; listo = true; clearTimeout(tope); a.onended = a.onerror = null; if (Voz.fin === fin) { Voz.fin = null; Voz.sigue = null; } res(); };
+      // nada deja al juego esperando sin límite; con la página escondida el límite espera también
+      const limite = () => { clearTimeout(tope); tope = setTimeout(() => { if (!document.hidden) fin(); }, dura + 4000); };
+      const sonar = () => { limite(); a.play().catch(() => setTimeout(fin, dura)); };
+      Voz.fin = fin; Voz.sigue = sonar; a.onended = fin; a.onerror = fin;
+      a.src = 'voces/' + E.idioma + '/' + id + '.mp3'; bajarMusica(true);
+      sonar();
+    });
   });
 }
 // decir('id') o decir(['a','b']): devuelve true si se dijo completo y nadie lo interrumpió.
@@ -73,6 +83,7 @@ async function decir(ids, quien) {
   const lista = Array.isArray(ids) ? ids : [ids];
   if (quien) quien.classList.add('habla');
   for (const id of lista) { if (serie !== Voz.serie || turno !== J.turno) break; await unaVoz(id); }
+  if (turno !== J.turno) return new Promise(() => {});   // se cambió de pantalla: lo que seguía de la anterior no continúa (ver espera)
   if (serie === Voz.serie) { if (quien) quien.classList.remove('habla'); bajarMusica(false); }
   return serie === Voz.serie && turno === J.turno;
 }
@@ -121,7 +132,11 @@ function musica(on) {
   else { musGan.gain.setTargetAtTime(0, AC.currentTime, 0.2); clearInterval(MUS.timer); MUS.timer = null; }
 }
 function bajarMusica(b) { if (AC && MUS.on) musGan.gain.setTargetAtTime(b ? 0.12 : 0.5, AC.currentTime, 0.15); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) { pararVoz(); if (AC) AC.suspend(); } else if (AC) AC.resume(); });
+// Al salir de la app o apagar la pantalla, todo calla: la voz queda en pausa y la música se detiene. Al volver, siguen donde iban.
+// Antes se cortaba la frase en curso, pero el juego seguía y la frase siguiente sonaba con la app ya cerrada.
+function callar() { if (Voz.a) { try { Voz.a.pause(); } catch (e) {} } if (AC && AC.state === 'running') AC.suspend(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) callar(); else { if (AC) AC.resume(); if (Voz.sigue) Voz.sigue(); } });
+window.addEventListener('pagehide', callar);
 
 // ---------- Chispas y confeti ----------
 const Chis = { ctx: null, p: [], raf: 0 };

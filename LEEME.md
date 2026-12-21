@@ -42,6 +42,8 @@ la práctica del día, el paso a "ya la domina" y el informe, y devuelve una lis
 `__pruebaViejo()` comprueba que un progreso guardado con la versión anterior se conserva.
 `__pruebaToques()` toca como una niña: la galleta en vez de la bandeja, y todo mientras Lupa explica. La prueba grande toca
 solo lo que brilla y no ve esos fallos.
+`__pruebaSonido()` va a velocidad normal (un minuto): sale con la casita en medio de una lección y esconde la página, y
+comprueba que nada siga sonando y que al volver siga donde iba.
 `__pruebaTorre()` juega el caso final (la torre, de noche): que los números de la suma se vean y que pagar sola tenga
 su escalera de ayudas. Recarga la página entre `__prueba('es')` y `__prueba('en')`: el aviso de descanso sale una vez por visita.
 Ojo: el navegador guarda copia de los `.js`; tras un cambio, recargar sin caché antes de probar.

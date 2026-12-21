@@ -213,3 +213,43 @@ window.__pruebaToques = async function () {
   J.rapido = false; if (antes === null) { G.reiniciar(); localStorage.removeItem('aventura-estado-v1'); } else { localStorage.setItem('aventura-estado-v1', antes); G.cargar(); } G.ir('titulo');
   return log;
 };
+
+// El sonido calla al salir: con la casita en medio de una lección, y al esconder la página (salir de la app).
+// Va a velocidad normal, con las voces de verdad: tarda cerca de un minuto. Hay que haber tocado la página antes (permiso de sonido).
+window.__pruebaSonido = async function () {
+  const G = __juego, J = G.J, log = [], sleep = ms => new Promise(r => setTimeout(r, ms));
+  const q = s => document.querySelector(s), clic = e => e.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  const ok = (que, bien, extra) => log.push(que + ': ' + (bien ? 'ok' : 'FALLA') + (extra ? ' (' + extra + ')' : ''));
+  const antes = localStorage.getItem('aventura-estado-v1');
+  G.reiniciar(); const E0 = G.estado(); E0.todoAbierto = true; E0.musica = false; E0.visto.prologo = E0.visto.mapa = E0.visto.dia = E0.visto.bombilla = true;
+  J.rapido = false; G.ir('titulo'); await sleep(200); clic(q('.jugar')); await sleep(900);     // el toque que da permiso de sonido
+  const sonadas = [], a = Voz.a, tocar = a.play.bind(a);
+  a.play = () => { sonadas.push({ t: Date.now(), id: a.src.split('/').pop().replace('.mp3', ''), escena: J.escena, escondida: document.hidden }); return tocar(); };
+  const esconder = v => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => v }); document.dispatchEvent(new Event('visibilitychange')); };
+  try {
+    // 1. la casita en medio de la lección
+    // (en las monedas Lupa dice varias frases seguidas: si se sale en la primera, antes las demás sonaban ya en el mapa)
+    const hastaFrase = async (id, ms) => { const t = Date.now(); while (Date.now() - t < ms) { if (sonadas.some(s => s.id === id)) return true; await sleep(100); } return false; };
+    G.ir('caso', { id: 6 }); const llego = await hastaFrase('l_mon1', 45000); await sleep(600);
+    ok('la lección estaba sonando antes de salir', llego && J.c && J.c.modo === 'mira', sonadas.map(s => s.id).join(' '));
+    clic(q('#capa .ico.esq-si')); const salida = Date.now(); await sleep(300);
+    ok('la casita lleva al mapa y la voz queda en pausa', J.escena === 'mapa' && a.paused);
+    await sleep(12000);
+    const despues = sonadas.filter(s => s.t > salida && !/^m_/.test(s.id));
+    ok('después de salir no suena nada de la lección', despues.length === 0, despues.map(s => s.id).join(' ') || 'nada');
+    // 2. esconder la página (salir de la app) en medio de una lección
+    G.ir('caso', { id: 1 }); await sleep(7000);
+    const n0 = sonadas.length, frase = a.src, t0 = a.currentTime; esconder(true); await sleep(400);
+    ok('al esconder la página la voz queda en pausa', a.paused);
+    await sleep(12000);
+    const escondidas = sonadas.slice(n0);
+    ok('con la página escondida no arranca ninguna frase', escondidas.length === 0, escondidas.map(s => s.id).join(' ') || 'nada');
+    esconder(false); await sleep(1500);
+    ok('al volver, sigue la misma frase donde iba', sonadas.length > n0 && sonadas[n0].id === frase.split('/').pop().replace('.mp3', '') && a.currentTime >= t0, sonadas.slice(n0).map(s => s.id).join(' '));
+    await sleep(6000);
+    ok('y la lección continúa', sonadas.length > n0 + 1 && J.escena === 'caso', (sonadas.length - n0) + ' frases desde que volvió');
+  } catch (e) { log.push('ERROR ' + e.message); }
+  delete document.hidden; a.play = tocar;
+  if (antes === null) { G.reiniciar(); localStorage.removeItem('aventura-estado-v1'); } else { localStorage.setItem('aventura-estado-v1', antes); G.cargar(); } G.ir('titulo');
+  return log;
+};

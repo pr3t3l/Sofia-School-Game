@@ -1,6 +1,6 @@
 // Guarda el juego en la tableta para que funcione sin internet. Las páginas y el código se piden primero a la red,
 // para que una versión nueva llegue sola; las voces y las imágenes salen de lo guardado.
-const VERSION = 'aventura-2d666aab';
+const VERSION = 'aventura-0dd31b1c';
 const ARCHIVOS = [
 "./",
 "index.html",
