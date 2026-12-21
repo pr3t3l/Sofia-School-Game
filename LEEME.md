@@ -40,6 +40,8 @@ Prueba de punta a punta: con el juego servido, cargar `herramientas/prueba_compl
 `__prueba('es')` y `__prueba('en')`. Juega los 11 casos con sus lecciones y con errores a propósito, prueba la bombilla,
 la práctica del día, el paso a "ya la domina" y el informe, y devuelve una lista de ok o FALLA.
 `__pruebaViejo()` comprueba que un progreso guardado con la versión anterior se conserva.
+`__pruebaTorre()` juega el caso final (la torre, de noche): que los números de la suma se vean y que pagar sola tenga
+su escalera de ayudas. Recarga la página entre `__prueba('es')` y `__prueba('en')`: el aviso de descanso sale una vez por visita.
 Ojo: el navegador guarda copia de los `.js`; tras un cambio, recargar sin caché antes de probar.
 
 Comprobar voces sin oído humano: `herramientas/oir.py` (necesita el Python 3.12, que tiene faster-whisper) y

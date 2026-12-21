@@ -124,6 +124,43 @@ window.__pruebaViejo = async function () {
   const s = G.estadoDe('Pagar con monedas');
   log.push('con los datos de antes, pagar con monedas sale como: ' + s.est + (s.viejo ? ' (datos de antes)' : '') + '; la raíz que se informa: ' + G.raizDe('Pagar con monedas'));
   log.push('--- informe con esos datos ---\n' + G.informeTexto('es'));
-  J.rapido = false; localStorage.removeItem('aventura-estado-v1'); G.cargar();
+  J.rapido = false; G.reiniciar(); localStorage.removeItem('aventura-estado-v1'); G.ir('titulo');
+  return log;
+};
+
+// El caso final (la torre, de noche): los números de la suma se ven, y pagar sola tiene su escalera de ayudas.
+window.__pruebaTorre = async function () {
+  const G = __juego, J = G.J, log = [], sleep = ms => new Promise(r => setTimeout(r, ms));
+  const q = s => document.querySelector(s), clic = e => e.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  const ok = (que, bien, extra) => log.push(que + ': ' + (bien ? 'ok' : 'FALLA') + (extra ? ' (' + extra + ')' : ''));
+  const hasta = async (cond, ms, que) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const v = cond(); if (v) return v; await sleep(10); } throw Error('no pasó: ' + que); };
+  const antes = localStorage.getItem('aventura-estado-v1'), E0 = G.estado();
+  G.CASOS.forEach(k => { if (k.id !== 7) E0.casos[k.id] = { hecho: true, veces: 1 }; });
+  J.rapido = true; G.ir('caso', { id: 7 });
+  await hasta(() => J.escena === 'caso' && J.c && J.c.caso.id === 7, 3000, 'entrar a la torre'); const c = J.c;
+  ok('la escena de la torre se marca de noche', q('#escena').classList.contains('de-noche'));
+  let vioSuma = false, pasadas = 0; const t0 = Date.now();
+  while (J.escena === 'caso' && J.c === c && !q('.cierre')) {
+    if (Date.now() - t0 > 60000) throw Error('la torre no termina (pista ' + c.r + ')');
+    if (!(c.libre && c.libre())) { await sleep(8); continue; }
+    if (c.plan && c.plan.tipo === 'signos' && !vioSuma) {
+      vioSuma = true; const n = q('#escena > .zona .ecu .grupo > .num'), color = n && getComputedStyle(n).stroke.replace(/\s/g, '');
+      ok('los números de la suma se pintan claros', color === 'rgb(255,255,255)', color);
+    }
+    if (q('.fuente')) {
+      const f5 = q('.fuente[data-v="5"]'), f1 = q('.fuente[data-v="1"]'), tot = () => +q('.tapete').dataset.total;
+      if (pasadas === 0 && tot() === 0) { clic(f5); await sleep(30); continue; }
+      if (pasadas === 0) { clic(f5); pasadas = 1; await sleep(20); await hasta(() => c.libre(), 3000, 'primera pasada'); ok('a la primera pasada sale el camino de números y todavía nada brilla', !!q('.tapete .pasos') && !q('.fuente.luz') && tot() === 5 && c.ay === 2, 'total ' + tot() + ', ayuda ' + c.ay); continue; }
+      if (pasadas === 1) { clic(f5); pasadas = 2; await sleep(20); await hasta(() => c.libre(), 3000, 'segunda pasada'); ok('a la segunda pasada brilla el penny y cuenta como hecho juntas', !!q('.fuente[data-v="1"].luz') && c.ay === 3 && tot() === 5, 'total ' + tot() + ', ayuda ' + c.ay); continue; }
+      if (pasadas === 2) { clic(f5); pasadas = 3; await sleep(40); ok('ya juntas, un nickel de más no entra', tot() === 5, 'total ' + tot()); continue; }
+      clic(q('.fuente.luz') || f1); await sleep(30); continue;
+    }
+    const b = q('.opciones .op[data-ok="1"]:not(.bien)'); if (b) clic(b); await sleep(10);
+  }
+  const ult = G.estado().registro.slice(-1)[0];
+  ok('la pista de pagar queda anotada con la ayuda 3', !!ult && ult.d === 'Pagar con monedas' && !ult.ok && ult.ay === 3, ult && JSON.stringify([ult.d, ult.ok, ult.ay]));
+  await hasta(() => J.escena !== 'caso', 6000, 'salir de la torre'); ok('el caso termina', J.escena === 'final' || J.escena === 'mapa', J.escena);
+  // se deja el progreso como estaba (cargar() no borra lo que hay en memoria si no hay nada guardado: por eso reiniciar)
+  J.rapido = false; if (antes === null) { G.reiniciar(); localStorage.removeItem('aventura-estado-v1'); } else { localStorage.setItem('aventura-estado-v1', antes); G.cargar(); } G.ir('titulo');
   return log;
 };

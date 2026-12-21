@@ -254,3 +254,6 @@ svg { display: block; }
 /* el informe, dentro del panel de papás */
 .papas .inf { background: #f6f3ff; border-radius: 20px; padding: 6px 22px 16px; } .papas h4 { margin: 14px 0 2px; font-size: 24px; color: #3b2a7a; }
 .papas .e-dominada { color: #2e8b3d; font-weight: 800; } .papas .e-apoyo, .papas .e-olvido { color: #c2456f; font-weight: 800; } .papas .e-sin { color: #8e9bb3; }
+
+/* De noche (la torre del reloj) los números que van sueltos sobre el fondo se pintan claros. La pizarra de la bombilla no cambia: tiene su propio fondo. */
+#escena.de-noche > .zona .ecu > .num, #escena.de-noche > .zona .ecu > .grupo > .num { stroke: #fff; }

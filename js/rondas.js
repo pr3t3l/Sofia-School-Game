@@ -370,7 +370,8 @@ const RONDAS = {
     c.peld = 'A';
     // apoyo a la vista mientras aprende: el camino de números o los puntos del nickel, según la manera que se le enseñó
     const apoyo = c.modo !== 'sola' || puesto, camino = apoyo && met === 'camino', conPuntos = apoyo && met === 'todas';
-    const pasos = camino ? `<div class="pasos">${Array.from({ length: 10 }, (_, i) => `<i data-n="${i + 1}" class="${i + 1 === p ? 'meta' : ''}">${numero(i + 1, { alto: 38 })}</i>`).join('')}</div>` : '';
+    const hacerPasos = () => `<div class="pasos">${Array.from({ length: 10 }, (_, i) => `<i data-n="${i + 1}" class="${i + 1 === p ? 'meta' : ''}">${numero(i + 1, { alto: 38 })}</i>`).join('')}</div>`;
+    const pasos = camino ? hacerPasos() : '';
     c.zona.innerHTML = `<div class="tienda"><div class="cosa">${Arte.galleta()}<div class="precio" data-precio="${p}">${numero(p, { alto: 84, color: '#fff' })}<span>¢</span></div></div><div class="tapete" data-total="0"><div class="monedas"></div><div class="total"></div>${pasos}</div></div>`;
     c.opciones.className = 'opciones fuentes';
     const caja = $('.monedas', c.zona), tot = $('.total', c.zona), tapete = $('.tapete', c.zona), pila = [], fuentes = {};
@@ -396,14 +397,18 @@ const RONDAS = {
     }
     return new Promise(resolve => {
       // en "juntas" brilla la moneda que conviene; con luz 1, solo al empezar
+      // La escalera de ayudas cuando paga sola: a la primera pasada sale el camino de números; a la segunda, lo hacen juntas.
+      let pasadas = 0, juntas = false;
+      const conGuia = () => c.modo === 'juntas' || juntas;
+      const mostrarCamino = () => { if (!$('.pasos', c.zona)) { tapete.insertAdjacentHTML('beforeend', hacerPasos()); pintar(); } };
       const guia = () => {
         $$('.fuente', c.opciones).forEach(f => f.classList.remove('luz'));
-        if (c.modo !== 'juntas' || total >= p || (c.luz < 2 && total > 0)) return;
+        if (!conGuia() || total >= p || (!juntas && c.luz < 2 && total > 0)) return;
         fuentes[p - total >= 5 && fuentes[5].isConnected ? 5 : 1].classList.add('luz');
       };
       const poner = async v => {
         if (ocupado || !c.ctx.vivo()) return; audioListo();
-        if (c.modo === 'juntas' && total + v > p) { // aquí no se puede fallar: se le señala la que sirve
+        if (conGuia() && total + v > p) { // aquí no se puede fallar: se le señala la que sirve
           sfx.casi(); fuentes[v].classList.add('mal'); setTimeout(() => fuentes[v].classList.remove('mal'), 420); fuentes[1].classList.add('luz'); return;
         }
         const m = agregar(v);
@@ -415,9 +420,13 @@ const RONDAS = {
           const nota = !puesto && p >= 5 ? (pila.some(x => x.v === 5) ? 'usó el nickel' : 'pagó solo con pennies') : '';
           apuntar(c, 'Pagar con monedas', primera, primera ? null : 'se pasa del precio', p, '', nota); resolve(primera);
         } else if (total > p) {
-          ocupado = true; primera = false; c.ay = Math.max(c.ay, 2); sfx.casi();
+          ocupado = true; primera = false; pasadas++; c.ay = Math.max(c.ay, pasadas >= 2 ? 3 : 2); sfx.casi();
           await decir('c6_pasaste', c.lupa); if (!c.ctx.vivo()) return;
-          quitar(m); ocupado = false;
+          quitar(m); mostrarCamino();
+          if (pasadas >= 2 && !juntas) { juntas = true; await decir('f_juntas', c.lupa); }
+          else if (total) await decir('num' + total, c.lupa);
+          if (!c.ctx.vivo()) return;
+          ocupado = false; guia();
         } else { decir('num' + total, c.lupa); guia(); }
       };
       [1, 5].forEach(v => fuentes[v].addEventListener('click', () => poner(v)));

@@ -151,6 +151,7 @@ ESCENAS.mapa = async (esc, ctx) => {
 ESCENAS.caso = async (esc, ctx) => {
   const caso = ctx.datos.id === 'dia' ? casoDelDia() : CASOS.find(c => c.id === ctx.datos.id);
   esc.innerHTML = Fondo.lugar(caso.lugar) + `<div class="zona"></div><div class="opciones"></div><div class="guia">${Arte.lupa()}</div><div class="pips">${'<i></i>'.repeat(caso.rondas)}</div>`;
+  if (caso.lugar === 'torre') esc.classList.add('de-noche');   // de noche, los números sueltos se pintan claros
   const c = { esc, ctx, caso, zona: $('.zona', esc), opciones: $('.opciones', esc), lupa: $('.guia', esc), repetir: null, libre: null, fallosSeguidos: 0, facil: 0, r: 0, conf: {}, modo: 'sola', fijo: null, luz: 0, ay: 0, peld: 'A', plan: null };
   J.c = c;
   $('#capa').appendChild(botonIco('casa', 'esq-si', () => ir('mapa')));
