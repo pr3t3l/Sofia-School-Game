@@ -26,7 +26,7 @@ function centro(e) { const r = e.getBoundingClientRect(), m = $('#marco').getBou
 // ---------- Lo que se guarda ----------
 const CLAVE = 'aventura-estado-v1';
 // lecciones: qué maneras de explicar ha visto de cada tema · registro: cada respuesta, con su ayuda y su método · dominadas: desde cuándo
-const nuevoEstado = () => ({ v: 1, idioma: 'es', casos: {}, estrellas: 0, visto: {}, destrezas: {}, digitos: {}, sesiones: [], musica: true, todoAbierto: false, lecciones: {}, registro: [], dominadas: {}, dia: {} });
+const nuevoEstado = () => ({ v: 1, idioma: 'es', casos: {}, estrellas: 0, visto: {}, destrezas: {}, digitos: {}, sesiones: [], musica: true, todoAbierto: false, lecciones: {}, registro: [], dominadas: {}, dia: {}, semana: null });
 let E = nuevoEstado();
 function cargar() { try { const s = JSON.parse(localStorage.getItem(CLAVE)); if (s && s.v === 1) E = Object.assign(nuevoEstado(), s); } catch (e) { /* sin guardado: se empieza de cero */ } }
 function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { /* modo privado o disco lleno: se juega igual */ } }
@@ -60,7 +60,8 @@ function pararVoz() {
 }
 function unaVoz(id) {
   return new Promise(res => {
-    const dura = ((typeof DUR !== 'undefined' && DUR[E.idioma] && DUR[E.idioma][id]) || 1.5) * 1000;
+    const idioma = id.startsWith('rd_') ? 'en' : E.idioma;
+    const dura = ((typeof DUR !== 'undefined' && DUR[idioma] && DUR[idioma][id]) || 1.5) * 1000;
     if (J.rapido) return setTimeout(res, 1);
     const serie = Voz.serie;
     alVolver().then(() => {
@@ -72,7 +73,7 @@ function unaVoz(id) {
       const limite = () => { clearTimeout(tope); tope = setTimeout(() => { if (!document.hidden) fin(); }, dura + 4000); };
       const sonar = () => { limite(); a.play().catch(() => setTimeout(fin, dura)); };
       Voz.fin = fin; Voz.sigue = sonar; a.onended = fin; a.onerror = fin;
-      a.src = 'voces/' + E.idioma + '/' + id + '.mp3'; bajarMusica(true);
+      a.src = 'voces/' + idioma + '/' + id + '.mp3'; bajarMusica(true);
       sonar();
     });
   });

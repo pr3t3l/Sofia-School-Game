@@ -6,6 +6,8 @@
 
 // Maneras de explicar (métodos). "fam" las agrupa para ver si un mismo tipo de explicación le sirve en varios temas.
 const METODOS = {
+  escucha: { es: 'comparar palabras al oído', en: 'comparing whole words by ear', fam: 'sonido' },
+  letras: { es: 'ver el inicio escrito y escuchar', en: 'seeing and hearing the beginning', fam: 'trazo' },
   tocar:   { es: 'tocar y contar', en: 'touch and count', fam: 'cosas' },
   fila:    { es: 'poner en fila', en: 'lining them up', fam: 'orden' },
   diez:    { es: 'seguir desde el diez', en: 'counting on from ten', fam: 'seguir' },
@@ -21,6 +23,7 @@ const METODOS = {
   todas:   { es: 'contar todo desde el uno', en: 'counting all from one', fam: 'cosas' },
 };
 const FAMILIAS = {
+  sonido: ['escuchar palabras', 'listening to words'],
   cosas: ['mover y contar cosas', 'moving and counting objects'], dedos: ['los dedos', 'fingers'],
   orden: ['filas y cuadros ordenados', 'ordered rows and frames'], seguir: ['seguir contando desde un número', 'counting on from a number'],
   numeros: ['los números escritos', 'written numbers'], trazo: ['el trazo', 'tracing'],
@@ -239,13 +242,19 @@ function casoDelDia() {
   // las demás, primero la que hace más tiempo no practica
   const otras = disp.filter(n => !flojas.includes(n) && est(n) !== 'dominada').sort((a, b) => usada(a) < usada(b) ? -1 : 1);
   const facil = () => fuertes.length ? fuertes[0] : otras[otras.length - 1], cola = otras.concat(fuertes);
+  const semana = E.semana;
+  const aprobadas = semana && semana.fecha <= hoy() && hoy() < semana.hasta
+    ? semana.destrezas.filter(n => disp.includes(n) && !flojas.includes(n)) : [];
+  const prioridad = [...new Set([...aprobadas, ...cola])];
   const una = (n, nivel, mira) => Object.assign({}, DESTREZAS[n].plan, { nivel, mira: !!mira, destreza: n });
   let lista;
   if (flojas.length) {
-    const f1 = flojas[0], f2 = flojas[1] || flojas[0], medio = cola.find(n => n !== f1) || f1;
+    const f1 = flojas[0], f2 = flojas[1] || flojas[0], medio = prioridad[0] || f1;
     lista = [una(facil() || f1, 3), una(f1, 0, true), una(f1, 1), una(medio, 2), una(f2, 1, f2 !== f1)];
   } else {
-    lista = cola.slice(0, 5).map((n, i) => una(n, 1 + (i % 3))); while (lista.length && lista.length < 5) lista.push(Object.assign({}, lista[lista.length % Math.max(1, cola.length)]));
+    lista = prioridad.slice(0, 5).map((n, i) => una(n, 1 + (i % 3)));
+    const unicas = lista.length;
+    while (unicas && lista.length < 5) lista.push({ ...lista[lista.length % unicas] });
   }
   return { id: 'dia', lugar: 'parque', tipo: 'mezcla', planes: lista, intro: ['dia_i'], fin: 'dia_f', rondas: lista.length, flojas };
 }

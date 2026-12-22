@@ -2814,5 +2814,167 @@
   "letras": 26,
   "segundos": 1.88,
   "semilla": null
+ },
+ "en/rd_bat": {
+  "texto": "bat",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.54
+ },
+ "en/rd_bed": {
+  "texto": "bed",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.49
+ },
+ "en/rd_bus": {
+  "texto": "bus",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.64
+ },
+ "en/rd_cat": {
+  "texto": "cat",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.55
+ },
+ "en/rd_chain": {
+  "texto": "chain",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.68
+ },
+ "en/rd_chair": {
+  "texto": "chair",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.62
+ },
+ "en/rd_cheese": {
+  "texto": "cheese",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.72
+ },
+ "en/rd_cherry": {
+  "texto": "cherry",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.64
+ },
+ "en/rd_chick": {
+  "texto": "chick",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.63
+ },
+ "en/rd_chicken": {
+  "texto": "chicken",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.84
+ },
+ "en/rd_dog": {
+  "texto": "dog",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.56
+ },
+ "en/rd_duck": {
+  "texto": "duck",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.56
+ },
+ "en/rd_fan": {
+  "texto": "fan",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.68
+ },
+ "en/rd_fish": {
+  "texto": "fish",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.72
+ },
+ "en/rd_fox": {
+  "texto": "fox",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.82
+ },
+ "en/rd_frog": {
+  "texto": "frog",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.73
+ },
+ "en/rd_moon": {
+  "texto": "moon",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.61
+ },
+ "en/rd_mouse": {
+  "texto": "mouse",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.65
+ },
+ "en/rd_seal": {
+  "texto": "seal",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.59
+ },
+ "en/rd_shark": {
+  "texto": "shark",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.65
+ },
+ "en/rd_sheep": {
+  "texto": "sheep",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.63
+ },
+ "en/rd_shell": {
+  "texto": "shell",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.61
+ },
+ "en/rd_ship": {
+  "texto": "ship",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.63
+ },
+ "en/rd_shirt": {
+  "texto": "shirt",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.6
+ },
+ "en/rd_shoe": {
+  "texto": "shoe",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.54
+ },
+ "en/rd_sock": {
+  "texto": "sock",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.63
+ },
+ "en/rd_sun": {
+  "texto": "sun",
+  "voz": "Microsoft Zira Desktop",
+  "letras": 0,
+  "segundos": 1.67
  }
 }

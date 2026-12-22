@@ -20,7 +20,8 @@ dice qué partes del estándar todavía no están en este código.
 | `js/aprender.js` | Enseñar antes de practicar: los temas y sus maneras de explicar (`TEMAS`, `METODOS`), las destrezas y lo que necesitan antes (`DESTREZAS`), la lección (mira y juntas), la bombilla, las reglas de cómo va cada destreza y la práctica del día. |
 | `js/rondas.js` | Las pistas de cada tipo de caso. Cada una sirve en tres modos: `mira` (Lupa la resuelve), `juntas` (ella, guiada) y `sola`. |
 | `js/informe.js` | El informe para papás y maestra (español e inglés) y el panel de papás. Sale de reglas fijas, sin IA. |
-| `js/juego.js` | Título, prólogo, mapa, la escena de un caso y el final. La lista `CASOS` define el camino (11 casos). |
+| `js/juego.js` | Título, prólogo, mapas, la escena de un caso y el final. La lista `CASOS` define el camino (14 casos). |
+| `js/lectura.js` | Casos 12 a 14: sonidos iniciales en inglés, CH y SH. Las palabras completas `rd_*` se generaron con la voz inglesa de Windows y se reproducen en ambos idiomas. |
 | `voces/guion.json` | Todas las frases, en español y en inglés, y qué voz dice cada una. |
 | `voces/es`, `voces/en` | Los mp3. `voces/_recibo.json` dice qué se pagó; `voces/duraciones.js` lo arma `armar.py`. |
 | `sw.js`, `manifest.json` | Para instalarlo y jugar sin internet. `armar.py` actualiza la lista de archivos. |
@@ -37,9 +38,10 @@ python -m http.server 8767 --bind 127.0.0.1         # servirlo para probar en el
 ```
 
 Prueba de punta a punta: con el juego servido, cargar `herramientas/prueba_completa.js` en la página y correr
-`__prueba('es')` y `__prueba('en')`. Juega los 11 casos con sus lecciones y con errores a propósito, prueba la bombilla,
+`__prueba('es')` y `__prueba('en')`. Juega los 14 casos con sus lecciones y con errores a propósito, prueba la bombilla,
 la práctica del día, el paso a "ya la domina" y el informe, y devuelve una lista de ok o FALLA.
 `__pruebaViejo()` comprueba que un progreso guardado con la versión anterior se conserva.
+`__pruebaSemana()` comprueba que terminar la torre habilita lectura y que el plan aprobado prioriza destrezas enseñadas y vence a los siete días.
 `__pruebaToques()` toca como una niña: la galleta en vez de la bandeja, y todo mientras Lupa explica. La prueba grande toca
 solo lo que brilla y no ve esos fallos.
 `__pruebaSonido()` va a velocidad normal (un minuto): sale con la casita en medio de una lección y esconde la página, y

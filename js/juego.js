@@ -16,7 +16,9 @@ const CASOS = [
   { id: 11, lugar: 'mercado', tipo: 'cambio', conf: {}, intro: ['c11_i1', 'c6_i2'], fin: 'c11_f', rondas: 5 },
   { id: 6, lugar: 'mercado', tipo: 'monedas', conf: {}, intro: ['c6_i1', 'c6_i2', 'c6_i3'], fin: 'c6_f', rondas: 5 },
   { id: 7, lugar: 'torre', tipo: 'mezcla', conf: {}, intro: ['c7_i1', 'c7_i2'], fin: 'c7_f', rondas: 7 },
+  ...CASOS_LECTURA,
 ];
+const CASOS_CIUDAD = CASOS.slice(0, -CASOS_LECTURA.length);
 // El caso final repasa todo lo del mundo
 const MEZCLA = [
   { tipo: 'contar', conf: { max: 10, arte: 'galleta', rango: [7, 10] } },
@@ -28,6 +30,7 @@ const MEZCLA = [
   { tipo: 'monedas', conf: { precio: 7 } },
 ];
 const NODOS = [[340, 740], [470, 610], [390, 460], [540, 330], [730, 260], [910, 350], [860, 530], [800, 680], [1010, 770], [1290, 640], [1300, 270]];
+const NODOS_LECTURA = [[420, 620], [800, 460], [1190, 590]];
 const ELOGIOS = ['el1', 'el2', 'el3', 'el4'];
 const TEXTO = { es: { sub: 'y las estrellas perdidas' }, en: { sub: 'and the lost stars' } };
 const casoHecho = id => !!(E.casos[id] && E.casos[id].hecho);
@@ -92,23 +95,38 @@ function decoMapa() {
 }
 ESCENAS.mapa = async (esc, ctx) => {
   musica(true);
-  const sig = CASOS.find(c => !casoHecho(c.id)), actualId = sig ? sig.id : 7;
-  const d = NODOS.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
-  esc.innerHTML = Fondo.dia() + decoMapa() + `<div class="nubes"><div>${Arte.nube()}</div><div>${Arte.nube()}</div></div>
+  const sig = CASOS.find(c => !casoHecho(c.id));
+  const lecturaAbierta = casoHecho(7) || E.todoAbierto;
+  const en = E.idioma === 'en';
+  const lectura = lecturaAbierta && (ctx.datos.lectura ?? casoHecho(7));
+  const casos = lectura ? CASOS_LECTURA : CASOS_CIUDAD;
+  const nodos = lectura ? NODOS_LECTURA : NODOS;
+  const actualId = sig?.id;
+  const fichaId = casos.some(c => c.id === actualId) ? actualId : casos.at(-1).id;
+  const d = nodos.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+  const titulo = en ? 'The Sound Trail' : 'El sendero de los sonidos';
+  esc.innerHTML = Fondo.dia() + (lectura ? `<h1 class="rd-mapa-titulo">${titulo}</h1>` : decoMapa()) + `<div class="nubes"><div>${Arte.nube()}</div><div>${Arte.nube()}</div></div>
     <svg class="camino" viewBox="0 0 1600 900"><path class="c0" d="${d}"/><path class="c1" d="${d}"/><path class="c2" d="${d}"/></svg>
     <div class="mapa-guia">${Arte.lupa()}</div>
     <div class="marcador">${[1, 2, 3].map(i => Arte.estrella(i <= E.estrellas, 70)).join('')}</div>`;
   $$('.nubes .nube', esc).forEach((n, i) => { n.style.top = (i ? 90 : 230) + 'px'; n.style.animationDelay = (-i * 36 - 10) + 's'; });
   const lupa = $('.mapa-guia', esc);
   $('#capa').appendChild(botonIco('casa', 'esq-si', () => ir('titulo')));
-  $('#capa').appendChild(botonIdioma(lupa));
-  // los otros dos mundos todavía están tapados por nubes
-  const pronto = el(`<button class="pronto">${Arte.nube('#eef3fb')}${Arte.nube('#fff')}<span class="cand">${Arte.ico.candado}</span></button>`);
-  pronto.addEventListener('click', () => { audioListo(); sfx.casi(); decir('m_pronto', lupa); }); esc.appendChild(pronto);
-  CASOS.forEach((c, i) => {
-    const [x, y] = NODOS[i];   // el número del botón es su lugar en el camino
+  $('#capa').appendChild(botonIdioma(lupa, () => ir('mapa', { lectura })));
+  const destino = lectura ? (en ? 'Clue City' : 'Ciudad de las pistas') : titulo;
+  const portal = el(`<button class="pronto rd-portal" ${lecturaAbierta ? '' : 'aria-disabled="true"'}>${lecturaAbierta ? (lectura ? '← ' : '♫ ') : ''}${destino}</button>`);
+  portal.addEventListener('click', () => {
+    audioListo();
+    if (lecturaAbierta) { sfx.pop(); ir('mapa', { lectura: !lectura }); }
+    else { sfx.casi(); decir('m_bloq', lupa); }
+  });
+  esc.appendChild(portal);
+  casos.forEach((c, i) => {
+    const [x, y] = nodos[i];   // el número del botón es su lugar en el camino
+    const numeroCaso = CASOS.indexOf(c) + 1;
     const est = casoHecho(c.id) ? 'hecho' : (c.id === actualId ? 'actual' : (E.todoAbierto ? 'abierto' : 'cerrado'));
-    const b = el(`<button class="nodo ${est}" data-caso="${c.id}" style="left:${x - 62}px;top:${y - 62}px">${est === 'cerrado' ? Arte.ico.candado : numero(i + 1, { alto: 66, color: '#fff', grueso: 18 })}${est === 'hecho' ? `<span class="patita">${Arte.ico.pata}</span>` : ''}</button>`);
+    const etiqueta = `${en ? 'Level' : 'Nivel'} ${numeroCaso}${c.titulo ? ' · ' + c.titulo[en ? 1 : 0] : ''}`;
+    const b = el(`<button class="nodo ${est}" aria-label="${etiqueta}" data-caso="${c.id}" style="left:${x - 62}px;top:${y - 62}px">${est === 'cerrado' ? Arte.ico.candado : numero(numeroCaso, { alto: 66, color: '#fff', grueso: 18 })}${est === 'hecho' ? `<span class="patita">${Arte.ico.pata}</span>` : ''}</button>`);
     b.addEventListener('click', () => {
       audioListo();
       if (est === 'cerrado') { sfx.casi(); decir('m_bloq', lupa); b.classList.add('tiembla'); setTimeout(() => b.classList.remove('tiembla'), 500); }
@@ -124,11 +142,12 @@ ESCENAS.mapa = async (esc, ctx) => {
     dia.addEventListener('click', () => { audioListo(); sfx.brillo(); ir('caso', { id: 'dia' }); }); esc.appendChild(dia);
   }
   // Wildstar camina por el mapa
-  const recien = ctx.datos.recien, desde = recien || actualId;
-  const pos = id => { const [x, y] = NODOS[Math.max(0, CASOS.findIndex(k => k.id === id))]; return [x - 150, y - 200]; };
+  const recien = ctx.datos.recien;
+  const desde = casos.some(c => c.id === recien) ? recien : fichaId;
+  const pos = id => { const [x, y] = nodos[casos.findIndex(k => k.id === id)]; return [x - 150, y - 200]; };
   const ficha = el(`<div class="ficha" style="left:${pos(desde)[0]}px;top:${pos(desde)[1]}px">${Arte.wildstar(E.estrellas)}</div>`); esc.appendChild(ficha);
   await espera(500); if (!ctx.vivo()) return;
-  if (recien && actualId !== recien && !casoHecho(actualId)) {
+  if (recien && actualId === fichaId && actualId !== desde) {
     ficha.style.left = pos(actualId)[0] + 'px'; ficha.style.top = pos(actualId)[1] + 'px';
     sfx.paso(); setTimeout(() => sfx.paso(), 350); setTimeout(() => sfx.paso(), 700);
     await espera(1500); if (!ctx.vivo()) return;
@@ -154,7 +173,8 @@ ESCENAS.caso = async (esc, ctx) => {
   if (caso.lugar === 'torre') esc.classList.add('de-noche');   // de noche, los números sueltos se pintan claros
   const c = { esc, ctx, caso, zona: $('.zona', esc), opciones: $('.opciones', esc), lupa: $('.guia', esc), repetir: null, libre: null, fallosSeguidos: 0, facil: 0, r: 0, conf: {}, modo: 'sola', fijo: null, luz: 0, ay: 0, peld: 'A', plan: null };
   J.c = c;
-  $('#capa').appendChild(botonIco('casa', 'esq-si', () => ir('mapa')));
+  const volverMapa = caso.id === 'dia' ? {} : { lectura: CASOS_LECTURA.includes(caso) };
+  $('#capa').appendChild(botonIco('casa', 'esq-si', () => ir('mapa', volverMapa)));
   $('#capa').appendChild(botonIco('oir', 'esq-sd', () => { if (c.repetir && !c.enPizarra) c.repetir(); }));
   const planDe = r => caso.planes ? caso.planes[r] : (caso.tipo === 'mezcla' ? MEZCLA[r] : caso);
   const yaJugado = caso.id !== 'dia' && !!E.casos[caso.id];
@@ -192,13 +212,17 @@ ESCENAS.caso = async (esc, ctx) => {
   // caso resuelto
   bomb.remove(); c.zona.innerHTML = ''; c.opciones.innerHTML = ''; c.repetir = null; c.plan = null;
   if (caso.id === 'dia') E.dia = { fecha: hoy(), veces: (E.dia.veces || 0) + 1 };
-  else { E.casos[caso.id].hecho = true; E.casos[caso.id].veces++; }
+  else {
+    E.casos[caso.id].hecho = true; E.casos[caso.id].veces++;
+    if (CASOS_LECTURA.every(k => casoHecho(k.id))) E.estrellas = Math.max(E.estrellas, 2);
+  }
   J.casosSesion++; anotarSesion();
   esc.appendChild(el(`<div class="cierre"><div class="sello-caja">${Arte.sello()}</div></div>`));
   sfx.fanfarria(); confeti(); c.lupa.classList.add('salta');
   await decir(caso.fin, c.lupa); if (!ctx.vivo()) return;
   await espera(900); if (!ctx.vivo()) return;
-  if (caso.id === 7 && !E.visto.final1) ir('final'); else ir('mapa', caso.id === 'dia' ? {} : { recien: caso.id });
+  if (caso.id === 7 && !E.visto.final1) ir('final');
+  else ir('mapa', { ...volverMapa, recien: caso.id });
 };
 
 // ======================= FINAL DEL MUNDO 1 =======================

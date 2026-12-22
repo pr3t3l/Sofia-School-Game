@@ -4,6 +4,7 @@
 
 const ESTADOS = { dominada: ['ya la domina', 'mastered'], camino: ['va en camino', 'on the way'], apoyo: ['necesita apoyo', 'needs support'], olvido: ['se le está olvidando', 'slipping'], sin: ['aún sin datos suficientes', 'not enough data yet'] };
 const ERRORES_EN = {
+  'confunde ch y sh': 'confuses CH and SH', 'elige otro sonido inicial': 'picks a different beginning sound',
   'se pasa o le falta uno': 'off by one', 'olvida la decena': 'drops the ten', 'otro número': 'another number',
   'cuando se pide más': 'when asked for "more"', 'cuando se pide menos': 'when asked for "less"', 'entre 11 y 20': 'between 11 and 20', 'hasta 10': 'up to 10',
   'se pasa del precio': 'goes over the price', 'dice un solo grupo (no los junta)': 'says only one group (does not combine them)', 'cuenta mal por uno': 'miscounts by one',
@@ -68,7 +69,21 @@ function informe(id) {
     `${intentos} answers over ${E.sesiones.length} ${E.sesiones.length === 1 ? 'day' : 'days'} of play` + (fechas.length ? `, from ${fechas[0]} to ${fechas[fechas.length - 1]}` : '') + '. Only the first answer to each question counts. The game sees a few minutes a day: it describes what she did, not why.')] });
   return S;
 }
-const informeTexto = id => (id === 'en' ? 'Practice report (Wildstar game, kindergarten math)\n' : 'Informe de práctica (juego de Wildstar, matemáticas de kínder)\n') + informe(id).map(s => '\n' + s.h.toUpperCase() + '\n' + s.l.join('\n')).join('\n');
+const informeTexto = id => (id === 'en' ? 'Practice report (Wildstar game, kindergarten math and reading)\n' : 'Informe de práctica (juego de Wildstar, matemáticas y lectura de kínder)\n') + informe(id).map(s => '\n' + s.h.toUpperCase() + '\n' + s.l.join('\n')).join('\n');
+
+function semanaColegio() {
+  const sugeridas = ['Reconocer el sonido inicial', 'Reconocer CH al inicio', 'Reconocer SH al inicio', 'Pagar con monedas'];
+  const vigente = E.semana && E.semana.fecha <= hoy() && hoy() < E.semana.hasta;
+  const seleccion = vigente ? E.semana.destrezas : sugeridas;
+  const temas = Object.keys(DESTREZAS);
+  const orden = [...new Set([...seleccion, ...temas])];
+  return `<h3>Semana del colegio</h3>
+    <p>${vigente ? 'Plan aprobado el ' + E.semana.fecha + ', vigente hasta el ' + E.semana.hasta + ' (sin incluir ese día).' : 'Propuesta del último boletín revisado (semana 20).'} Elige las destrezas del boletín actual. La práctica diaria las combina con las que necesitan refuerzo, una vez enseñadas.</p>
+    <fieldset class="rd-semana"><legend>Destrezas de esta semana</legend>
+    ${orden.map(n => `<label><input type="checkbox" name="semana" value="${temas.indexOf(n)}" ${seleccion.includes(n) ? 'checked' : ''}> ${n} · ${ESTADOS[estadoDe(n).est][0]}</label>`).join('')}
+    </fieldset>
+    <div class="fila-b"><button class="b" data-a="semana">Aprobar plan por 7 días</button></div>`;
+}
 
 // ======================= PANEL DE PAPÁS =======================
 function panelPapas(idInforme) {
@@ -88,6 +103,7 @@ function panelPapas(idInforme) {
     <div class="inf">${inf}</div>
     <div class="fila-b"><button class="b" data-a="copiar">Copiar el informe</button><button class="b gris" data-a="idioma">${id === 'en' ? 'Verlo en español' : 'Verlo en inglés (para la maestra)'}</button></div>
     <p class="nota">Léelo antes de compartirlo: el juego no se lo manda a nadie.</p>
+    ${semanaColegio()}
     <h3>Cómo le va en cada destreza</h3>
     ${filas ? `<table><tr><th>Destreza</th><th>Cómo va</th><th>A la primera</th><th>Dónde tropieza</th><th>Último día</th></tr>${filas}</table>` : '<p>Todavía no ha jugado ningún caso.</p>'}
     <p class="nota">Cuenta solo la primera respuesta de cada pregunta. "Ya la domina" pide 4 de 5 a la primera en dos días distintos; con menos de ocho respuestas no se opina. El asterisco (*) marca un estado calculado con datos de antes de esta versión.</p>
@@ -99,6 +115,15 @@ function panelPapas(idInforme) {
   p.addEventListener('click', ev => {
     const a = ev.target.dataset && ev.target.dataset.a; if (!a) return;
     if (a === 'cerrar') p.remove();
+    if (a === 'semana') {
+      const temas = Object.keys(DESTREZAS);
+      const destrezas = $$('input[name="semana"]:checked', p).map(input => temas[Number(input.value)]);
+      const fecha = hoy();
+      const corte = new Date(fecha + 'T00:00:00Z');
+      corte.setUTCDate(corte.getUTCDate() + 7);
+      E.semana = { fecha, hasta: corte.toISOString().slice(0, 10), destrezas };
+      guardar(); p.remove(); panelPapas(id);
+    }
     if (a === 'idioma') { p.remove(); panelPapas(id === 'en' ? 'es' : 'en'); }
     if (a === 'copiar') {
       const texto = informeTexto(id), listo = () => { ev.target.textContent = 'Copiado'; };

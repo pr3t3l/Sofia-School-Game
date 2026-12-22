@@ -18,7 +18,8 @@ window.__prueba = async function (idioma = 'es') {
   clic(q('.jugar'));
   clic(await hasta(() => J.escena === 'prologo' && q('.jugar.peq'), 5000, 'fin del prólogo'));
   await hasta(() => J.escena === 'mapa', 2000, 'llegar al mapa');
-  ok('el mapa tiene un botón por caso', qq('.nodo').length === G.CASOS.length, qq('.nodo').length + ' botones');
+  ok('la ciudad muestra los 11 niveles de matemáticas', qq('.nodo').length === 11, qq('.nodo').length + ' botones');
+  ok('la lectura espera a que termine la torre', q('.rd-portal').getAttribute('aria-disabled') === 'true');
   clic(q(`.nodo[data-caso="${G.CASOS[2].id}"]`)); await sleep(60);
   ok('un caso cerrado no se abre', J.escena === 'mapa');
 
@@ -69,7 +70,7 @@ window.__prueba = async function (idioma = 'es') {
   }
   const e1 = E();
   ok('todos los casos resueltos', Object.values(e1.casos).filter(c => c.hecho).length === G.CASOS.length, Object.values(e1.casos).filter(c => c.hecho).length + ' de ' + G.CASOS.length);
-  ok('primera estrella recuperada', e1.estrellas === 1 && qq('.marcador .estrella.viva').length === 1);
+  ok('dos estrellas recuperadas', e1.estrellas === 2 && qq('.marcador .estrella.viva').length === 2);
   ok('aviso de descanso tras dos casos', descansoVisto);
   ok('la bombilla abre la pizarra y la pista sigue', bombillaOk === true);
   log.push('tropiezos provocados: ' + tropiezos);
@@ -82,7 +83,9 @@ window.__prueba = async function (idioma = 'es') {
   ok('la lección no cuenta como práctica', R.filter(r => r.d === 'Juntar hasta 5').length === 5, R.filter(r => r.d === 'Juntar hasta 5').length + ' respuestas de juntar');
   log.push('cómo va cada destreza: ' + Object.keys(G.DESTREZAS).map(n => { const s = G.estadoDe(n); return `${n}: ${s.est} ${s.ok}/${s.n}`; }).join(' | '));
   // 3. volver a jugar un caso: toca la otra manera de explicar, solo con "mira"
-  clic(q('.nodo[data-caso="8"]')); const v2 = await jugar(8, true);
+  clic(q('.rd-portal'));
+  clic(await hasta(() => q('.nodo[data-caso="8"]'), 2000, 'volver a la ciudad'));
+  const v2 = await jugar(8, true);
   const Lj = E().lecciones.juntar;
   ok('al repetir el caso se explica de la otra manera, sin "juntas"', v2.mira === 1 && v2.juntas === 0 && Lj.vistas.cosas >= 1 && Lj.vistas.dedos >= 1, JSON.stringify(Lj.vistas));
   const cm = G.compararMetodos('juntar');
@@ -96,7 +99,7 @@ window.__prueba = async function (idioma = 'es') {
   clic(q('.dia')); await jugar('dia', true);
   ok('práctica del día hecha y anotada', E().dia.fecha === '2030-01-01' && J.escena === 'mapa' && !!q('.dia.hecha'));
   // 5. dos días limpios más: la destreza pasa a "ya la domina"
-  for (const d of ['2030-01-02', '2030-01-03']) { J.hoy = d; G.ir('mapa'); await sleep(60); clic(q('.nodo[data-caso="1"]')); await jugar(1, true); }
+  for (const d of ['2030-01-02', '2030-01-03']) { J.hoy = d; G.ir('mapa', { lectura: false }); await sleep(60); clic(q('.nodo[data-caso="1"]')); await jugar(1, true); }
   const s10 = G.estadoDe('Contar hasta 10');
   ok('con 4 de 5 a la primera en dos días distintos pasa a "ya la domina"', s10.est === 'dominada' && E().dominadas['Contar hasta 10'] === '2030-01-03', s10.est);
   // 6. el informe y el panel de papás, en los dos idiomas
@@ -109,6 +112,37 @@ window.__prueba = async function (idioma = 'es') {
   ok('guardado en el aparato', JSON.parse(localStorage.getItem('aventura-estado-v1')).registro.length === E().registro.length);
   J.rapido = false; J.hoy = null;
   return log;
+};
+
+window.__pruebaSemana = async function () {
+  const G = __juego, q = s => document.querySelector(s);
+  const elegir = destreza => {
+    const i = Object.keys(G.DESTREZAS).indexOf(destreza);
+    for (const input of document.querySelectorAll('input[name="semana"]')) input.checked = Number(input.value) === i;
+    q('[data-a="semana"]').click();
+  };
+  const destreza = 'Reconocer SH al inicio', fechas = '2030-01-01';
+  G.reiniciar();
+  G.J.hoy = fechas;
+  const estado = G.estado();
+  for (const caso of G.CASOS.slice(0, 11)) estado.casos[caso.id] = { hecho: true, veces: 1 };
+  estado.estrellas = 1;
+  estado.visto = { prologo: true, mapa: true, final1: true, dia: true };
+  G.panelPapas();
+  elegir(destreza);
+  const conservado = G.estado().semana.fecha === fechas && G.estado().semana.hasta === '2030-01-08';
+  const sinEnsenar = G.casoDelDia().planes.every(p => p.destreza !== destreza);
+  q('[data-a="cerrar"]').click();
+  G.cargar();
+  G.ir('mapa');
+  await Promise.resolve();
+  const nivel12 = q('.nodo.actual')?.dataset.caso === '12' && G.estado().casos[7]?.hecho;
+  G.estado().casos[14] = { hecho: true, veces: 1 };
+  const priorizada = G.casoDelDia().planes[0].destreza === destreza;
+  G.J.hoy = '2030-01-08';
+  const vencida = G.casoDelDia().planes[0].destreza !== destreza;
+  G.J.hoy = null;
+  return { conservado, sinEnsenar, nivel12, priorizada, vencida };
 };
 
 // Lo que ya jugó con la versión anterior se conserva: los casos nuevos aparecen sin hacer, en su lugar del camino.

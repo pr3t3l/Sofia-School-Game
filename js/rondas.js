@@ -6,12 +6,18 @@
 // Pregunta con botones grandes.
 //   voz: la pregunta · dicho: la frase completa que se oye al acertar ("dos y uno son tres")
 //   demo: lo que hace Lupa en 'mira' · guiar: lo que hace ella en 'juntas' · pista: lo que muestra Lupa tras un tropiezo
-function preguntar(c, { voz, dicho, botones, pista, guiar, demo, alFallar, alAcertar, clase }) {
+function preguntar(c, { voz, presentar, dicho, botones, pista, guiar, demo, alFallar, alAcertar, clase }) {
   return new Promise(resolve => {
     const caja = c.opciones; caja.innerHTML = ''; caja.className = 'opciones ' + (clase || '');
     let primera = true, ocupado = false, fallos = 0;
     const todos = botones.map(b => { const e = el(`<button class="op" data-ok="${b.ok ? 1 : 0}">${b.html}</button>`); e._b = b; caja.appendChild(e); return e; });
     const bueno = todos.find(e => e._b.ok);
+    const narrar = async () => {
+      if (!presentar) { if (voz) return decir(voz, c.lupa); return; }
+      ocupado = true;
+      await presentar(todos);
+      ocupado = false;
+    };
     const acierto = async e => {
       ocupado = true; todos.forEach(x => x.classList.remove('luz'));
       e.classList.add('bien'); sfx.bien(); chispas(...centro(e), 26);
@@ -35,14 +41,15 @@ function preguntar(c, { voz, dicho, botones, pista, guiar, demo, alFallar, alAce
       else { c.ay = 3; if (guiar) await guiar(b, todos); else if (pista) await pista(b, todos); bueno.classList.add('luz'); }
       if (!c.ctx.vivo()) return;
       e.classList.remove('mal'); e.classList.add('fuera'); e.disabled = true;
-      ocupado = false; if (voz) decir(voz, c.lupa);
+      ocupado = false; narrar();
     }));
     c.libre = () => !ocupado;
-    c.repetir = () => { if (!ocupado && voz) { c.ay = Math.max(c.ay, 1); decir(voz, c.lupa); } };
+    c.repetir = () => { if (!ocupado && (voz || presentar)) { c.ay = Math.max(c.ay, 1); narrar(); } };
     (async () => {
-      if (c.modo === 'sola') { if (voz) decir(voz, c.lupa); return; }
+      if (c.modo === 'sola') { narrar(); return; }
       ocupado = true;
-      if (voz) await decir(voz, c.lupa); if (!c.ctx.vivo()) return;
+      if (voz || presentar) await narrar(); if (!c.ctx.vivo()) return;
+      ocupado = true;
       if (c.modo === 'mira') { if (demo) await demo(todos); if (!c.ctx.vivo()) return; await senalar(c, bueno); return acierto(bueno); }
       if (guiar) await guiar(null, todos); if (!c.ctx.vivo()) return;
       ocupado = false; if (c.luz >= 2) bueno.classList.add('luz'); if (voz) decir(voz, c.lupa);
