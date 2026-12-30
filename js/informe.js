@@ -99,6 +99,10 @@ function panelPapas(idInforme) {
   const p = el(`<div class="papas">
     <h2>Para papá y mamá</h2>
     <p>Casos resueltos: <b>${hechos} de ${CASOS.length}</b>. Estrellas recuperadas: <b>${E.estrellas} de 3</b>. Idioma del juego: <b>${E.idioma === 'en' ? 'inglés' : 'español'}</b>. Todo esto se guarda solo en este aparato; nada sale a internet.</p>
+    <h3>Partida · Nivel ${nivelActual(E)} de ${CASOS.length}</h3>
+    <p class="nota estado-copia"></p>
+    <div class="fila-b"><button class="b" data-a="descargar">Descargar copia JSON</button><button class="b" data-a="restaurar">Restaurar copia</button><input class="archivo" type="file" accept=".json,application/json" hidden></div>
+    <p class="nota offline" role="status"></p>
     <h3>Informe ${id === 'en' ? '(en inglés, para la maestra)' : ''}</h3>
     <div class="inf">${inf}</div>
     <div class="fila-b"><button class="b" data-a="copiar">Copiar el informe</button><button class="b gris" data-a="idioma">${id === 'en' ? 'Verlo en español' : 'Verlo en inglés (para la maestra)'}</button></div>
@@ -134,5 +138,7 @@ function panelPapas(idInforme) {
     if (a === 'prologo') { E.visto.prologo = false; guardar(); p.remove(); ir('titulo'); }
     if (a === 'borrar') { if (ev.target.dataset.seguro) { E = nuevoEstado(); guardar(); p.remove(); ir('titulo'); } else { ev.target.dataset.seguro = '1'; ev.target.textContent = 'Toca otra vez para borrar'; } }
   });
+  conectarCopias(p);
+  $('.offline', p).textContent = estadoOffline;
   $('#marco').appendChild(p);
 }

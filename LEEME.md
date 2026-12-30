@@ -70,3 +70,13 @@ Comprobar voces sin oído humano: `herramientas/oir.py` (necesita el Python 3.12
 - El progreso se guarda solo en el aparato. Nada sale a internet.
 - Publicar: copiar los archivos del juego (sin `herramientas/`, `guion.json` ni `_recibo.json`) a
   `20-productos/alfredo-ai-factory-guide/public/wildstar/aventura/`, en una rama, con PR. Solo cuando Alfredo lo pida.
+
+## Copias y uso sin conexión
+
+Entra en la misma dirección y navegador de siempre. Espera el aviso «Listo para jugar sin conexión» antes de desconectar la red. La instalación guarda el código y las voces de ambos idiomas. Para actualizar, vuelve a abrir con internet. Si se interrumpe la descarga, se conserva la versión anterior.
+
+El nivel se calcula por el orden del camino, no por el identificador de cada caso. Tras la torre, el mapa de lectura permite continuar aunque falten casos de matemáticas en una partida antigua. La estrella Practicar alterna destrezas según el orden de las respuestas y reserva espacio para repasar aun con un plan semanal activo.
+
+El juego mantiene la clave antigua de localStorage y escribe wildstar-progreso.json en el sistema de archivos privado del navegador cuando está disponible. Ambos se pueden perder al borrar datos del sitio. En el título mantén pulsado el engranaje 1,5 segundos y usa Descargar copia JSON. Restaurar copia pide confirmación y sustituye la partida completa, sin mezclar historiales. No hay sincronización remota.
+
+En un perfil vacío de prueba, __pruebaRotacion() comprueba las partidas con huecos, la alternancia del refuerzo y la cobertura de todas las destrezas.

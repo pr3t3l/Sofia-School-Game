@@ -26,7 +26,7 @@ const MEZCLA = [
   { tipo: 'comparar', conf: { dif: 1, pide: 'mas' } },
   { tipo: 'falta', conf: { max: 20 } },
   { tipo: 'signos', conf: { peld: 'C' } },
-  { tipo: 'cincomas', conf: { peld: 'B' } },
+  { tipo: 'cincomas', conf: { peld: 'A' } },
   { tipo: 'monedas', conf: { precio: 7 } },
 ];
 const NODOS = [[340, 740], [470, 610], [390, 460], [540, 330], [730, 260], [910, 350], [860, 530], [800, 680], [1010, 770], [1290, 640], [1300, 270]];
@@ -40,6 +40,9 @@ ESCENAS.titulo = (esc) => {
   musica(false);
   esc.innerHTML = Fondo.noche(false) + `<div class="titulo-logo"><span>Wildstar</span><small>${TEXTO[E.idioma].sub}</small></div>
     <div class="ti-ws">${Arte.wildstar(E.visto.prologo ? E.estrellas : 3)}</div><div class="ti-lupa">${Arte.lupa()}</div>`;
+  const estado = el('<div class="offline"></div>');
+  estado.textContent = estadoOffline;
+  esc.appendChild(estado);
   const jugar = el(`<button class="jugar late">${Arte.ico.jugar}</button>`);
   jugar.addEventListener('click', () => { audioListo(); sfx.brillo(); musica(true); ir(E.visto.prologo ? 'mapa' : 'prologo', { vuelve: true }); });
   esc.appendChild(jugar);
@@ -84,10 +87,23 @@ ESCENAS.prologo = async (esc, ctx) => {
 // ======================= MAPA =======================
 function decoMapa() {
   return `<svg class="fondo" viewBox="0 0 1600 900" preserveAspectRatio="none">
-    <path d="M1110 420 C1170 520 1090 660 1150 900" stroke="url(#gAgua)" stroke-width="80" stroke-linecap="round" fill="none"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M1100 436 Q1148 520 1127 643 T1150 930" stroke="#ffe0a4" stroke-width="98"/>
+      <path d="M1100 436 Q1148 520 1127 643 T1150 930" stroke="url(#gAgua)" stroke-width="80"/>
+      <path d="M1093 435 Q1120 475 1118 516 M1147 544 l-3 34 M1110 610 l-5 32 M1135 823 l8 32" stroke="#ccf7ff" stroke-width="8"/>
+    </g>
+    <g transform="translate(1100 410)">
+      <ellipse rx="109" ry="49" fill="#73d0fc"/><path d="M-65 4 q20 -7 40 0 t40 0 M24 22 q16 -6 36 0" fill="none" stroke="#dfffff" stroke-width="6"/>
+      <path d="M-91 -5 Q-110 -58 -79 -30 Q-63 -77 -54 -14 Q-31 -37 -35 -6Z" fill="#45965c"/>
+    </g>
     <g transform="translate(1205 20)"><rect x="40" y="110" width="110" height="170" rx="10" fill="#8a6be6"/><path d="M26 118 L95 30 L164 118 Z" fill="#ff8fb0"/><circle cx="95" cy="170" r="34" fill="#fff8e1" stroke="#ffc93d" stroke-width="7"/><path d="M95 170 V148 M95 170 L110 178" stroke="#3b2a7a" stroke-width="5" stroke-linecap="round"/></g>
     <g transform="translate(170 500)"><rect x="0" y="50" width="120" height="90" rx="10" fill="#fff0c8"/><path d="M-12 56 L60 0 L132 56 Z" fill="#ff8a5c"/><rect x="44" y="86" width="32" height="54" rx="6" fill="#a96a34"/></g>
     <g transform="translate(560 400)"><rect x="0" y="40" width="90" height="80" rx="8" fill="#fff6dc"/><path d="M-10 46 L45 0 L100 46 Z" fill="#4aa8e0"/><rect x="100" y="56" width="80" height="64" rx="8" fill="#ffd0dc"/><path d="M92 62 L140 22 L188 62 Z" fill="#f06f92"/></g>
+    <g fill="#579ed0" stroke="#fff" stroke-width="4">
+      <rect x="578" y="462" width="22" height="26" rx="4"/><rect x="670" y="472" width="22" height="23" rx="4"/>
+      <rect x="191" y="569" width="25" height="30" rx="5"/><rect x="250" y="569" width="25" height="30" rx="5"/>
+    </g>
+    <path d="M612 520v-27a12 12 0 0 1 24 0v27 M707 520v-23a10 10 0 0 1 20 0v23" fill="#aa6146"/>
     ${[[700, 790], [880, 800], [620, 840]].map(([x, y]) => `<g transform="translate(${x} ${y})"><rect x="-8" y="0" width="16" height="50" rx="5" fill="#a96a34"/><circle cx="0" cy="-20" r="44" fill="#58b84f"/><circle cx="-24" cy="0" r="28" fill="#6fcc5c"/></g>`).join('')}
     ${[[930, 620], [1010, 650], [960, 690]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="13" fill="${['#ff8fb0', '#ffd166', '#b79cf7'][i]}"/><circle cx="${x}" cy="${y}" r="5" fill="#fff6c8"/>`).join('')}
     <g transform="translate(1450 560)"><path d="M0 60 H150 L130 0 H20 Z" fill="#ff6f98"/><rect x="14" y="60" width="122" height="60" fill="#fff4dc"/><path d="M20 0 H56 L50 60 H0 Z M94 0 H130 L150 60 H100 Z" fill="#fff"/></g>
@@ -95,13 +111,14 @@ function decoMapa() {
 }
 ESCENAS.mapa = async (esc, ctx) => {
   musica(true);
-  const sig = CASOS.find(c => !casoHecho(c.id));
+
   const lecturaAbierta = casoHecho(7) || E.todoAbierto;
   const en = E.idioma === 'en';
   const lectura = lecturaAbierta && (ctx.datos.lectura ?? casoHecho(7));
   const casos = lectura ? CASOS_LECTURA : CASOS_CIUDAD;
   const nodos = lectura ? NODOS_LECTURA : NODOS;
-  const actualId = sig?.id;
+  // Cada mapa tiene su propio siguiente nivel, incluso en partidas antiguas con huecos.
+  const actualId = casos.find(c => !casoHecho(c.id))?.id;
   const fichaId = casos.some(c => c.id === actualId) ? actualId : casos.at(-1).id;
   const d = nodos.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
   const titulo = en ? 'The Sound Trail' : 'El sendero de los sonidos';
@@ -132,13 +149,17 @@ ESCENAS.mapa = async (esc, ctx) => {
       if (est === 'cerrado') { sfx.casi(); decir('m_bloq', lupa); b.classList.add('tiembla'); setTimeout(() => b.classList.remove('tiembla'), 500); }
       else { sfx.pop(); ir('caso', { id: c.id }); }
     });
+    if (['cincomas', 'cambio', 'monedas'].includes(c.tipo) && est !== 'cerrado') {
+      const icono = c.tipo === 'cincomas' ? Arte.mano(5) : Arte.moneda(5, c.tipo === 'cambio');
+      b.insertAdjacentHTML('beforeend', `<span class="insignia">${icono}</span>`);
+    }
     esc.appendChild(b);
   });
   // la estrella junto a Lupa es la práctica del día: aparece cuando ya resolvió tres casos
   let dia = null;
   if (CASOS.filter(k => casoHecho(k.id)).length >= 3) {
     const hecha = E.dia.fecha === hoy();
-    dia = el(`<button class="dia ${hecha ? 'hecha' : 'late'}">${Arte.estrella(true, 96)}${hecha ? `<span class="patita">${Arte.ico.pata}</span>` : ''}</button>`);
+    dia = el(`<button aria-label="${en ? 'Daily practice' : 'Práctica del día'}" class="dia ${hecha ? 'hecha' : 'late'}">${Arte.estrella(true, 96)}<strong>${en ? 'Practice' : 'Practicar'}</strong>${hecha ? `<span class="patita">${Arte.ico.pata}</span>` : ''}</button>`);
     dia.addEventListener('click', () => { audioListo(); sfx.brillo(); ir('caso', { id: 'dia' }); }); esc.appendChild(dia);
   }
   // Wildstar camina por el mapa
@@ -222,7 +243,7 @@ ESCENAS.caso = async (esc, ctx) => {
   await decir(caso.fin, c.lupa); if (!ctx.vivo()) return;
   await espera(900); if (!ctx.vivo()) return;
   if (caso.id === 7 && !E.visto.final1) ir('final');
-  else ir('mapa', { ...volverMapa, recien: caso.id });
+  else ir('mapa', { ...(caso.id === 7 ? { lectura: true } : volverMapa), recien: caso.id });
 };
 
 // ======================= FINAL DEL MUNDO 1 =======================
