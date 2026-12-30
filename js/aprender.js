@@ -236,25 +236,40 @@ async function bombilla(c) {
 // Solo entra lo que ya se le enseñó en algún caso. Nunca más de dos pistas seguidas de lo difícil.
 function casoDelDia() {
   const disp = Object.keys(DESTREZAS).filter(n => casoHecho(DESTREZAS[n].caso));
-  const est = n => estadoDe(n).est, usada = n => { const rs = estadoDe(n).rs; return rs.length ? rs[rs.length - 1].f : ''; };
-  const flojas = [...new Set(disp.filter(n => est(n) === 'apoyo' || est(n) === 'olvido').map(n => raizDe(n)).filter(n => disp.includes(n)))].slice(0, 2);
-  const fuertes = baraja(disp.filter(n => est(n) === 'dominada'));
-  // las demás, primero la que hace más tiempo no practica
-  const otras = disp.filter(n => !flojas.includes(n) && est(n) !== 'dominada').sort((a, b) => usada(a) < usada(b) ? -1 : 1);
-  const facil = () => fuertes.length ? fuertes[0] : otras[otras.length - 1], cola = otras.concat(fuertes);
+  // El orden de respuestas distingue dos prácticas del mismo día.
+  const ultima = n => E.registro.findLastIndex(r => r.d === n);
+  disp.sort((a, b) => ultima(a) - ultima(b));
+  const apoyo = disp.filter(n => ['apoyo', 'olvido'].includes(estadoDe(n).est));
+  const flojas = [...new Set(apoyo.map(n => {
+    const base = raizDe(n);
+    return disp.includes(base) ? base : n;
+  }))].sort((a, b) => ultima(a) - ultima(b)).slice(0, 2);
   const semana = E.semana;
   const aprobadas = semana && semana.fecha <= hoy() && hoy() < semana.hasta
-    ? semana.destrezas.filter(n => disp.includes(n) && !flojas.includes(n)) : [];
-  const prioridad = [...new Set([...aprobadas, ...cola])];
-  const una = (n, nivel, mira) => Object.assign({}, DESTREZAS[n].plan, { nivel, mira: !!mira, destreza: n });
-  let lista;
+    ? disp.filter(n => semana.destrezas.includes(n)) : [];
+  const lista = [];
+  function incluir(n, nivel, mira = false) {
+    const plan = DESTREZAS[n].plan;
+    const conf = plan.tipo === 'cincomas' ? { ...plan.conf, peld: 'A' } : plan.conf;
+    lista.push({ ...plan, conf, nivel, mira, destreza: n });
+  }
+  const libre = n => !flojas.includes(n) && !lista.some(p => p.destreza === n);
+  const otras = () => disp.find(libre) || disp.find(n => !flojas.includes(n));
   if (flojas.length) {
-    const f1 = flojas[0], f2 = flojas[1] || flojas[0], medio = prioridad[0] || f1;
-    lista = [una(facil() || f1, 3), una(f1, 0, true), una(f1, 1), una(medio, 2), una(f2, 1, f2 !== f1)];
+    incluir(otras(), 2);
+    incluir(flojas[0], 0, true);
+    incluir(flojas[0], 1);
+    incluir(aprobadas.find(libre) || otras(), 2);
+    incluir(flojas[1] || otras(), 1, flojas.length > 1);
   } else {
-    lista = prioridad.slice(0, 5).map((n, i) => una(n, 1 + (i % 3)));
+    // Reservar dos turnos para rotar incluso si hay un plan semanal largo.
+    for (const n of aprobadas.slice(0, 3)) incluir(n, 1);
+    for (const n of disp.filter(libre)) {
+      if (lista.length === 5) break;
+      incluir(n, 1 + lista.length % 3);
+    }
     const unicas = lista.length;
-    while (unicas && lista.length < 5) lista.push({ ...lista[lista.length % unicas] });
+    while (unicas && lista.length < 5) incluir(lista[lista.length % unicas].destreza, 2);
   }
   return { id: 'dia', lugar: 'parque', tipo: 'mezcla', planes: lista, intro: ['dia_i'], fin: 'dia_f', rondas: lista.length, flojas };
 }

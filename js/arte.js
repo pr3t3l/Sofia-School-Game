@@ -153,6 +153,8 @@ const Arte = {
     <text x="68" y="66" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="${tinta}">¢</text>`;
     return `<svg class="moneda m${v}" viewBox="0 0 100 100"><ellipse cx="50" cy="92" rx="34" ry="5" fill="#000" opacity=".14"/>
     <circle cx="50" cy="48" r="44" fill="url(#${g})" stroke="${borde}" stroke-width="4"/><circle cx="50" cy="48" r="35" fill="none" stroke="${borde}" stroke-width="2" opacity=".5"/>
+    <circle cx="50" cy="48" r="40" fill="none" stroke="${borde}" stroke-width="3" stroke-dasharray="1.5 4.78" opacity=".65"/>
+    <path d="M18 43 A33 33 0 0 1 71 23" stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/>
     ${cara}</svg>`;
   },
   // Una mano con n dedos levantados (0 a 5). Se levantan en este orden: índice, medio, anular, meñique y pulgar.
@@ -160,7 +162,9 @@ const Arte = {
     const xs = [40, 60, 80, 99], altos = [66, 76, 68, 54];
     const dedos = xs.map((x, i) => { const h = i < n ? altos[i] : 14; return `<rect class="dedo ${i < n ? 'arriba' : ''}" x="${x - 9.5}" y="${98 - h}" width="19" height="${h + 16}" rx="9.5"/>`; }).join('');
     const pulgar = n >= 5 ? `<rect class="dedo arriba" x="-4" y="88" width="46" height="19" rx="9.5" transform="rotate(-30 20 97)"/>` : `<rect class="dedo" x="20" y="100" width="24" height="17" rx="8.5"/>`;
-    return `<svg class="mano" viewBox="-12 14 134 152"><g ${espejo ? 'transform="translate(110 0) scale(-1 1)"' : ''}>${dedos}${pulgar}<rect class="palma" x="27" y="90" width="84" height="70" rx="26"/></g></svg>`;
+    return `<svg class="mano" viewBox="-12 14 134 152"><g ${espejo ? 'transform="translate(110 0) scale(-1 1)"' : ''}>${dedos}${pulgar}<path class="palma" d="M28 95 Q67 86 110 94 V124 Q110 159 79 159 H61 Q28 159 28 126Z"/>
+    <path d="M39 107 Q61 114 63 141 M52 105 Q78 113 96 103" fill="none" stroke="#af592a" opacity=".38" stroke-width="3" stroke-linecap="round"/>
+    <path d="M39 144 Q67 164 100 141" stroke="#fff" stroke-width="4" opacity=".45" fill="none" stroke-linecap="round"/></g></svg>`;
   },
   piedra(contenido) {
     return `<div class="piedra"><svg viewBox="0 0 200 150"><ellipse cx="100" cy="134" rx="84" ry="10" fill="#1d6aa8" opacity=".3"/><path d="M30 104 C16 60 52 20 100 20 C150 20 186 58 172 104 C164 128 38 128 30 104 Z" fill="url(#gPiedra)"/><ellipse cx="72" cy="46" rx="26" ry="10" fill="#fff" opacity=".45" transform="rotate(-16 72 46)"/></svg><div class="dentro">${contenido}</div></div>`;

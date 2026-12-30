@@ -28,13 +28,11 @@ const CLAVE = 'aventura-estado-v1';
 // lecciones: qué maneras de explicar ha visto de cada tema · registro: cada respuesta, con su ayuda y su método · dominadas: desde cuándo
 const nuevoEstado = () => ({ v: 1, idioma: 'es', casos: {}, estrellas: 0, visto: {}, destrezas: {}, digitos: {}, sesiones: [], musica: true, todoAbierto: false, lecciones: {}, registro: [], dominadas: {}, dia: {}, semana: null });
 let E = nuevoEstado();
-function cargar() { try { const s = JSON.parse(localStorage.getItem(CLAVE)); if (s && s.v === 1) E = Object.assign(nuevoEstado(), s); } catch (e) { /* sin guardado: se empieza de cero */ } }
-function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { /* modo privado o disco lleno: se juega igual */ } }
 // Un intento cuenta una sola vez por pregunta: la primera respuesta. tipoError dice qué clase de confusión fue.
 function anotar(destreza, bien, tipoError) {
   const d = E.destrezas[destreza] || (E.destrezas[destreza] = { intentos: 0, aciertos: 0, errores: {} });
   d.intentos++; if (bien) d.aciertos++; else if (tipoError) d.errores[tipoError] = (d.errores[tipoError] || 0) + 1;
-  d.ultimo = hoy(); guardar();
+  d.ultimo = hoy();
 }
 function anotarSesion() {
   const f = hoy(); let s = E.sesiones[E.sesiones.length - 1];
@@ -191,11 +189,31 @@ function botonIdioma(quien, alCambiar) {
   pintar(); return b;
 }
 
-function arrancar() {
+async function arrancar() {
   document.body.insertAdjacentHTML('afterbegin', DEFS);
   Chis.ctx = $('#chispas').getContext('2d');
-  cargar(); ajustar(); addEventListener('resize', ajustar);
+  await abrirPartida(); ajustar(); addEventListener('resize', ajustar);
   document.addEventListener('contextmenu', e => e.preventDefault());
   ir('titulo');
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  prepararOffline();
+}
+
+let estadoOffline = 'Preparando el juego sin conexión…';
+function avisarOffline(texto) {
+  estadoOffline = texto;
+  $$('.offline').forEach(nota => { nota.textContent = texto; });
+}
+async function prepararOffline() {
+  if (location.protocol === 'file:') return avisarOffline('Versión local.');
+  try {
+    const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+    const listo = () => avisarOffline('Listo para jugar sin conexión con voces en ambos idiomas.');
+    const nuevo = reg.installing || reg.waiting;
+    if (!nuevo && reg.active) return listo();
+    if (nuevo) nuevo.addEventListener('statechange', () => {
+      if (nuevo.state === 'activated') listo();
+      if (nuevo.state === 'redundant') avisarOffline('No se completó la descarga. Vuelve a abrir con internet.');
+    });
+    else await navigator.serviceWorker.ready.then(listo);
+  } catch { avisarOffline('No se pudo preparar el juego sin conexión. Abre la web con internet y HTTPS.'); }
 }

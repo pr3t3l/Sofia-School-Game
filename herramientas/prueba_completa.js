@@ -287,3 +287,32 @@ window.__pruebaSonido = async function () {
   if (antes === null) { G.reiniciar(); localStorage.removeItem('aventura-estado-v1'); } else { localStorage.setItem('aventura-estado-v1', antes); G.cargar(); } G.ir('titulo');
   return log;
 };
+
+// Ejecutar en un perfil de prueba. Simula varias prácticas el mismo día.
+window.__pruebaRotacion = async function () {
+  const G = __juego, s = G.estado();
+  for (const caso of G.CASOS) s.casos[caso.id] = { hecho: true, veces: 1 };
+  delete s.casos[10]; // la torre está hecha pero faltan las manos en una partida vieja
+  delete s.casos[12];
+  G.ir('mapa');
+  await Promise.resolve();
+  const paso = document.querySelector('.nodo.actual')?.dataset.caso === '12';
+  for (const id of [10, 12]) s.casos[id] = { hecho: true, veces: 1 };
+  const nombres = Object.keys(G.DESTREZAS), vistos = new Set();
+  s.semana = { fecha: '2000-01-01', hasta: '2099-01-01', destrezas: [nombres[2]] };
+  s.registro = [];
+  for (const d of nombres) {
+    for (let i = 0; i < 10; i++) s.registro.push({ f: hoy(), d, ok: +!['Contar hasta 10', 'Números que miran bien', 'Cinco y algo más'].includes(d), ay: 0 });
+  }
+  const refuerzos = new Set();
+  for (let i = 0; i < nombres.length; i++) {
+    const dia = G.casoDelDia();
+    dia.flojas.forEach(d => refuerzos.add(d));
+    for (const plan of dia.planes) {
+      if (plan.tipo === 'cincomas' && plan.conf.peld !== 'A') throw Error('Faltan las manos');
+      vistos.add(plan.destreza);
+      s.registro.push({ f: hoy(), d: plan.destreza, ok: +!dia.flojas.includes(plan.destreza), ay: 0 });
+    }
+  }
+  return { paso, todas: nombres.every(n => vistos.has(n)), refuerzos: [...refuerzos] };
+};

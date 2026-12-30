@@ -1,6 +1,4 @@
-// Guarda el juego en la tableta para que funcione sin internet. Las páginas y el código se piden primero a la red,
-// para que una versión nueva llegue sola; las voces y las imágenes salen de lo guardado.
-const VERSION = 'aventura-08dc9b0f';
+const VERSION = 'aventura-5baa4ad2';
 const ARCHIVOS = [
 "./",
 "index.html",
@@ -12,6 +10,7 @@ const ARCHIVOS = [
 "js/juego.js",
 "js/lectura.js",
 "js/motor.js",
+"js/progreso.js",
 "js/rondas.js",
 "voces/duraciones.js",
 "img/icono-192.png",
@@ -396,15 +395,53 @@ const ARCHIVOS = [
 "voces/es/ys_5_4.mp3",
 "voces/es/ys_5_5.mp3"
 ];
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS))); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('aventura-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  const codigo = e.request.mode === 'navigate' || /\.(html|js|css|json)$/.test(u.pathname);
-  if (codigo) {
-    e.respondWith(fetch(e.request).then(r => { const copia = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copia)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
-  } else {
-    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(x => { const copia = x.clone(); caches.open(VERSION).then(c => c.put(e.request, copia)); return x; })));
+// Una versión completa por instalación. Si falla, la anterior sigue disponible.
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const cache = await caches.open(VERSION);
+  const cola = ARCHIVOS.filter(a => a !== './');
+  async function descargar() {
+    while (cola.length) {
+      const ruta = cola.shift();
+      for (let intento = 0; ; intento++) {
+        try {
+          const r = await fetch(ruta, { cache: 'reload' });
+          if (!r.ok || (!ruta.endsWith('.html') && r.headers.get('Content-Type')?.includes('text/html'))) throw Error(ruta);
+          await cache.put(ruta, r);
+          break;
+        } catch (error) {
+          if (intento >= 2) throw error;
+          await new Promise(r => setTimeout(r, 800 * (intento + 1)));
+        }
+      }
+    }
   }
+  await Promise.all(Array.from({ length: 8 }, descargar));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) {
+    if (/^aventura-[0-9a-f]{8}$/.test(k) && k !== VERSION) await caches.delete(k);
+  }
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
+  const ruta = req.url.slice(self.registration.scope.length).split('?')[0] || 'index.html';
+  if (!ARCHIVOS.includes(ruta)) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    const r = await cache.match(ruta);
+    if (!r) return fetch(req);
+    // Safari solicita fragmentos de audio incluso al reproducir desde el inicio.
+    const rango = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('Range'));
+    if (!rango || !ruta.endsWith('.mp3')) return r;
+    const audio = await r.blob(), desde = Number(rango[1]);
+    const hasta = rango[2] ? Math.min(+rango[2], audio.size - 1) : audio.size - 1;
+    if (desde > hasta) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + audio.size } });
+    return new Response(audio.slice(desde, hasta + 1), { status: 206, headers: {
+      'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes',
+      'Content-Range': `bytes ${desde}-${hasta}/${audio.size}`, 'Content-Length': hasta - desde + 1
+    } });
+  })());
 });

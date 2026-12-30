@@ -268,3 +268,13 @@ svg { display: block; }
 
 /* De noche (la torre del reloj) los números que van sueltos sobre el fondo se pintan claros. La pizarra de la bombilla no cambia: tiene su propio fondo. */
 #escena.de-noche > .zona .ecu > .num, #escena.de-noche > .zona .ecu > .grupo > .num { stroke: #fff; }
+
+/* Relieve y pistas visuales del camino */
+.camino { filter: drop-shadow(0 8px 2px #36463738); }
+.nodo::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 3px solid #ffffff80; box-shadow: inset 0 6px 6px #ffffff55, inset 0 -7px 9px #65347226; }
+.nodo > svg, .mano, .moneda { filter: drop-shadow(0 4px 2px #52213e33); }
+.insignia { position: absolute; left: -24px; bottom: -10px; width: 66px; height: 66px; background: #fff; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 4px 8px #44256b45; }
+.insignia svg { width: 53px; height: 54px; }
+.dia strong { position: absolute; bottom: -19px; font-size: 24px; border-radius: 24px; padding: 5px 15px; background: #45378b; color: white; }
+button:focus-visible { outline: 5px solid #182458; outline-offset: 5px; }
+.esc-titulo .offline { bottom: 14px; left: 50%; transform: translateX(-50%); padding: 8px 22px; background: #221954db; color: white; font-size: 21px; border-radius: 26px; white-space: nowrap; }
