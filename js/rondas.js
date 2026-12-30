@@ -6,11 +6,18 @@
 // Pregunta con botones grandes.
 //   voz: la pregunta · dicho: la frase completa que se oye al acertar ("dos y uno son tres")
 //   demo: lo que hace Lupa en 'mira' · guiar: lo que hace ella en 'juntas' · pista: lo que muestra Lupa tras un tropiezo
-function preguntar(c, { voz, presentar, dicho, botones, pista, guiar, demo, alFallar, alAcertar, clase }) {
+function preguntar(c, { voz, presentar, dicho, botones, pista, guiar, demo, alFallar, alAcertar, clase, parcial }) {
   return new Promise(resolve => {
     const caja = c.opciones; caja.innerHTML = ''; caja.className = 'opciones ' + (clase || '');
     let primera = true, ocupado = false, fallos = 0;
-    const todos = botones.map(b => { const e = el(`<button class="op" data-ok="${b.ok ? 1 : 0}">${b.html}</button>`); e._b = b; caja.appendChild(e); return e; });
+    const todos = botones.map(b => { const e = el(`<button class="op" data-ok="${b.ok ? 1 : 0}">${b.html}</button>`); e._b = b;
+      if (clase === 'respuestas-aula') {
+        const texto = e.textContent.trim();
+        if (!e.querySelector('svg,small') && texto.length > 7) e.classList.add('larga');
+        if (/^\p{Extended_Pictographic}/u.test(texto)) e.classList.add('dibujo');
+        e.setAttribute('aria-label', b.dato);
+      }
+      caja.appendChild(e); return e; });
     const bueno = todos.find(e => e._b.ok);
     const narrar = async () => {
       if (!presentar) { if (voz) return decir(voz, c.lupa); return; }
@@ -24,7 +31,7 @@ function preguntar(c, { voz, presentar, dicho, botones, pista, guiar, demo, alFa
       c.lupa.classList.add('salta'); setTimeout(() => c.lupa.classList.remove('salta'), 950);
       if (alAcertar) alAcertar(e._b, todos);
       if (dicho) { await decir(dicho, c.lupa); if (!c.ctx.vivo()) return; }
-      if (c.modo !== 'mira') await decir(elige(ELOGIOS), c.lupa);
+      if (!parcial && c.modo !== 'mira') await decir(elige(['contar','cincomas','monedas','juntar','signos'].includes(c.plan.tipo) ? ELOGIOS : ELOGIOS.slice(1)), c.lupa);
       resolve(primera);
     };
     todos.forEach(e => e.addEventListener('click', async () => {
@@ -257,11 +264,11 @@ const RONDAS = {
 
   // ---------- conocer los dos signos: el más y el igual ----------
   async signoNombre(c) {
-    const cual = c.conf.signo || (c.r % 2 === 0 ? '+' : '='); c.peld = 'C';
+    const cual = c.fijo?.signo || c.conf.signo || (c.r % 2 === 0 ? '+' : '='); c.peld = 'C';
     c.zona.innerHTML = `<div class="ecu">${numero(2, { alto: 150 })}<div class="sig s-mas">${SIG('+')}</div>${numero(1, { alto: 150 })}<div class="sig s-igual">${SIG('=')}</div>${numero(3, { alto: 150 })}</div>`;
     const botones = baraja(['+', '=']).map(s => ({ html: numero(s, { alto: 130, color: '#ff6f98' }), ok: s === cual, dato: s }));
     const pista = async () => { const s = $(cual === '+' ? '.s-mas' : '.s-igual', c.zona); s.classList.add('luz'); await decir(cual === '+' ? 'l_sig1' : 'l_sig2', c.lupa); s.classList.remove('luz'); };
-    const primera = await preguntar(c, { voz: cual === '+' ? 'toca_mas' : 'toca_igual', botones, pista, guiar: pista });
+    const primera = await preguntar(c, { voz: cual === '+' ? 'toca_mas' : 'toca_igual', botones, pista, guiar: pista, demo: pista });
     apuntar(c, 'Conocer el más y el igual', primera, primera ? null : (cual === '+' ? 'no reconoce el más' : 'no reconoce el igual'));
     return primera;
   },
@@ -429,7 +436,7 @@ const RONDAS = {
         if (total === p) {
           ocupado = true; guia(); sfx.bien(); chispas(...centro(tot), 30); c.lupa.classList.add('salta'); setTimeout(() => c.lupa.classList.remove('salta'), 950);
           await decir(['num' + total, 'centavos'], c.lupa); if (!c.ctx.vivo()) return;
-          await decir(elige(ELOGIOS), c.lupa);
+          await decir(elige(['contar','cincomas','monedas','juntar','signos'].includes(c.plan.tipo) ? ELOGIOS : ELOGIOS.slice(1)), c.lupa);
           const nota = !puesto && p >= 5 ? (pila.some(x => x.v === 5) ? 'usó el nickel' : 'pagó solo con pennies') : '';
           apuntar(c, 'Pagar con monedas', primera, primera ? null : 'se pasa del precio', p, '', nota); resolve(primera);
         } else if (total > p) {

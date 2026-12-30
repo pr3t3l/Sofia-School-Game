@@ -4,6 +4,9 @@
 
 const ESTADOS = { dominada: ['ya la domina', 'mastered'], camino: ['va en camino', 'on the way'], apoyo: ['necesita apoyo', 'needs support'], olvido: ['se le está olvidando', 'slipping'], sin: ['aún sin datos suficientes', 'not enough data yet'] };
 const ERRORES_EN = {
+  'orden de las palabras':'word order','otra opción': 'another option','otro valor de moneda':'another coin value','otro grupo de monedas':'a different coin count',
+  'eligió una cantidad menor':'chose a smaller number','eligió una cantidad mayor':'chose a larger number',
+  'otra letra o sonido':'a different letter or sound','otra palabra':'a different word',
   'confunde ch y sh': 'confuses CH and SH', 'elige otro sonido inicial': 'picks a different beginning sound',
   'se pasa o le falta uno': 'off by one', 'olvida la decena': 'drops the ten', 'otro número': 'another number',
   'cuando se pide más': 'when asked for "more"', 'cuando se pide menos': 'when asked for "less"', 'entre 11 y 20': 'between 11 and 20', 'hasta 10': 'up to 10',
@@ -69,76 +72,101 @@ function informe(id) {
     `${intentos} answers over ${E.sesiones.length} ${E.sesiones.length === 1 ? 'day' : 'days'} of play` + (fechas.length ? `, from ${fechas[0]} to ${fechas[fechas.length - 1]}` : '') + '. Only the first answer to each question counts. The game sees a few minutes a day: it describes what she did, not why.')] });
   return S;
 }
-const informeTexto = id => (id === 'en' ? 'Practice report (Wildstar game, kindergarten math and reading)\n' : 'Informe de práctica (juego de Wildstar, matemáticas y lectura de kínder)\n') + informe(id).map(s => '\n' + s.h.toUpperCase() + '\n' + s.l.join('\n')).join('\n');
+const informeTexto = id => [
+  id==='en'?'Wildstar · Kindergarten practice report':'Wildstar · Informe de práctica de kínder',
+  (id==='en'?'Next level ':'Siguiente nivel ')+nivelActual(E)+' · '+(id==='en'?'Badges ':'Insignias ')+cantidadPremios(),
+  informe(id).map(s => '\n' + s.h.toUpperCase() + '\n' + s.l.join('\n')).join('\n')
+].join('\n');
 
-function semanaColegio() {
-  const sugeridas = ['Reconocer el sonido inicial', 'Reconocer CH al inicio', 'Reconocer SH al inicio', 'Pagar con monedas'];
+function semanaColegio(id) {
+  const et = (es,en) => id === 'en' ? en : es;
+  const sugeridas = ['Reconocer el sonido inicial', 'Reconocer CH al inicio', 'Reconocer SH al inicio',
+    'La moneda de cinco','Pagar con monedas',FICHAS.frecuentes[1],FICHAS.dictado[1]];
   const vigente = E.semana && E.semana.fecha <= hoy() && hoy() < E.semana.hasta;
   const seleccion = vigente ? E.semana.destrezas : sugeridas;
   const temas = Object.keys(DESTREZAS);
   const orden = [...new Set([...seleccion, ...temas])];
-  return `<h3>Semana del colegio</h3>
-    <p>${vigente ? 'Plan aprobado el ' + E.semana.fecha + ', vigente hasta el ' + E.semana.hasta + ' (sin incluir ese día).' : 'Propuesta del último boletín revisado (semana 20).'} Elige las destrezas del boletín actual. La práctica diaria las combina con las que necesitan refuerzo, una vez enseñadas.</p>
-    <fieldset class="rd-semana"><legend>Destrezas de esta semana</legend>
-    ${orden.map(n => `<label><input type="checkbox" name="semana" value="${temas.indexOf(n)}" ${seleccion.includes(n) ? 'checked' : ''}> ${n} · ${ESTADOS[estadoDe(n).est][0]}</label>`).join('')}
+  return `<h3>${et('Esta semana','This week')}</h3>
+    <p>${vigente ? et(`Plan de 7 días desde el ${E.semana.fecha}.`,`Seven-day plan starting ${E.semana.fecha}.`) : et('Propuesta para esta semana.','Suggested activities for this week.')}
+    ${et('El repaso combina los temas elegidos con los que necesitan refuerzo. Para incluir un tema nuevo, practíquenlo primero en Practicar.','Review mixes selected topics with skills that need practice. For a new topic, play it in Practice first.')}</p>
+    <fieldset class="rd-semana"><legend>${et('Elegir actividades','Choose activities')}</legend>
+    ${orden.map(n => `<label><input type="checkbox" name="semana" value="${temas.indexOf(n)}" ${seleccion.includes(n) ? 'checked' : ''}> ${et(n,DESTREZAS[n].en)} · ${ESTADOS[estadoDe(n).est][id==='en'?1:0]}</label>`).join('')}
     </fieldset>
-    <div class="fila-b"><button class="b" data-a="semana">Aprobar plan por 7 días</button></div>`;
+    <div class="fila-b"><button class="b" data-a="semana">${et('Guardar plan de 7 días','Save 7-day plan')}</button></div>`;
 }
 
-// ======================= PANEL DE PAPÁS =======================
-function panelPapas(idInforme) {
-  const id = idInforme || 'es';
+function panelPapas(id=E.idioma) {
+  const et=(es,en)=>id==='en'?en:es;
   const filas = Object.keys(DESTREZAS).filter(n => E.destrezas[n]).map(n => {
     const d = E.destrezas[n], e = estadoDe(n);
-    return `<tr><td>${n}</td><td class="e-${e.est}">${ESTADOS[e.est][0]}${e.viejo ? ' *' : ''}</td><td>${d.aciertos} de ${d.intentos}</td><td>${Object.entries(d.errores).map(([a, b]) => `${a} (${b})`).join(', ') || 'sin tropiezos'}</td><td>${d.ultimo || ''}</td></tr>`;
+    return `<tr><td>${et(n,DESTREZAS[n].en)}</td><td class="e-${e.est}">${ESTADOS[e.est][id==='en'?1:0]}${e.viejo?' *':''}</td><td>${d.aciertos} / ${d.intentos}</td><td>${Object.entries(d.errores).map(([a,b])=>`${et(a,errorEn(a))} (${b})`).join(', ')||'—'}</td><td>${d.ultimo||''}</td></tr>`;
   }).join('');
-  const dig = Object.entries(E.digitos).filter(([, g]) => g.volteado > 0).map(([d, g]) => `el ${d} (${g.volteado} de ${g.bien + g.volteado})`).join(', ');
-  const ses = E.sesiones.slice(-7).map(s => `<tr><td>${s.fecha}</td><td>${s.casos}</td><td>${s.minutos}</td></tr>`).join('');
-  const hechos = CASOS.filter(c => casoHecho(c.id)).length;
-  const inf = informe(id).map(s => `<h4>${s.h}</h4>${s.l.map(x => `<p>${x.replace(/^ +/, m => '&nbsp;'.repeat(m.length * 2))}</p>`).join('')}`).join('');
-  const p = el(`<div class="papas">
-    <h2>Para papá y mamá</h2>
-    <p>Casos resueltos: <b>${hechos} de ${CASOS.length}</b>. Estrellas recuperadas: <b>${E.estrellas} de 3</b>. Idioma del juego: <b>${E.idioma === 'en' ? 'inglés' : 'español'}</b>. Todo esto se guarda solo en este aparato; nada sale a internet.</p>
-    <h3>Partida · Nivel ${nivelActual(E)} de ${CASOS.length}</h3>
-    <p class="nota estado-copia"></p>
-    <div class="fila-b"><button class="b" data-a="descargar">Descargar copia JSON</button><button class="b" data-a="restaurar">Restaurar copia</button><input class="archivo" type="file" accept=".json,application/json" hidden></div>
-    <p class="nota offline" role="status"></p>
-    <h3>Informe ${id === 'en' ? '(en inglés, para la maestra)' : ''}</h3>
+  const dig = Object.entries(E.digitos).filter(([,g])=>g.volteado>0).map(([d,g])=>`${d} (${g.volteado} / ${g.bien+g.volteado})`).join(', ');
+  const ses = E.sesiones.slice(-7).map(s=>`<tr><td>${s.fecha}</td><td>${s.casos}</td><td>${s.minutos}</td></tr>`).join('');
+  const hechas=Object.keys(FAMILIA).filter(k=>E.viaje.familia[k]>0);
+  const pendientes=casoDelDia().flojas.map(k=>et(k,DESTREZAS[k].en));
+  const inf = informe(id).map(s=>`<h4>${s.h}</h4>${s.l.map(x=>`<p>${x.replace(/^ +/,m=>'&nbsp;'.repeat(m.length*2))}</p>`).join('')}`).join('');
+  const boton=(a,es,en,clase='')=>`<button class="b ${clase}" data-a="${a}">${et(es,en)}</button>`;
+  const p=el(`<div class="papas" lang="${id}" role="dialog" aria-modal="true">
+    <div class="familia-cab"><h2>${et('Para la familia','For the family')}</h2>
+    ${boton('idioma','English','Español','gris')}${boton('cerrar','Cerrar','Close')}</div>
+    <div class="resumen">
+      <strong>${et('Siguiente nivel','Next level')} ${nivelActual(E)}</strong>
+      <span>${cantidadPremios()} ${et('insignias','badges')}</span>
+      <span>${E.estrellas} / 3 ${et('estrellas','stars')}</span>
+      <span>${hechas.length} / ${Object.keys(FAMILIA).length} ${et('en familia','together')}</span>
+    </div>
+    <p class="nota estado-copia" role="status"></p>
+    <div class="fila-b">${boton('descargar','Descargar copia JSON','Download JSON backup')}${boton('restaurar','Restaurar copia','Restore backup')}${boton('csv','Métricas CSV','CSV metrics','gris')}<input class="archivo" type="file" accept=".json,application/json" hidden></div>
+    <button type="button" class="nota offline" data-idioma="${id}"></button>
+    ${pendientes.length?`<div class="proximo-repaso"><strong>${et('Próximo repaso','Next review')}</strong><p>${pendientes.join(' · ')}</p>
+      <p class="nota">${et('El juego propone otra explicación si hubo errores recientes, ayuda paso a paso o una dificultad en un tema anterior. Puede sugerir una práctica antes de tener datos para evaluar la destreza.','The game offers another example after recent mistakes, guided help or difficulty with an earlier skill. It can suggest practice before there is enough data to assess the skill.')}</p>
+      ${boton('practicar','Empezar repaso','Start review')}</div>`:''}
+    <h3>${et('Informe de práctica','Practice report')}</h3>
     <div class="inf">${inf}</div>
-    <div class="fila-b"><button class="b" data-a="copiar">Copiar el informe</button><button class="b gris" data-a="idioma">${id === 'en' ? 'Verlo en español' : 'Verlo en inglés (para la maestra)'}</button></div>
-    <p class="nota">Léelo antes de compartirlo: el juego no se lo manda a nadie.</p>
-    ${semanaColegio()}
-    <h3>Cómo le va en cada destreza</h3>
-    ${filas ? `<table><tr><th>Destreza</th><th>Cómo va</th><th>A la primera</th><th>Dónde tropieza</th><th>Último día</th></tr>${filas}</table>` : '<p>Todavía no ha jugado ningún caso.</p>'}
-    <p class="nota">Cuenta solo la primera respuesta de cada pregunta. "Ya la domina" pide 4 de 5 a la primera en dos días distintos; con menos de ocho respuestas no se opina. El asterisco (*) marca un estado calculado con datos de antes de esta versión.</p>
-    <h3>Números que escogió volteados</h3><p>${dig || 'Ninguno hasta ahora.'}</p>
-    <h3>Últimos días de juego</h3>
-    ${ses ? `<table><tr><th>Día</th><th>Casos</th><th>Minutos (aprox.)</th></tr>${ses}</table>` : '<p>Sin datos todavía.</p>'}
-    <div class="fila-b"><button class="b" data-a="cerrar">Cerrar</button><button class="b gris" data-a="abrir">${E.todoAbierto ? 'Volver a cerrar los casos' : 'Abrir todos los casos'}</button><button class="b gris" data-a="prologo">Ver el comienzo otra vez</button><button class="b rojo" data-a="borrar">Borrar todo el progreso</button></div>
+    <div class="fila-b">${boton('copiar','Copiar el informe','Copy report')}</div>
+    <p class="nota">${et('Revisa el informe antes de compartirlo. Los resultados se guardan solo en este dispositivo.','Read the report before sharing it. Results are saved on this device only.')}</p>
+    ${semanaColegio(id)}
+    <h3>${et('Cómo le va en cada destreza','Progress by skill')}</h3>
+    ${filas?`<table><tr><th>${et('Destreza','Skill')}</th><th>${et('Cómo va','Progress')}</th><th>${et('A la primera','First try')}</th><th>${et('Qué le cuesta','Challenges')}</th><th>${et('Última vez','Last played')}</th></tr>${filas}</table>`:`<p>${et('Todavía no hay respuestas.','No answers yet.')}</p>`}
+    <p class="nota">${et('Cuenta solo el primer intento. El dominio requiere al menos un 80 % sin ayuda importante en dos días distintos, con un mínimo de ocho respuestas. El asterisco identifica un cálculo basado en el historial acumulado.','Only first attempts count. Mastery takes at least 80% without major help on two separate days and at least eight answers. An asterisk marks an estimate based on lifetime totals.')}</p>
+    <h3>${et('Números que escogió volteados','Reversed numbers chosen')}</h3><p>${dig||et('Ninguno hasta ahora.','None so far.')}</p>
+    <h3>${et('Misiones en familia','Family missions')}</h3>
+    <p>${hechas.map(k=>`${FAMILIA[k][id==='en'?2:1]} × ${E.viaje.familia[k]}`).join(' · ')||et('En Practicar, entra en En familia.','In Practice, select Together.')}</p>
+    <p class="nota">${et('Las misiones se marcan juntas. Los dibujos se borran al salir y no se califican.','Mark missions together. Drawings clear when you leave and are never graded.')}</p>
+    <p>${et('Lecturas en familia','Read together')} · ${Object.keys(E.viaje.lecturas).length} / ${LECTURAS.length}</p>
+    <h3>${et('Últimos días de juego','Recent play days')}</h3>
+    ${ses?`<table><tr><th>${et('Día','Day')}</th><th>${et('Sesiones completadas','Completed activities')}</th><th>${et('Minutos (aprox.)','Minutes (approx.)')}</th></tr>${ses}</table>`:`<p>${et('Sin datos todavía.','No data yet.')}</p>`}
+    <div class="fila-b">${boton('cerrar','Cerrar','Close')}${boton('abrir',E.todoAbierto?'Recuperar orden del camino':'Abrir los 14 niveles iniciales',E.todoAbierto?'Restore level order':'Open first 14 levels','gris')}${boton('prologo','Repetir el prólogo','Replay intro','gris')}${boton('borrar','Borrar todo el progreso','Erase all progress','rojo')}</div>
   </div>`);
   p.addEventListener('click', ev => {
-    const a = ev.target.dataset && ev.target.dataset.a; if (!a) return;
-    if (a === 'cerrar') p.remove();
+    const a = ev.target.dataset?.a; if (!a) return;
+    if (a === 'cerrar') {p.remove();$('.tenue')?.focus();}
+    if (a === 'practicar') {p.remove();audioListo();ir('caso',{id:'dia',regreso:{volver:'titulo',grupo:0,lote:0}});return;}
     if (a === 'semana') {
-      const temas = Object.keys(DESTREZAS);
-      const destrezas = $$('input[name="semana"]:checked', p).map(input => temas[Number(input.value)]);
-      const fecha = hoy();
-      const corte = new Date(fecha + 'T00:00:00Z');
-      corte.setUTCDate(corte.getUTCDate() + 7);
-      E.semana = { fecha, hasta: corte.toISOString().slice(0, 10), destrezas };
-      guardar(); p.remove(); panelPapas(id);
+      const temas=Object.keys(DESTREZAS);
+      const destrezas=$$('input[name="semana"]:checked',p).map(input=>temas[Number(input.value)]);
+      const fecha=hoy(),corte=new Date(fecha+'T00:00:00Z');
+      corte.setUTCDate(corte.getUTCDate()+7);
+      E.semana={fecha,hasta:corte.toISOString().slice(0,10),destrezas};
+      guardar();p.remove();panelPapas(id);
     }
     if (a === 'idioma') { p.remove(); panelPapas(id === 'en' ? 'es' : 'en'); }
     if (a === 'copiar') {
-      const texto = informeTexto(id), listo = () => { ev.target.textContent = 'Copiado'; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(listo, () => { ev.target.textContent = 'No se pudo copiar: selecciónalo con el dedo'; });
-      else ev.target.textContent = 'Selecciónalo con el dedo para copiarlo';
+      const listo=()=>{ev.target.textContent=et('Copiado','Copied');};
+      const manual=()=>{ev.target.textContent=et('Selecciona el informe para copiarlo','Select the report to copy');};
+      if(navigator.clipboard?.writeText)navigator.clipboard.writeText(informeTexto(id)).then(listo,manual);
+      else manual();
     }
-    if (a === 'abrir') { E.todoAbierto = !E.todoAbierto; guardar(); p.remove(); panelPapas(id); }
-    if (a === 'prologo') { E.visto.prologo = false; guardar(); p.remove(); ir('titulo'); }
-    if (a === 'borrar') { if (ev.target.dataset.seguro) { E = nuevoEstado(); guardar(); p.remove(); ir('titulo'); } else { ev.target.dataset.seguro = '1'; ev.target.textContent = 'Toca otra vez para borrar'; } }
+    if (a === 'abrir') { E.todoAbierto=!E.todoAbierto;guardar();p.remove();panelPapas(id); }
+    if (a === 'prologo') { E.visto.prologo=false;guardar();p.remove();ir('titulo'); }
+    if (a === 'borrar') {
+      if(ev.target.dataset.seguro){ desconectarArchivo();const revision=E.guardado;E=nuevoEstado();E.guardado=revision;guardar();p.remove();ir('titulo'); }
+      else {ev.target.dataset.seguro='1';ev.target.textContent=et('Toca otra vez para borrar','Tap again to erase');}
+    }
   });
-  conectarCopias(p);
-  $('.offline', p).textContent = estadoOffline;
+  conectarCopias(p,id);
+  const estado=$('.offline',p);actualizarAviso(estado);estado.onclick=prepararOffline;
   $('#marco').appendChild(p);
+  $('[data-a="cerrar"]',p).focus();
 }
