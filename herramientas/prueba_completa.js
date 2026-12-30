@@ -56,7 +56,8 @@ window.__prueba = async function (idioma = 'es') {
       await sleep(10);
     }
     await hasta(() => J.escena !== 'caso', 6000, 'salir del caso ' + id);
-    if (J.escena === 'final') { clic(await hasta(() => q('.jugar.peq'), 5000, 'botón del final')); await hasta(() => J.escena === 'mapa', 2000, 'volver al mapa'); log.push('final del mundo 1: ok'); }
+    if (J.escena === 'final') { clic(await hasta(() => q('.jugar.peq'), 5000, 'botón del final')); await hasta(() => J.escena === 'premio', 2000, 'premio de la estrella'); log.push('estrella: ok'); }
+    if (J.escena === 'premio') { clic(await hasta(() => q('.siguiente-mapa'), 2000, 'premio de nivel')); await hasta(() => J.escena === 'mapa', 2000, 'volver al mapa'); }
     await sleep(140);
     if (q('.descanso')) { descansoVisto = true; clic(q('.descanso .ico.oro')); await sleep(30); }
     return vio;
@@ -83,7 +84,7 @@ window.__prueba = async function (idioma = 'es') {
   ok('la lección no cuenta como práctica', R.filter(r => r.d === 'Juntar hasta 5').length === 5, R.filter(r => r.d === 'Juntar hasta 5').length + ' respuestas de juntar');
   log.push('cómo va cada destreza: ' + Object.keys(G.DESTREZAS).map(n => { const s = G.estadoDe(n); return `${n}: ${s.est} ${s.ok}/${s.n}`; }).join(' | '));
   // 3. volver a jugar un caso: toca la otra manera de explicar, solo con "mira"
-  clic(q('.rd-portal'));
+  clic(q('.anterior')); await sleep(50); clic(q('.anterior'));
   clic(await hasta(() => q('.nodo[data-caso="8"]'), 2000, 'volver a la ciudad'));
   const v2 = await jugar(8, true);
   const Lj = E().lecciones.juntar;
@@ -91,13 +92,14 @@ window.__prueba = async function (idioma = 'es') {
   const cm = G.compararMetodos('juntar');
   ok('hay respuestas anotadas con cada manera', cm.filas.every(f => f.n >= 5), cm.filas.map(f => `${f.m} ${f.ok}/${f.n}`).join(', ') + (cm.mejor ? '; mejor: ' + cm.mejor : '; parecidas'));
   // 4. la práctica del día
-  await hasta(() => J.escena === 'mapa' && q('.dia'), 3000, 'la estrella de la práctica del día');
+  clic(q('.mapa-taller'));
+  await hasta(() => J.escena === 'taller' && q('.dia'), 3000, 'botón de la práctica del día');
   const plan = G.casoDelDia();
   log.push('práctica del día: ' + plan.planes.map(p => p.destreza + (p.mira ? ' (con explicación)' : '')).join(' → ') + ' | lo que le cuesta: ' + (plan.flojas.join(', ') || 'nada'));
   let seguidas = 0, maxSeg = 0, ant = ''; plan.planes.forEach(p => { seguidas = p.destreza === ant ? seguidas + 1 : 1; ant = p.destreza; if (plan.flojas.includes(p.destreza)) maxSeg = Math.max(maxSeg, seguidas); });
   ok('nunca más de dos pistas seguidas de lo que le cuesta', maxSeg <= 2);
   clic(q('.dia')); await jugar('dia', true);
-  ok('práctica del día hecha y anotada', E().dia.fecha === '2030-01-01' && J.escena === 'mapa' && !!q('.dia.hecha'));
+  ok('práctica del día hecha y anotada', E().dia.fecha === '2030-01-01' && J.escena === 'taller' && !!q('.dia.hecha'));
   // 5. dos días limpios más: la destreza pasa a "ya la domina"
   for (const d of ['2030-01-02', '2030-01-03']) { J.hoy = d; G.ir('mapa', { lectura: false }); await sleep(60); clic(q('.nodo[data-caso="1"]')); await jugar(1, true); }
   const s10 = G.estadoDe('Contar hasta 10');
@@ -302,6 +304,7 @@ window.__pruebaRotacion = async function () {
   s.semana = { fecha: '2000-01-01', hasta: '2099-01-01', destrezas: [nombres[2]] };
   s.registro = [];
   for (const d of nombres) {
+    s.destrezas[d]={intentos:10,aciertos:5,errores:{}};
     for (let i = 0; i < 10; i++) s.registro.push({ f: hoy(), d, ok: +!['Contar hasta 10', 'Números que miran bien', 'Cinco y algo más'].includes(d), ay: 0 });
   }
   const refuerzos = new Set();

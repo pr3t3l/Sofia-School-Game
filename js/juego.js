@@ -29,8 +29,7 @@ const MEZCLA = [
   { tipo: 'cincomas', conf: { peld: 'A' } },
   { tipo: 'monedas', conf: { precio: 7 } },
 ];
-const NODOS = [[340, 740], [470, 610], [390, 460], [540, 330], [730, 260], [910, 350], [860, 530], [800, 680], [1010, 770], [1290, 640], [1300, 270]];
-const NODOS_LECTURA = [[420, 620], [800, 460], [1190, 590]];
+
 const ELOGIOS = ['el1', 'el2', 'el3', 'el4'];
 const TEXTO = { es: { sub: 'y las estrellas perdidas' }, en: { sub: 'and the lost stars' } };
 const casoHecho = id => !!(E.casos[id] && E.casos[id].hecho);
@@ -38,21 +37,14 @@ const casoHecho = id => !!(E.casos[id] && E.casos[id].hecho);
 // ======================= TÍTULO =======================
 ESCENAS.titulo = (esc) => {
   musica(false);
-  esc.innerHTML = Fondo.noche(false) + `<div class="titulo-logo"><span>Wildstar</span><small>${TEXTO[E.idioma].sub}</small></div>
-    <div class="ti-ws">${Arte.wildstar(E.visto.prologo ? E.estrellas : 3)}</div><div class="ti-lupa">${Arte.lupa()}</div>`;
-  const estado = el('<div class="offline"></div>');
-  estado.textContent = estadoOffline;
-  esc.appendChild(estado);
-  const jugar = el(`<button class="jugar late">${Arte.ico.jugar}</button>`);
-  jugar.addEventListener('click', () => { audioListo(); sfx.brillo(); musica(true); ir(E.visto.prologo ? 'mapa' : 'prologo', { vuelve: true }); });
-  esc.appendChild(jugar);
+  portada(esc);
   const nota = botonIco('nota', 'esq-ii' + (E.musica ? '' : ' apagado'), () => { E.musica = !E.musica; guardar(); nota.classList.toggle('apagado', !E.musica); });
   esc.appendChild(nota);
-  esc.appendChild(botonIdioma($('.ti-lupa', esc), () => { $('.titulo-logo small', esc).textContent = TEXTO[E.idioma].sub; }));
+
   // La tuerca es para papá y mamá: hay que dejarla apretada un momento
-  const tuerca = el(`<button class="ico esq-sd tenue">${Arte.ico.tuerca}</button>`); let t = null;
-  const soltar = () => { clearTimeout(t); tuerca.classList.remove('cargando'); };
-  tuerca.addEventListener('pointerdown', () => { tuerca.classList.add('cargando'); t = setTimeout(() => { soltar(); panelPapas(); }, 1500); });
+  const tuerca = el(`<button class="ico esq-sd tenue" aria-label="${t('Familia. Mantén pulsado','Parents. Press and hold')}">${Arte.ico.tuerca}</button>`); let pulsacion = null;
+  const soltar = () => { clearTimeout(pulsacion); tuerca.classList.remove('cargando'); };
+  tuerca.addEventListener('pointerdown', () => { tuerca.classList.add('cargando'); pulsacion = setTimeout(() => { soltar(); panelPapas(); }, 1500); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => tuerca.addEventListener(n, soltar));
   esc.appendChild(tuerca);
 };
@@ -109,101 +101,33 @@ function decoMapa() {
     <g transform="translate(1450 560)"><path d="M0 60 H150 L130 0 H20 Z" fill="#ff6f98"/><rect x="14" y="60" width="122" height="60" fill="#fff4dc"/><path d="M20 0 H56 L50 60 H0 Z M94 0 H130 L150 60 H100 Z" fill="#fff"/></g>
   </svg>`;
 }
-ESCENAS.mapa = async (esc, ctx) => {
-  musica(true);
-
-  const lecturaAbierta = casoHecho(7) || E.todoAbierto;
-  const en = E.idioma === 'en';
-  const lectura = lecturaAbierta && (ctx.datos.lectura ?? casoHecho(7));
-  const casos = lectura ? CASOS_LECTURA : CASOS_CIUDAD;
-  const nodos = lectura ? NODOS_LECTURA : NODOS;
-  // Cada mapa tiene su propio siguiente nivel, incluso en partidas antiguas con huecos.
-  const actualId = casos.find(c => !casoHecho(c.id))?.id;
-  const fichaId = casos.some(c => c.id === actualId) ? actualId : casos.at(-1).id;
-  const d = nodos.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
-  const titulo = en ? 'The Sound Trail' : 'El sendero de los sonidos';
-  esc.innerHTML = Fondo.dia() + (lectura ? `<h1 class="rd-mapa-titulo">${titulo}</h1>` : decoMapa()) + `<div class="nubes"><div>${Arte.nube()}</div><div>${Arte.nube()}</div></div>
-    <svg class="camino" viewBox="0 0 1600 900"><path class="c0" d="${d}"/><path class="c1" d="${d}"/><path class="c2" d="${d}"/></svg>
-    <div class="mapa-guia">${Arte.lupa()}</div>
-    <div class="marcador">${[1, 2, 3].map(i => Arte.estrella(i <= E.estrellas, 70)).join('')}</div>`;
-  $$('.nubes .nube', esc).forEach((n, i) => { n.style.top = (i ? 90 : 230) + 'px'; n.style.animationDelay = (-i * 36 - 10) + 's'; });
-  const lupa = $('.mapa-guia', esc);
-  $('#capa').appendChild(botonIco('casa', 'esq-si', () => ir('titulo')));
-  $('#capa').appendChild(botonIdioma(lupa, () => ir('mapa', { lectura })));
-  const destino = lectura ? (en ? 'Clue City' : 'Ciudad de las pistas') : titulo;
-  const portal = el(`<button class="pronto rd-portal" ${lecturaAbierta ? '' : 'aria-disabled="true"'}>${lecturaAbierta ? (lectura ? '← ' : '♫ ') : ''}${destino}</button>`);
-  portal.addEventListener('click', () => {
-    audioListo();
-    if (lecturaAbierta) { sfx.pop(); ir('mapa', { lectura: !lectura }); }
-    else { sfx.casi(); decir('m_bloq', lupa); }
-  });
-  esc.appendChild(portal);
-  casos.forEach((c, i) => {
-    const [x, y] = nodos[i];   // el número del botón es su lugar en el camino
-    const numeroCaso = CASOS.indexOf(c) + 1;
-    const est = casoHecho(c.id) ? 'hecho' : (c.id === actualId ? 'actual' : (E.todoAbierto ? 'abierto' : 'cerrado'));
-    const etiqueta = `${en ? 'Level' : 'Nivel'} ${numeroCaso}${c.titulo ? ' · ' + c.titulo[en ? 1 : 0] : ''}`;
-    const b = el(`<button class="nodo ${est}" aria-label="${etiqueta}" data-caso="${c.id}" style="left:${x - 62}px;top:${y - 62}px">${est === 'cerrado' ? Arte.ico.candado : numero(numeroCaso, { alto: 66, color: '#fff', grueso: 18 })}${est === 'hecho' ? `<span class="patita">${Arte.ico.pata}</span>` : ''}</button>`);
-    b.addEventListener('click', () => {
-      audioListo();
-      if (est === 'cerrado') { sfx.casi(); decir('m_bloq', lupa); b.classList.add('tiembla'); setTimeout(() => b.classList.remove('tiembla'), 500); }
-      else { sfx.pop(); ir('caso', { id: c.id }); }
-    });
-    if (['cincomas', 'cambio', 'monedas'].includes(c.tipo) && est !== 'cerrado') {
-      const icono = c.tipo === 'cincomas' ? Arte.mano(5) : Arte.moneda(5, c.tipo === 'cambio');
-      b.insertAdjacentHTML('beforeend', `<span class="insignia">${icono}</span>`);
-    }
-    esc.appendChild(b);
-  });
-  // la estrella junto a Lupa es la práctica del día: aparece cuando ya resolvió tres casos
-  let dia = null;
-  if (CASOS.filter(k => casoHecho(k.id)).length >= 3) {
-    const hecha = E.dia.fecha === hoy();
-    dia = el(`<button aria-label="${en ? 'Daily practice' : 'Práctica del día'}" class="dia ${hecha ? 'hecha' : 'late'}">${Arte.estrella(true, 96)}<strong>${en ? 'Practice' : 'Practicar'}</strong>${hecha ? `<span class="patita">${Arte.ico.pata}</span>` : ''}</button>`);
-    dia.addEventListener('click', () => { audioListo(); sfx.brillo(); ir('caso', { id: 'dia' }); }); esc.appendChild(dia);
-  }
-  // Wildstar camina por el mapa
-  const recien = ctx.datos.recien;
-  const desde = casos.some(c => c.id === recien) ? recien : fichaId;
-  const pos = id => { const [x, y] = nodos[casos.findIndex(k => k.id === id)]; return [x - 150, y - 200]; };
-  const ficha = el(`<div class="ficha" style="left:${pos(desde)[0]}px;top:${pos(desde)[1]}px">${Arte.wildstar(E.estrellas)}</div>`); esc.appendChild(ficha);
-  await espera(500); if (!ctx.vivo()) return;
-  if (recien && actualId === fichaId && actualId !== desde) {
-    ficha.style.left = pos(actualId)[0] + 'px'; ficha.style.top = pos(actualId)[1] + 'px';
-    sfx.paso(); setTimeout(() => sfx.paso(), 350); setTimeout(() => sfx.paso(), 700);
-    await espera(1500); if (!ctx.vivo()) return;
-    if (J.casosSesion >= 2 && !J.avisoDescanso) {
-      // después de dos casos, Lupa propone descansar; ella decide
-      J.avisoDescanso = true;
-      const caja = el(`<div class="descanso"></div>`);
-      caja.appendChild(botonIco('jugar', 'oro', () => { caja.remove(); decir('m_sig', lupa); }));
-      caja.appendChild(botonIco('luna', '', async () => { caja.remove(); await decir('m_adios', lupa); if (ctx.vivo()) ir('titulo'); }));
-      esc.appendChild(caja);
-      await decir('m_descanso', lupa);
-    } else await decir('m_sig', lupa);
-  } else if (!E.visto.mapa) { E.visto.mapa = true; guardar(); await decir('m_hola', lupa); }
-  else if (ctx.datos.vuelve) await decir('m_volver', lupa);
-  if (dia && !E.visto.dia && ctx.vivo()) { E.visto.dia = true; guardar(); dia.classList.add('luz'); await decir('m_dia', lupa); dia.classList.remove('luz'); }
-};
 
 // ======================= UN CASO =======================
 // Momentos: la historia, la lección (mira y juntas), tú sola y el cierre. La bombilla repite la explicación cuando ella quiera.
 ESCENAS.caso = async (esc, ctx) => {
-  const caso = ctx.datos.id === 'dia' ? casoDelDia() : CASOS.find(c => c.id === ctx.datos.id);
+  const {id,actividad,regreso}=ctx.datos;
+  const nivel=ctx.datos.nivel || (typeof id==='number' ? id>BASE?id:CASOS.findIndex(c=>c.id===id)+1 : 0);
+  const caso=id==='dia'?casoDelDia():id==='taller'?casoTaller(actividad):nivel>BASE?casoViaje(nivel):CASOS[nivel-1];
+  if(!caso?.rondas || (caso.viaje&&!disponible(nivel)))return ir('mapa');
+  const nuevo=!!nivel&&!superado(nivel);
+  const paso=iniciarPaso(caso,nivel);
+  const volver=()=>regreso?ir('taller',regreso):ir('mapa',nivel?{pagina:paginaDe(nivel)}:{});
   esc.innerHTML = Fondo.lugar(caso.lugar) + `<div class="zona"></div><div class="opciones"></div><div class="guia">${Arte.lupa()}</div><div class="pips">${'<i></i>'.repeat(caso.rondas)}</div>`;
   if (caso.lugar === 'torre') esc.classList.add('de-noche');   // de noche, los números sueltos se pintan claros
   const c = { esc, ctx, caso, zona: $('.zona', esc), opciones: $('.opciones', esc), lupa: $('.guia', esc), repetir: null, libre: null, fallosSeguidos: 0, facil: 0, r: 0, conf: {}, modo: 'sola', fijo: null, luz: 0, ay: 0, peld: 'A', plan: null };
   J.c = c;
-  const volverMapa = caso.id === 'dia' ? {} : { lectura: CASOS_LECTURA.includes(caso) };
-  $('#capa').appendChild(botonIco('casa', 'esq-si', () => ir('mapa', volverMapa)));
+  c.nivel=nivel;c.paso=paso;
+  const placa=el(`<div class="nivel-en-juego">${nivel?nivelTexto(nivel):t('Práctica','Practice')}${nivel?medalla(nivel):LIBRO}</div>`);
+  esc.appendChild(placa);
+  $('#capa').appendChild(botonIco('casa','esq-si',volver));
   $('#capa').appendChild(botonIco('oir', 'esq-sd', () => { if (c.repetir && !c.enPizarra) c.repetir(); }));
   const planDe = r => caso.planes ? caso.planes[r] : (caso.tipo === 'mezcla' ? MEZCLA[r] : caso);
-  const yaJugado = caso.id !== 'dia' && !!E.casos[caso.id];
+  const yaJugado = !!nivel && !!E.casos[caso.id];
   const saltar = botonIco('saltar', 'esq-id', () => pararVoz()); $('#capa').appendChild(saltar);
   await espera(450); if (!ctx.vivo()) return;
   await decir(yaJugado ? caso.intro.slice(-1) : caso.intro, c.lupa);
   saltar.remove(); if (!ctx.vivo()) return;
-  if (caso.id !== 'dia' && !E.casos[caso.id]) { E.casos[caso.id] = { hecho: false, veces: 0 }; guardar(); }
+  if (nivel && nivel<=BASE && !E.casos[caso.id]) { E.casos[caso.id] = { hecho: false, veces: 0 }; guardar(); }
   const bomb = botonIco('bombilla', 'esq-id', () => bombilla(c)); $('#capa').appendChild(bomb);
   const explicar = async (plan, completa) => {
     await leccion(c, plan, completa); if (!ctx.vivo()) return;
@@ -212,15 +136,21 @@ ESCENAS.caso = async (esc, ctx) => {
   };
   // La lección va completa (mira y juntas) la primera vez o si le está costando; solo "mira" cuando toca probar otra manera.
   const tema = caso.tipo !== 'mezcla' && TEMAS[temaDe(caso)] ? temaDe(caso) : null;
-  if (tema) {
+  if (tema && !paso?.hechos.length) {
     const L = E.lecciones[tema], T = TEMAS[tema], primeraVez = !L || !Object.keys(L.vistas).length;
     const cuesta = estadoDe(T.destreza).est === 'apoyo', faltaVer = T.metodos.some(m => !(L && L.vistas[m]));
     if (primeraVez || cuesta || faltaVer) { await explicar(caso, primeraVez || cuesta); if (!ctx.vivo()) return; } else fase(c, 'sola');
   }
+  if(!tema || paso?.hechos.length) fase(c,'sola');
   const pips = $$('.pips i', esc);
-  for (let r = 0; r < caso.rondas; r++) {
+  paso?.hechos.forEach((bien,i)=>pips[i].classList.add(bien?'bien':'ayuda'));
+  for (let r = paso?.hechos.length || 0; r < caso.rondas; r++) {
+    c.indice=r;
     const plan = planDe(r);
-    if (plan.mira && TEMAS[temaDe(plan)]) { await explicar(plan, false); if (!ctx.vivo()) return; }
+    const necesitaInicio=plan.destreza && !E.destrezas[plan.destreza]?.intentos;
+    if((necesitaInicio||plan.mira) && TEMAS[temaDe(plan)]) {
+      await explicar(plan,!!necesitaInicio); if(!ctx.vivo())return;
+    }
     c.r = plan.nivel != null ? plan.nivel : r;
     pips[r].classList.add('ahora');
     const primera = await pistaEn(c, plan, 'sola');
@@ -232,24 +162,22 @@ ESCENAS.caso = async (esc, ctx) => {
   }
   // caso resuelto
   bomb.remove(); c.zona.innerHTML = ''; c.opciones.innerHTML = ''; c.repetir = null; c.plan = null;
-  if (caso.id === 'dia') E.dia = { fecha: hoy(), veces: (E.dia.veces || 0) + 1 };
-  else {
-    E.casos[caso.id].hecho = true; E.casos[caso.id].veces++;
-    if (CASOS_LECTURA.every(k => casoHecho(k.id))) E.estrellas = Math.max(E.estrellas, 2);
-  }
-  J.casosSesion++; anotarSesion();
+  cerrarNivel(caso,nivel);
+  $('#capa').innerHTML='';
   esc.appendChild(el(`<div class="cierre"><div class="sello-caja">${Arte.sello()}</div></div>`));
   sfx.fanfarria(); confeti(); c.lupa.classList.add('salta');
   await decir(caso.fin, c.lupa); if (!ctx.vivo()) return;
   await espera(900); if (!ctx.vivo()) return;
-  if (caso.id === 7 && !E.visto.final1) ir('final');
-  else ir('mapa', { ...(caso.id === 7 ? { lectura: true } : volverMapa), recien: caso.id });
+  if(nuevo && [11,14,20].includes(nivel))ir('final',{nivel});
+  else if(nuevo)ir('premio',{nivel});
+  else volver();
 };
 
 // ======================= FINAL DEL MUNDO 1 =======================
 ESCENAS.final = async (esc, ctx) => {
-  const cerrar = () => { E.estrellas = Math.max(E.estrellas, 1); E.visto.final1 = true; guardar(); ir('mapa', { recien: 7 }); };
-  esc.innerHTML = Fondo.lugar('torre') + `<div class="fi-lupa">${Arte.lupa()}</div><div class="fi-ws">${Arte.wildstar(E.estrellas)}</div>
+  const nivel=ctx.datos.nivel||11, estrella=nivel===11?1:nivel===14?2:3;
+  const cerrar=()=>{ E.visto['final'+estrella]=true; guardar(); ir('premio',{nivel,estrella}); };
+  esc.innerHTML = Fondo.lugar('torre') + `<div class="fi-lupa">${Arte.lupa()}</div><div class="fi-ws">${Arte.wildstar(estrella-1)}</div>
     <div class="fi-bor">${Arte.borron()}<div class="fi-est">${Arte.estrella(true, 120)}</div></div>`;
   $('#capa').appendChild(botonIco('saltar', 'esq-sd', cerrar));
   const bor = $('.fi-bor', esc), ws = $('.fi-ws', esc), lu = $('.fi-lupa', esc);
@@ -258,11 +186,10 @@ ESCENAS.final = async (esc, ctx) => {
   await decir('c7_b2', bor); if (!ctx.vivo()) return;
   const est = $('.fi-est', esc); est.classList.add('vuela'); sfx.brillo();
   await espera(1400); if (!ctx.vivo()) return;
-  est.remove(); const s1 = $('.ws-st1', ws); s1.classList.add('viva'); chispas(...centro(s1), 44); confeti(); sfx.fanfarria(); ws.classList.add('salta');
-  E.estrellas = Math.max(E.estrellas, 1); E.visto.final1 = true; guardar();
+  est.remove(); const s1 = $('.ws-st'+estrella, ws); s1.classList.add('viva'); chispas(...centro(s1), 44); confeti(); sfx.fanfarria(); ws.classList.add('salta');
+
   await decir('c7_n1'); if (!ctx.vivo()) return;
-  await decir('c7_l1', lu); if (!ctx.vivo()) return;
-  await decir('c7_l2', lu); if (!ctx.vivo()) return;
+  if(estrella===1){await decir('c7_l1',lu);if(!ctx.vivo())return;}
   const va = el(`<button class="jugar late peq">${Arte.ico.jugar}</button>`);
   va.addEventListener('click', () => { sfx.brillo(); cerrar(); }); esc.appendChild(va);
 };

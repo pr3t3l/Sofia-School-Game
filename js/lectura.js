@@ -36,11 +36,11 @@ const CASOS_LECTURA = [
   { id: 12, tipo: 'inicial', titulo: ['El claro de los ecos', 'Echo Clearing'], lugar: 'parque' },
   { id: 13, tipo: 'sonidoCh', titulo: ['El puente de CH', 'CH Bridge'], lugar: 'rio' },
   { id: 14, tipo: 'sonidoSh', titulo: ['El jardín de SH', 'SH Garden'], lugar: 'jardin' },
-].map(c => ({ ...c, conf: {}, intro: ['m_sig'], fin: 'el1', rondas: 5 }));
+].map(c => ({ ...c, conf: {}, intro: ['av_sonidos'], fin: 'el4', rondas: 5 }));
 
 function rondaLectura(c) {
   const tipo = c.plan.tipo, filas = SERIES_LECTURA[tipo], tema = TEMAS[tipo];
-  const indice = c.fijo ? c.fijo.i : 3 + (c.r + (E.casos[tema.caso]?.veces || 0)) % (filas.length - 3);
+  const indice = c.fijo ? c.fijo.i : 3 + (c.r + (c.caso.tipo === 'mezcla' ? (E.destrezas[tema.destreza]?.intentos || 0) : (E.casos[tema.caso]?.veces || 0))) % (filas.length - 3);
   const [modelo, pareja, ...otros] = filas[indice];
   const palabras = baraja([pareja, ...otros]);
   const inicio = tipo === 'inicial' ? 1 : 2;

@@ -35,6 +35,7 @@ const TEMAS = {
   volteados: { destreza: 'Números que miran bien', metodos: ['trazo'], mira: { digito: 7 }, juntas: [{ digito: 3 }] },
   comparar:  { destreza: 'Más y menos hasta 10', metodos: ['numeros', 'parejas'], mira: { menor: 2, mayor: 4, pide: 'mas' }, juntas: [{ menor: 3, mayor: 5, pide: 'mas' }, { menor: 1, mayor: 3, pide: 'menos' }] },
   juntar:    { destreza: 'Juntar hasta 5', metodos: ['cosas', 'dedos'], mira: { a: 2, b: 1 }, juntas: [{ a: 1, b: 1 }, { a: 2, b: 2 }] },
+  signoNombre: { destreza: 'Conocer el más y el igual', metodos: ['numeros'], mira: { signo: '+' }, juntas: [{ signo: '=' }] },
   signos:    { destreza: 'Sumar con signos hasta 5', metodos: ['cuadro', 'cosas'], mira: { a: 1, b: 1 }, juntas: [{ a: 2, b: 1 }, { a: 1, b: 3 }] },
   veinte:    { destreza: 'Contar hasta 20', metodos: ['diez', 'tocar'], mira: { n: 13 }, juntas: [{ n: 12 }] },
   falta:     { destreza: 'El número que falta', metodos: ['camino'], mira: { ini: 3, hueco: 2 }, juntas: [{ ini: 5, hueco: 3 }] },
@@ -81,7 +82,8 @@ function apuntar(c, destreza, bien, tipoError, que, resp, nota) {
   if (c.modo !== 'sola' || c.pizarra) return;
   anotar(destreza, bien, tipoError);
   const tema = temaDeDestreza(destreza), L = tema && E.lecciones[tema];
-  E.registro.push({ f: hoy(), d: destreza, p: c.peld || 'A', ok: bien ? 1 : 0, ay: c.ay || 0, m: (L && L.ultimo) || '', er: bien ? '' : (tipoError || ''),
+  if (c.paso && c.paso.hechos.length === c.indice) c.paso.hechos.push(bien ? 1 : 0);
+  E.registro.push({ nivel: c.nivel || 0, f: hoy(), d: destreza, p: c.peld || 'A', ok: bien ? 1 : 0, ay: c.ay || 0, m: (L && L.ultimo) || '', er: bien ? '' : (tipoError || ''),
     n: que == null ? '' : String(que), r: resp == null ? '' : String(resp), no: nota || '', rep: c.caso.id === 'dia' || c.caso.tipo === 'mezcla' ? 1 : 0 });
   if (E.registro.length > 900) E.registro.splice(0, E.registro.length - 900);
   if (!E.dominadas[destreza] && estadoDe(destreza).est === 'dominada') E.dominadas[destreza] = hoy();
@@ -104,7 +106,7 @@ function estadoDe(nombre) {
   let est = 'camino';
   if (dias.length === 2 && dias.every(firme)) est = 'dominada';
   else if (ok / ult.length < 0.6 || ay3 * 2 >= ult.length) est = 'apoyo';
-  if (E.dominadas[nombre] && est !== 'dominada' && rs.slice(-4).filter(r => !r.ok).length >= 2) est = 'olvido';
+  if (E.dominadas[nombre] && rs.slice(-4).filter(r => !r.ok).length >= 2) est = 'olvido';
   return Object.assign(base, { est, n: ult.length, ok, ay3 });
 }
 // La raíz: si algo de lo que esta destreza necesita antes está flojo o nunca se practicó, lo que hay que reforzar es eso.
@@ -235,11 +237,19 @@ async function bombilla(c) {
 // ---------- La práctica del día: un poco de lo que domina y un poco de lo que le cuesta ----------
 // Solo entra lo que ya se le enseñó en algún caso. Nunca más de dos pistas seguidas de lo difícil.
 function casoDelDia() {
-  const disp = Object.keys(DESTREZAS).filter(n => casoHecho(DESTREZAS[n].caso));
+  const disp = Object.keys(DESTREZAS).filter(n => DESTREZAS[n].taller ? !!E.destrezas[n]?.intentos : casoHecho(DESTREZAS[n].caso) || !!E.destrezas[n]?.intentos);
   // El orden de respuestas distingue dos prácticas del mismo día.
-  const ultima = n => E.registro.findLastIndex(r => r.d === n);
+  const orden = new Map(E.registro.map((r,i) => [r.d,i]));
+  const ultima = n => orden.get(n) ?? -1;
   disp.sort((a, b) => ultima(a) - ultima(b));
-  const apoyo = disp.filter(n => ['apoyo', 'olvido'].includes(estadoDe(n).est));
+  // Un tema nuevo puede necesitar otra oportunidad antes de tener ocho
+  // respuestas para el informe. Se retira la pista al mejorar los intentos recientes.
+  const apoyo = disp.filter(n => {
+    const {est,rs}=estadoDe(n);
+    if(est==='apoyo'||est==='olvido')return true;
+    const recientes=rs.slice(-3);
+    return recientes.at(-1)?.ay>=3 || recientes.filter(r=>!r.ok || r.ay>=2).length>=2;
+  });
   const flojas = [...new Set(apoyo.map(n => {
     const base = raizDe(n);
     return disp.includes(base) ? base : n;
@@ -255,8 +265,14 @@ function casoDelDia() {
   }
   const libre = n => !flojas.includes(n) && !lista.some(p => p.destreza === n);
   const otras = () => disp.find(libre) || disp.find(n => !flojas.includes(n));
-  if (flojas.length) {
-    incluir(otras(), 2);
+  if (disp.length>0 && disp.length<3) {
+    // Un repaso breve desde el primer tema. Con dos, intercalar las pistas.
+    for(let i=0;i<disp.length*2;i++){
+      const d=disp[i%disp.length];
+      incluir(d,i<disp.length?0:1,i<disp.length&&flojas.includes(d));
+    }
+  } else if (flojas.length) {
+    incluir(disp.find(n=>libre(n)&&estadoDe(n).est==='dominada') || otras(), 2);
     incluir(flojas[0], 0, true);
     incluir(flojas[0], 1);
     incluir(aprobadas.find(libre) || otras(), 2);

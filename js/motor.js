@@ -26,7 +26,8 @@ function centro(e) { const r = e.getBoundingClientRect(), m = $('#marco').getBou
 // ---------- Lo que se guarda ----------
 const CLAVE = 'aventura-estado-v1';
 // lecciones: qué maneras de explicar ha visto de cada tema · registro: cada respuesta, con su ayuda y su método · dominadas: desde cuándo
-const nuevoEstado = () => ({ v: 1, idioma: 'es', casos: {}, estrellas: 0, visto: {}, destrezas: {}, digitos: {}, sesiones: [], musica: true, todoAbierto: false, lecciones: {}, registro: [], dominadas: {}, dia: {}, semana: null });
+const viajeNuevo = () => ({ extra: 0, pin: 0, paso: null, familia: {}, taller: {}, lecturas: {} });
+const nuevoEstado = () => ({ v: 1, idioma: 'es', casos: {}, estrellas: 0, visto: {}, destrezas: {}, digitos: {}, sesiones: [], musica: true, todoAbierto: false, lecciones: {}, registro: [], dominadas: {}, dia: {}, semana: null, viaje: viajeNuevo() });
 let E = nuevoEstado();
 // Un intento cuenta una sola vez por pregunta: la primera respuesta. tipoError dice qué clase de confusión fue.
 function anotar(destreza, bien, tipoError) {
@@ -56,22 +57,41 @@ function pararVoz() {
   $$('.habla').forEach(x => x.classList.remove('habla'));
   bajarMusica(false);
 }
+// Lee solo el fragmento de la frase. La caché del navegador conserva el paquete.
+let ultimoBloque;
+async function vozEmpacada(idioma,[parte,inicio,tamano]) {
+  const ruta = `voces/aula/${idioma}${parte}.mp3`;
+  if(ultimoBloque?.ruta !== ruta) {
+    const r=await fetch(globalThis.AUDIOS_LOCALES?.[ruta] || ruta,typeof AbortSignal !== "undefined" && AbortSignal.timeout ? {signal:AbortSignal.timeout(8500)} : {});
+    if(!r.ok)throw Error('Audio no disponible');
+    ultimoBloque={ruta,datos:await r.blob()};
+  }
+  return URL.createObjectURL(ultimoBloque.datos.slice(inicio,inicio+tamano,'audio/mpeg'));
+}
 function unaVoz(id) {
   return new Promise(res => {
-    const idioma = id.startsWith('rd_') ? 'en' : E.idioma;
-    const dura = ((typeof DUR !== 'undefined' && DUR[idioma] && DUR[idioma][id]) || 1.5) * 1000;
+    const idioma = /^(rd_|wd_|abc_|line_)/.test(id) ? 'en' : E.idioma;
+    const paquete = AUDIO_AULA[idioma][id];
+    const dura = paquete ? paquete[2] / 4 : ((typeof DUR !== 'undefined' && DUR[idioma] && DUR[idioma][id]) || 1.5) * 1000;
     if (J.rapido) return setTimeout(res, 1);
     const serie = Voz.serie;
-    alVolver().then(() => {
+    alVolver().then(async () => {
       if (serie !== Voz.serie) return res();       // la interrumpieron mientras la página estaba escondida
       if (!Voz.a) return setTimeout(res, dura);    // sin sonido: se espera lo que dura la frase
+      let url;
+      if (paquete) {
+        try { url = await vozEmpacada(idioma, paquete); }
+        catch { return res(); }
+        if (serie !== Voz.serie) { URL.revokeObjectURL(url); return res(); }
+      }
       let listo = false, tope = null; const a = Voz.a;
-      const fin = () => { if (listo) return; listo = true; clearTimeout(tope); a.onended = a.onerror = null; if (Voz.fin === fin) { Voz.fin = null; Voz.sigue = null; } res(); };
+      const fin = () => { if (listo) return; listo = true; if (url) URL.revokeObjectURL(url); clearTimeout(tope); a.onended = a.onerror = null; if (Voz.fin === fin) { Voz.fin = null; Voz.sigue = null; } res(); };
       // nada deja al juego esperando sin límite; con la página escondida el límite espera también
       const limite = () => { clearTimeout(tope); tope = setTimeout(() => { if (!document.hidden) fin(); }, dura + 4000); };
       const sonar = () => { limite(); a.play().catch(() => setTimeout(fin, dura)); };
       Voz.fin = fin; Voz.sigue = sonar; a.onended = fin; a.onerror = fin;
-      a.src = 'voces/' + idioma + '/' + id + '.mp3'; bajarMusica(true);
+      const ruta = 'voces/' + idioma + '/' + id + '.mp3';
+      a.src = url || globalThis.AUDIOS_LOCALES?.[ruta] || ruta; bajarMusica(true);
       sonar();
     });
   });
@@ -166,7 +186,7 @@ function pintarChispas() {
 const ESCENAS = {};
 function ir(nombre, datos) {
   J.turno++; pararVoz();
-  const esc = $('#escena'); esc.className = 'esc-' + nombre; esc.innerHTML = ''; $('#capa').innerHTML = '';
+  const esc = $('#escena'); esc.className = 'esc-' + nombre; esc.innerHTML = ''; $('#capa').innerHTML = ''; $('#capa').inert=false;
   J.escena = nombre; const turno = J.turno;
   const ctx = { vivo: () => turno === J.turno, datos: datos || {} };
   Promise.resolve().then(() => ESCENAS[nombre](esc, ctx)).catch(e => console.error('escena ' + nombre, e));
@@ -174,6 +194,8 @@ function ir(nombre, datos) {
 // botón redondo con dibujo: ella no lee, así que todo botón es un icono
 function botonIco(ico, clase, alTocar) {
   const b = el(`<button class="ico ${clase || ''}">${Arte.ico[ico]}</button>`);
+  const nombres = { casa:['Volver','Back'], oir:['Escuchar otra vez','Listen again'], nota:['Música','Music'], saltar:['Saltar','Skip'], jugar:['Seguir','Continue'], luna:['Descansar','Take a break'], bombilla:['Pedir ayuda','Get help'] };
+  if(nombres[ico]) b.setAttribute('aria-label',local(nombres[ico]));
   b.addEventListener('click', ev => { ev.stopPropagation(); audioListo(); sfx.pop(); alTocar(ev); });
   return b;
 }
@@ -186,6 +208,7 @@ function botonIdioma(quien, alCambiar) {
     ev.stopPropagation(); audioListo(); E.idioma = E.idioma === 'es' ? 'en' : 'es'; guardar(); pintar(); sfx.pop();
     if (alCambiar) alCambiar(); decir('idioma', quien);
   });
+  b.setAttribute('aria-label',t('Cambiar a inglés','Switch to Spanish'));
   pintar(); return b;
 }
 
@@ -198,22 +221,61 @@ async function arrancar() {
   prepararOffline();
 }
 
-let estadoOffline = 'Preparando el juego sin conexión…';
+let estadoOffline='preparando', porcentajeOffline=0, preparandoOffline=false;
+function textoOffline(id=E.idioma) {
+  const texto=({
+    preparando:['Preparando el juego sin conexión','Getting ready for offline play'],
+    local:['Versión local','Local version'],
+    portatil:['Juego sin conexión · Usa el engranaje para hacer una copia','Offline game · Hold the gear to save a backup'],
+    listo:['Listo para jugar sin conexión en ambos idiomas','Ready to play offline in both languages'],
+    error:['Descarga incompleta · Toca para reintentar con internet','Incomplete download · Tap to retry online']
+  }[estadoOffline])[id==='en'?1:0];
+  return texto+(estadoOffline==='preparando'?(porcentajeOffline?' · '+porcentajeOffline+'%':'…'):'');
+}
+function actualizarAviso(nota) {
+  nota.textContent=textoOffline(nota.dataset.idioma);
+  if(nota.tagName==='BUTTON')nota.disabled=estadoOffline!=='error';
+  nota.classList.toggle('reintentar',estadoOffline==='error');
+}
 function avisarOffline(texto) {
-  estadoOffline = texto;
-  $$('.offline').forEach(nota => { nota.textContent = texto; });
+  estadoOffline=texto;
+  $$('.offline').forEach(actualizarAviso);
+}
+function progresoOffline(evento){
+  const d=evento.data;
+  // Los mensajes de porcentaje y de confirmación usan canales distintos.
+  // Una notificación tardía no debe volver a dejar el juego al 99 %.
+  if(!preparandoOffline||d?.tipo!=='wildstar-descarga'||!d.total)return;
+  porcentajeOffline=Math.max(porcentajeOffline,Math.min(99,Math.floor(d.cargadas*100/d.total)));
+  avisarOffline('preparando');
+}
+function confirmarDescarga(worker){
+  return new Promise(resolve=>{
+    const canal=new MessageChannel();
+    const terminar=listo=>{clearTimeout(tope);canal.port1.close();resolve(listo);};
+    const tope=setTimeout(()=>terminar(false),120000);
+    canal.port1.onmessage=e=>terminar(e.data?.ok===true);
+    worker.postMessage({tipo:'wildstar-comprobar'},[canal.port2]);
+  });
 }
 async function prepararOffline() {
-  if (location.protocol === 'file:') return avisarOffline('Versión local.');
+  if(globalThis.AUDIOS_LOCALES)return avisarOffline('portatil');
+  if(location.protocol==='file:')return avisarOffline('local');
+  if(preparandoOffline)return;
+  preparandoOffline=true;porcentajeOffline=0;avisarOffline('preparando');
   try {
-    const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
-    const listo = () => avisarOffline('Listo para jugar sin conexión con voces en ambos idiomas.');
-    const nuevo = reg.installing || reg.waiting;
-    if (!nuevo && reg.active) return listo();
-    if (nuevo) nuevo.addEventListener('statechange', () => {
-      if (nuevo.state === 'activated') listo();
-      if (nuevo.state === 'redundant') avisarOffline('No se completó la descarga. Vuelve a abrir con internet.');
+    navigator.serviceWorker.addEventListener('message',progresoOffline);
+    const reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+    const nuevo=reg.installing||reg.waiting;
+    if(nuevo)await new Promise((resolve,reject)=>{
+      const cambio=()=>{
+        if(nuevo.state==='activated')resolve();
+        else if(nuevo.state==='redundant')reject(Error('Descarga pendiente'));
+      };
+      nuevo.addEventListener('statechange',cambio);cambio();
     });
-    else await navigator.serviceWorker.ready.then(listo);
-  } catch { avisarOffline('No se pudo preparar el juego sin conexión. Abre la web con internet y HTTPS.'); }
+    const activa=reg.active||(await navigator.serviceWorker.ready).active;
+    avisarOffline(activa&&await confirmarDescarga(activa)?'listo':'error');
+  } catch {avisarOffline('error');}
+  finally{preparandoOffline=false;}
 }
